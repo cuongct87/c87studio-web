@@ -72,6 +72,79 @@
   pointer-events: none;
 }
 
+/* Ảnh nền sáng: ô cùng màu với nền ảnh, ảnh hiện trọn tấm sát đáy. */
+.o-nen-sang { display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; border-radius: 1rem; box-shadow: 0 22px 44px -20px rgba(24, 16, 32, 0.28), 0 4px 12px rgba(24, 16, 32, 0.06); }
+.o-nen-sang-anh { position: relative; display: block; width: 100%; aspect-ratio: 1800 / 1230; }
+.o-nen-sang-anh .khung { background: none; }
+
+/* Banner công cụ (thử với Đổi màu tóc). */
+.bn {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(255, 255, 255, 0.85) 0, transparent 32%),
+    radial-gradient(circle at 60% 105%, #fbd9c6 0, transparent 46%),
+    linear-gradient(115deg, #fff3ec 0%, #fce7ea 48%, #ebe4f8 100%);
+}
+.bn-chu { position: relative; z-index: 2; padding: 32px 24px 0; }
+.bn-nhan { display: inline-block; border-radius: 999px; background: rgba(255, 255, 255, 0.8); padding: 5px 13px; font-size: 12px; font-weight: 700; color: #a2442b; }
+.bn h3 { margin-top: 14px; font-family: inherit; font-size: clamp(29px, 9vw, 40px); font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; color: #1c1417; }
+.bn h3 span { display: block; white-space: nowrap; }
+.bn-chu p { margin-top: 12px; max-width: 340px; text-wrap: balance; font-size: 14px; line-height: 1.6; color: #5d4a50; }
+.bn-san { position: relative; height: 430px; }
+.bn-may {
+  position: absolute;
+  left: 7%;
+  top: 40px;
+  width: min(176px, 45vw);
+  transform: rotate(-6deg);
+  border-radius: 32px;
+  background: linear-gradient(145deg, #4a4148, #17131a 40%);
+  padding: 6px;
+  box-shadow: 0 34px 54px -18px rgba(92, 42, 46, 0.5), 0 8px 18px rgba(92, 42, 46, 0.16);
+}
+.bn-may::after { content: ''; position: absolute; left: 50%; top: 14px; width: 50px; height: 13px; margin-left: -25px; border-radius: 999px; background: #0d0b0f; }
+.bn-man { position: relative; overflow: hidden; border-radius: 26px; aspect-ratio: 6 / 13; }
+.bn-mau { position: absolute; right: 5%; top: 22px; display: grid; gap: 14px; }
+.bn-mau button { display: block; width: 88px; text-align: center; transition: transform 0.3s ease; }
+.bn-mau button:nth-child(2) { transform: translateX(-4px); }
+.bn-mau button:hover { transform: translateY(-3px); }
+.bn-anh { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border: 3px solid #fff; border-radius: 20px; box-shadow: 0 14px 24px -10px rgba(92, 42, 46, 0.4); }
+.bn-mau [aria-pressed='true'] .bn-anh { border-color: #c2573a; }
+.bn-man .khung-img { object-position: 45% 50%; }
+.bn-anh .khung-img { object-position: 50% 9%; }
+.bn-ten { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 6px; font-size: 12px; font-weight: 600; white-space: nowrap; color: #3d2e33; }
+.bn-ten i { flex: none; width: 9px; height: 9px; border-radius: 999px; }
+.bn-icon { position: absolute; z-index: 3; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 15px; background: linear-gradient(150deg, #fff, #fff4f0); color: #c2573a; box-shadow: 0 16px 26px -10px rgba(122, 58, 60, 0.42), 0 3px 8px rgba(122, 58, 60, 0.1); }
+.bn-icon svg { width: 21px; height: 21px; }
+.bn-i1 { left: 3%; top: 96px; transform: rotate(-10deg); }
+.bn-i2 { left: calc(7% + 146px); top: 74px; transform: rotate(9deg); color: #8a5cc9; }
+.bn-i3 { left: 7%; top: 322px; transform: rotate(-7deg); color: #d0668a; }
+@media (min-width: 640px) {
+  .bn { grid-template-columns: 1fr 1fr; align-items: center; }
+  .bn-chu { padding: 32px 0 32px 36px; }
+  .bn h3 { font-size: clamp(30px, 4.6vw, 58px); }
+  .bn-san { height: 460px; }
+  .bn-may { left: 6%; top: 24px; width: 194px; }
+  .bn-i2 { left: calc(6% + 166px); top: 48px; }
+  .bn-i3 { left: calc(6% + 178px); top: 348px; }
+  .bn-mau { top: 38px; }
+}
+@media (min-width: 1024px) {
+  .bn-chu { padding-left: 64px; }
+  .bn-chu p { max-width: 380px; font-size: 16px; }
+  .bn-san { height: 540px; }
+  .bn-may { left: 12%; top: 26px; width: 228px; }
+  .bn-i1 { left: 6%; top: 120px; width: 56px; height: 56px; }
+  .bn-i2 { left: calc(12% + 200px); top: 60px; width: 52px; height: 52px; }
+  .bn-i3 { left: calc(12% + 210px); top: 400px; width: 52px; height: 52px; }
+  .bn-mau { right: 12%; top: 34px; gap: 16px; }
+  .bn-mau button { width: 112px; }
+  .bn-mau button:nth-child(2) { transform: translateX(-18px); }
+}
+
 /* Thiệp và poster xếp lộn xộn có chủ đích: x, y, độ rộng (theo %), độ nghiêng, lớp. */
 .xep-lop {
   position: relative;
@@ -121,5 +194,5 @@
 .khung.vua-khung .khung-img { object-fit: contain; }
 
 @media (prefers-reduced-motion: reduce) {
-  .o-quang-cao, .xep-lop button, .o-khung-anh { transition: none; }
+  .o-quang-cao, .xep-lop button, .o-khung-anh, .bn-mau button { transition: none; }
 }

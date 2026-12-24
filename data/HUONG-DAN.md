@@ -31,7 +31,7 @@ Giữa hai mục phải có dấu phẩy. Sau mục cuối cùng thì không.
 | `anh.sau` | Ảnh kết quả. |
 | `anh.truoc` | Không bắt buộc. Có dòng này thì ô tự thành thanh kéo trước/sau. Để trống `""` nếu chưa có ảnh. |
 | `nhan_truoc`, `nhan_sau` | Không bắt buộc. Tên hai bên thanh kéo, ví dụ Hiện đại / Cổ điển. Không ghi thì là Trước / Sau. |
-| `kieu` | Không bắt buộc. `quang-cao`, `xep-lop` hoặc `bo-suu-tap`, xem mục dưới. |
+| `kieu` | Không bắt buộc. `quang-cao`, `nen-sang`, `banner`, `xep-lop` hoặc `bo-suu-tap`, xem mục dưới. |
 | `alt` | Câu tả ảnh cho người dùng trình đọc màn hình và cho Google. |
 | `nhan` | Không bắt buộc. Dòng chữ nhỏ phía trên tên. |
 | `tong` | Không bắt buộc. Các nút tông ảnh, xem mục `lam-dep-ai`. Có `tong` thì ảnh sau lấy từ từng tông, không cần `anh.sau`. |
@@ -42,6 +42,8 @@ Thứ tự trên trang theo thứ tự trong file. Ô tự xếp chỗ, kể c�
 
 - Không ghi `kieu`: một ảnh, chữ nằm trên nền chuyển tối.
 - `quang-cao`: ảnh để trong, chữ trên dải tối mỏng ở đáy. Dùng ảnh tỷ lệ 4 × 3, rộng ít nhất 680px.
+- `nen-sang`: ảnh nền sáng hiện trọn tấm, chữ phía trên. Ghi thêm `nen` là mã màu nền của ảnh. Ảnh tỷ lệ 1800 × 1230.
+- `banner`: dải quảng cáo rộng cả hàng. `tieu_de` gồm hai dòng ngắn, `mau_toc` gồm ba ảnh dọc cùng khổ, rộng ít nhất 470px. Xuống dòng trong tiêu đề đầu trang bằng `\n`. Tấm đầu hiện trong điện thoại.
 - `xep-lop`: bốn tấm trong `bo_anh` xếp chồng so le, theo thứ tự thiệp, poster, thiệp, poster. Thiệp tỷ lệ A5 đứng, poster 4 × 5.
 - `bo-suu-tap`: hiện tấm đầu của `bo_anh`, bấm vào mở cả bộ để vuốt xem. Nên có 5–6 tấm.
 
@@ -53,6 +55,15 @@ Mục `xoa-vat-the` đang để trống hai ảnh nên trang hiện "Ảnh đang
 
 1. Chép vào `assets/artio/xoa-vat-the/truoc.webp` và `sau.webp`, cùng một tấm, cùng kích thước, tỷ lệ 3 × 2.
 2. Điền hai đường dẫn đó vào `anh.truoc` và `anh.sau`. Thanh kéo tự hiện.
+
+## Digicam: thêm ảnh cổ điển khi có
+
+Đang có ảnh hiện đại, còn ảnh cổ điển để trống. Khi có ảnh:
+
+1. Cắt giống ảnh hiện đại: ảnh gốc 2336 × 1752 thì giữ phần trên 2336 × 1557, thu về 1800 × 1200.
+2. Lưu thành `assets/artio/digicam/sau.webp` rồi điền đường dẫn vào `anh.sau`.
+
+Không dùng cùng một ảnh cho hai bên. Nếu lỡ ghi trùng, trang tự hiện "Ảnh đang cập nhật".
 
 ## Đổi ảnh
 
@@ -71,7 +82,7 @@ Cứ thêm mục trước. Trang hiện ô màu nhạt "Ảnh đang cập nhật
 - `dau_trang`: khung lớn đầu trang.
 - `chu_chung`: chữ dùng chung như Trước, Sau, Ảnh đang cập nhật.
 - `nhom`: tên và mô tả ba nhóm.
-- `ket_qua`: ba ảnh kết quả trong khung điện thoại. Chân dung nên theo tỷ lệ 6 × 13. Thiệp và poster ghi thêm `nen` (mã màu nền của tấm đó) để hiện trọn tấm.
+- `ket_qua`: ba ảnh kết quả trong khung điện thoại. Ảnh tỷ lệ 6 × 13 sẽ kín màn hình. Khung ảnh, thiệp và poster ghi thêm `nen` (mã màu nền của tấm đó) để hiện trọn tấm.
 
 ## Xem thử trên máy
 

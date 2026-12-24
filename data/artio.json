@@ -1,7 +1,7 @@
 {
   "dau_trang": {
     "nhan": { "vi": "ARTIO STUDIO", "en": "ARTIO STUDIO" },
-    "ten": { "vi": "Đẹp theo cách bạn. Sáng tạo theo phong cách riêng.", "en": "Your beauty, your style." },
+    "ten": { "vi": "Đẹp theo cách bạn.\nSáng tạo theo\nphong cách riêng.", "en": "Your beauty,\nyour style." },
     "mo_ta": {
       "vi": "Mỗi công cụ được minh họa bằng kết quả trực quan — từ làm đẹp AI, đổi màu tóc, tách nền HD đến thiệp, poster và menu.",
       "en": "Every tool shown through real visual results — from AI beauty, hair color, and HD cutouts to cards, posters, and menus."
@@ -56,20 +56,27 @@
     {
       "id": "cat-ghep",
       "nhom": "lam-dep",
-      "nhan": { "vi": "Editorial Style", "en": "Editorial Style" },
-      "ten": { "vi": "Cắt ghép & Sáng tạo không giới hạn", "en": "Editorial Collage & Creative Style" },
+      "kieu": "nen-sang",
+      "nen": "#f4f0e5",
+      "nhan": { "vi": "Phong cách tạp chí", "en": "Editorial Style" },
+      "ten": { "vi": "Cắt ghép & Sáng tạo", "en": "Collage & Creative Style" },
       "mo_ta": { "vi": "Ghép nhiều ảnh thành một bố cục như trang tạp chí.", "en": "Combine photos into one magazine-style layout." },
       "anh": { "sau": "assets/artio/cat-ghep/sau.webp" },
-      "alt": { "vi": "Ảnh cắt ghép nhóm bạn đeo kính tím theo phong cách tạp chí", "en": "Magazine-style collage of friends in purple sunglasses" }
+      "alt": { "vi": "Ảnh cắt ghép nhóm bạn mặc áo dài và áo lanh ở phố cổ", "en": "Collage of friends in áo dài and linen shirts in an old town" }
     },
     {
       "id": "doi-mau-toc",
       "nhom": "chinh-anh",
-      "kieu": "quang-cao",
-      "ten": { "vi": "Đổi màu tóc AI", "en": "AI Hair Color" },
-      "mo_ta": { "vi": "Đen tuyền, nâu đồng hay vàng khói tự nhiên từng sợi.", "en": "Jet black, copper auburn, or ash blonde with natural strand detail." },
-      "anh": { "sau": "assets/artio/doi-mau-toc/sau.webp" },
-      "alt": { "vi": "Cùng một người với ba màu tóc đen, nâu đồng và vàng khói", "en": "The same person with black, copper, and ash blonde hair" }
+      "kieu": "banner",
+      "ten": { "vi": "Salon tóc AI", "en": "AI Hair Salon" },
+      "tieu_de": { "vi": ["Đổi màu tóc", "trong một chạm"], "en": ["A new hair color", "in one tap"] },
+      "mo_ta": { "vi": "Thử màu trước khi ra tiệm, khuôn mặt vẫn là bạn.", "en": "See it before the salon. Your face stays yours." },
+      "alt": { "vi": "Cô gái áo trắng, tóc", "en": "Woman in a white top, hair color" },
+      "mau_toc": [
+        { "ten": { "vi": "Đỏ nâu", "en": "Auburn" }, "mau": "#8f3f20", "anh": "assets/artio/doi-mau-toc/do-nau.webp" },
+        { "ten": { "vi": "Đen", "en": "Black" }, "mau": "#17181b", "anh": "assets/artio/doi-mau-toc/den.webp" },
+        { "ten": { "vi": "Vàng khói", "en": "Ash blonde" }, "mau": "#a8957e", "anh": "assets/artio/doi-mau-toc/vang-khoi.webp" }
+      ]
     },
     {
       "id": "tach-nen-hd",
@@ -87,8 +94,8 @@
       "mo_ta": { "vi": "Biến ảnh mới chụp thành ảnh cổ điển.", "en": "Give a new photo a classic look." },
       "nhan_truoc": { "vi": "Hiện đại", "en": "Modern" },
       "nhan_sau": { "vi": "Cổ điển", "en": "Classic" },
-      "anh": { "truoc": "assets/artio/digicam/truoc.webp", "sau": "assets/artio/digicam/sau.webp" },
-      "alt": { "vi": "Cô gái áo lụa xanh giữa vườn hoa", "en": "Woman in a green silk top in a flower garden" }
+      "anh": { "truoc": "assets/artio/digicam/truoc.webp", "sau": "" },
+      "alt": { "vi": "Hai cô gái cười ở phố đèn lồng Hội An", "en": "Two women laughing on a lantern street in Hội An" }
     },
     {
       "id": "xoa-vat-the",
@@ -134,15 +141,16 @@
     "nhan": { "vi": "Kết quả làm từ Artio", "en": "Made with Artio" },
     "muc": [
       {
-        "id": "chan-dung",
-        "tab": { "vi": "Chân dung", "en": "Portrait" },
-        "ten": { "vi": "Chân dung tông phim ấm", "en": "Portraits with a warm film look" },
+        "id": "khung-anh",
+        "tab": { "vi": "Khung ảnh", "en": "Frame" },
+        "ten": { "vi": "Khung ảnh đón xuân", "en": "Frames for the new year" },
         "mo_ta": {
-          "vi": "Một chạm Digicam, màu ảnh dịu và ấm hơn, nét mặt giữ nguyên.",
-          "en": "One Digicam tap for softer, warmer color. Your features stay the same."
+          "vi": "Chọn khung, đặt ảnh của bạn vào, lưu và chia sẻ.",
+          "en": "Pick a frame, drop in your photo, then save and share."
         },
-        "anh": "assets/artio/ket-qua/chan-dung.webp",
-        "alt": { "vi": "Chân dung cô gái áo lụa xanh, tông phim ấm từ Artio", "en": "Portrait of a woman in green silk with a warm film look from Artio" }
+        "anh": "assets/artio/khung-anh/ao-dai-xuan.webp",
+        "nen": "#f5f3e8",
+        "alt": { "vi": "Khung ảnh áo dài đón xuân", "en": "Áo dài in spring photo frame" }
       },
       {
         "id": "thiep",

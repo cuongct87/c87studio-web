@@ -87,7 +87,11 @@
     const [span, ratio] = cells[i % cells.length];
     if (total % 2 === 0) return [span, ratio];
     if (total === 1) return ['lg:col-span-12', ratio];
-    return i >= total - 3 ? ['lg:col-span-4', 'aspect-[4/3]'] : [span, ratio];
+    if (i < total - 3) return [span, ratio];
+    // Máy tính bảng xếp 2 cột ở nhóm này: ô cuối trải hết hàng.
+    return groupId === 'chinh-anh' && i === total - 1
+      ? ['sm:col-span-2 lg:col-span-4', 'aspect-[4/3] sm:aspect-[5/2] lg:aspect-[4/3]']
+      : ['lg:col-span-4', 'aspect-[4/3]'];
   }
 
   function tileHtml(tool, i, total) {
@@ -220,7 +224,59 @@
     update();
   }
 
+  // Ảnh nền sáng để trọn tấm, chữ nằm phía trên, cả ô cùng màu với nền ảnh.
+  function brightHtml(tool, i, total) {
+    const [span] = cellLayout(tool.nhom, i, total);
+    return `
+      <button type="button" data-cong-cu="${esc(tool.id)}" class="o-nen-sang text-left ${span}" style="background:${esc(tool.nen || '#f6f3ec')}">
+        <span class="block p-5 pb-3 sm:p-6 sm:pb-3">
+          <span class="block text-[11px] font-bold uppercase tracking-[0.18em] text-[#a8543f]">${esc(t(tool.nhan))}</span>
+          <span class="mt-1 block font-display text-xl font-bold text-zinc-950 sm:text-2xl">${esc(t(tool.ten))}</span>
+          <span class="mt-1 block text-[13px] leading-relaxed text-zinc-600">${esc(t(tool.mo_ta))}</span>
+        </span>
+        <span class="o-nen-sang-anh">${frameHtml()}</span>
+      </button>`;
+  }
+
+  // Banner quảng cáo dựng bằng HTML/CSS: chữ lấy từ JSON nên đổi VI/EN được và luôn nét.
+  function bannerHtml(tool) {
+    const icon = (name, spot) => `<span class="bn-icon ${spot}" aria-hidden="true"><i data-lucide="${name}"></i></span>`;
+    return `
+      <div data-cong-cu="${esc(tool.id)}" class="bn sm:col-span-2 lg:col-span-12">
+        <div class="bn-chu">
+          <span class="bn-nhan">${esc(t(tool.ten))}</span>
+          <h3>${t(tool.tieu_de).map((line) => `<span>${esc(line)}</span>`).join('')}</h3>
+          <p>${esc(t(tool.mo_ta))}</p>
+        </div>
+        <div class="bn-san">
+          <div class="bn-may"><div class="bn-man">${frameHtml()}</div></div>
+          ${icon('palette', 'bn-i1')}${icon('sparkles', 'bn-i2')}${icon('droplet', 'bn-i3')}
+          <div class="bn-mau">${tool.mau_toc.map((x, k) => `
+            <button type="button" data-mau="${k}"><span class="bn-anh">${frameHtml()}</span><span class="bn-ten"><i style="background:${esc(x.mau)}"></i>${esc(t(x.ten))}</span></button>`).join('')}
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function bindBanner(el, tool) {
+    const big = el.querySelector('.bn-man .khung');
+    const buttons = [...el.querySelectorAll('[data-mau]')];
+    const alt = (x) => `${t(tool.alt)} ${t(x.ten).toLowerCase()}`;
+    const show = (k) => {
+      view.tone[tool.id] = k;
+      setImage(big, tool.mau_toc[k].anh, alt(tool.mau_toc[k]));
+      buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === k));
+    };
+    buttons.forEach((b, k) => {
+      setImage(b.querySelector('.khung'), tool.mau_toc[k].anh, '');
+      b.addEventListener('click', () => show(k));
+    });
+    show(view.tone[tool.id] || 0);
+  }
+
   const KINDS = {
+    banner: [bannerHtml, bindBanner],
+    'nen-sang': [brightHtml, (el, tool) => bindTile(el, tool)],
     'so-sanh': [compareHtml, (el, tool) => bindCompare(el, tool)],
     'xep-lop': [scatterHtml, bindScatter],
     'bo-suu-tap': [galleryHtml, bindGallery],
@@ -243,7 +299,8 @@
     const after = el.querySelector('.khung-sau');
     const tones = tool.tong || [];
     const buttons = [...el.querySelectorAll('[data-tong]')];
-    const images = tool.anh || {};
+    const images = { ...tool.anh };
+    if (images.sau && images.sau === images.truoc) images.sau = ''; // không dùng một ảnh cho cả hai bên
     const refresh = () => stage.classList.toggle('thieu-ca-hai',
       before.classList.contains('thieu-anh') && after.classList.contains('thieu-anh'));
     let preloaded = false;
@@ -344,7 +401,8 @@
 
     $('artio-groups').innerHTML = groups.map((g, n) => {
       const list = tools.filter((x) => x.nhom === g.id);
-      const cells = list.map((x, i) => kindOf(x)[0](x, i, list.length)).join('');
+      const small = list.filter((x) => x.kieu !== 'banner'); // banner chiếm trọn hàng, không tính vào cách xếp ô
+      const cells = list.map((x) => kindOf(x)[0](x, small.indexOf(x), small.length)).join('');
       return `
         <section id="artio-${esc(g.id)}" class="scroll-mt-24 pt-16">
           <div class="mb-6 flex items-end justify-between gap-4 border-b border-zinc-200 pb-4">
