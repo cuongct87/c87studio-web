@@ -54,7 +54,22 @@ nav a:hover { color: var(--text); }
 .doc h1 { font-size: 30px; margin-bottom: 4px; }
 .doc h2 { font-size: 20px; margin-top: 28px; }
 .doc p, .doc li { color: #d3d8e1; }
+.doc hr { border: 0; border-top: 1px solid var(--line); margin: 36px 0; }
+.doc details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 0 16px; margin-top: 12px; }
+.doc summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
+.doc dt { font-weight: 600; }
+.doc dd { color: #d3d8e1; margin: 0 0 12px; }
+@media (max-width: 760px) {
+  .doc { padding-inline: 20px; }
+}
 .muted { color: var(--muted); }
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 footer .wrap { padding: 22px 20px; display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
 footer a { color: var(--muted); }
+/* Chuyển ngôn ngữ VI | EN (assets/lang.js). Không có JavaScript thì hiện cả hai bản như cũ. */
+.lang-switch { margin-left: 18px; display: inline-flex; align-items: center; gap: 4px; color: var(--line); }
+.lang-switch button { background: none; border: 0; padding: 4px 2px; font: inherit; font-size: 14px; color: var(--muted); cursor: pointer; }
+.lang-switch button[aria-pressed="true"] { color: var(--text); font-weight: 700; }
+html[data-ui="en"] main [lang="vi"], html[data-ui="vi"] main [lang="en"] { display: none; }
+html[data-ui] main.doc > hr { display: none; }
+@media (max-width: 420px) { nav a { margin-left: 12px; } .lang-switch { margin-left: 12px; } }
