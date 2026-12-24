@@ -133,7 +133,14 @@
       "nhom": "thiet-ke",
       "kieu": "bo-suu-tap",
       "ten": { "vi": "Khung ảnh", "en": "Photo Frames" },
-      "mo_ta": { "vi": "42 mẫu miễn phí. Bấm để xem 6 mẫu nổi bật.", "en": "42 free designs. Tap to see 6 favorites." },
+      "nhan": { "vi": "Miễn phí · 42 mẫu", "en": "Free · 42 designs" },
+      "mo_ta": { "vi": "Gắn ảnh vào khung đẹp có sẵn,\nsửa chữ tiếng Việt", "en": "Add your photo to a ready-made frame,\nthen edit the Vietnamese text" },
+      "nut": { "vi": "Mở kho khung", "en": "Browse frames" },
+      "xoe": [
+        "assets/artio/khung-anh/ao-dai-xuan.webp",
+        "assets/artio/khung-anh/xuan-an-khang.webp",
+        "assets/artio/khung-anh/lavender.webp"
+      ],
       "bo_anh": [
         { "ten": { "vi": "Xuân an khang", "en": "Lunar New Year" }, "anh": "assets/artio/khung-anh/xuan-an-khang.webp" },
         { "ten": { "vi": "Giáng sinh an lành", "en": "Merry Christmas" }, "anh": "assets/artio/khung-anh/noel.webp" },

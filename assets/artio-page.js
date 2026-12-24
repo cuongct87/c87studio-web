@@ -12,7 +12,7 @@
       grid: 'grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-12',
       o: [['lg:col-span-6', 'aspect-[3/2]']]
     },
-    'thiet-ke': { grid: 'grid gap-6 lg:grid-cols-12', o: [['lg:col-span-8', 'aspect-[4/3]'], ['lg:col-span-4', 'aspect-[4/3]']] }
+    'thiet-ke': { grid: 'grid gap-6 lg:grid-cols-12', o: [['lg:col-span-12', 'aspect-[4/3]']] }
   };
 
   const view = { data: null, lang: 'en', openModal: null, tone: {}, slider: {}, screen: 0 };
@@ -175,19 +175,27 @@
     });
   }
 
-  // Khung ảnh: một ảnh đại diện, bấm vào mở bộ sưu tập vuốt ngang.
+  // Khung ảnh: thẻ tối, ba khung xòe như quân bài. Bấm cả thẻ hoặc nút đều mở bộ sưu tập vuốt ngang.
   function galleryHtml(tool, i, total) {
     const [span] = cellLayout(tool.nhom, i, total);
     return `
-      <button type="button" data-cong-cu="${esc(tool.id)}" aria-haspopup="dialog" class="o-khung text-left ${span}">
-        <span class="o-khung-anh">${frameHtml()}<span class="o-khung-mo"><i data-lucide="images" class="h-4 w-4"></i></span></span>
-        ${captionHtml(tool)}
-      </button>`;
+      <div data-cong-cu="${esc(tool.id)}" class="the-khung ${span}">
+        <div class="tk-chu">
+          <span class="tk-nhan">${esc(t(tool.nhan))}</span>
+          <h3>${esc(t(tool.ten))}</h3>
+          <p>${esc(t(tool.mo_ta))}</p>
+          <button type="button" class="tk-nut" aria-haspopup="dialog">${esc(t(tool.nut))} <span aria-hidden="true">›</span></button>
+        </div>
+        <div class="tk-xoe">${(tool.xoe || []).slice(0, 3).map(() => `<span class="tk-la">${frameHtml()}</span>`).join('')}</div>
+      </div>`;
   }
 
   function bindGallery(el, tool) {
     const items = tool.bo_anh || [];
-    if (items.length) setImage(el.querySelector('.khung'), items[0].anh, t(items[0].ten));
+    el.querySelectorAll('.tk-la .khung').forEach((frame, k) => {
+      const item = items.find((x) => x.anh === tool.xoe[k]);
+      setImage(frame, tool.xoe[k], item ? t(item.ten) : '');
+    });
     el.addEventListener('click', () => { if (items.length) openGallery(tool, items); });
   }
 

@@ -210,12 +210,69 @@
   .xep-lop button:nth-child(3) { --x: 47%; --y: 5%; --rong: 29%; --nghieng: -3deg; --lop: 2; }
   .xep-lop button:nth-child(4) { --x: 67%; --y: 30%; --rong: 29%; --nghieng: 8deg; }
 }
+@media (min-width: 1024px) {
+  .xep-lop { aspect-ratio: 5 / 2; }
+  .xep-lop button:nth-child(1) { --x: 5%; --y: 8%; --rong: 23%; --nghieng: -6deg; }
+  .xep-lop button:nth-child(2) { --x: 27%; --y: 15%; --rong: 24%; --nghieng: 4deg; }
+  .xep-lop button:nth-child(3) { --x: 50%; --y: 6%; --rong: 23%; --nghieng: -3deg; }
+  .xep-lop button:nth-child(4) { --x: 71%; --y: 15%; --rong: 24%; --nghieng: 6deg; }
+}
 
-/* Khung ảnh: một ảnh đại diện, bấm vào mở bộ sưu tập. */
-.o-khung { display: flex; flex-direction: column; }
-.o-khung-anh { position: relative; display: block; width: 100%; max-width: 380px; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 1rem; box-shadow: 0 22px 44px -20px rgba(24, 16, 32, 0.38), 0 4px 12px rgba(24, 16, 32, 0.08); transition: transform 0.35s ease; }
-.o-khung:hover .o-khung-anh { transform: translateY(-3px); }
-.o-khung-mo { position: absolute; right: 12px; top: 12px; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 999px; background: rgba(255, 255, 255, 0.95); color: #0a0a0b; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18); }
+/* Thẻ Khung ảnh: giống thẻ trong app Artio, chữ bên trái, ba khung 4:5 xòe bên phải. */
+.the-khung {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 1.5rem;
+  padding: 32px 24px 28px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 0% 45%, rgba(92, 24, 58, 0.5) 0, transparent 42%),
+    radial-gradient(circle at 48% 100%, rgba(36, 38, 78, 0.55) 0, transparent 52%),
+    #17141b;
+}
+.tk-chu { position: relative; z-index: 1; }
+.tk-nhan { display: inline-block; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 700; color: #ecd5e0; background: #4a2437; }
+.the-khung h3 { margin-top: 14px; font-family: 'Playfair Display', Georgia, serif; font-size: 40px; font-weight: 700; line-height: 1.2; letter-spacing: 0; }
+.the-khung p { margin-top: 8px; max-width: 25em; font-size: 16px; line-height: 1.55; color: #cfc8d3; text-wrap: balance; white-space: pre-line; }
+.tk-nut { margin-top: 18px; padding: 8px 0; font-size: 16px; font-weight: 700; color: #fff; }
+.tk-nut span { display: inline-block; margin-left: 2px; transition: transform 0.25s ease; }
+.the-khung:hover .tk-nut span { transform: translateX(4px); }
+.tk-nut:focus-visible { outline: 3px solid #f0a8c8; outline-offset: 4px; border-radius: 6px; }
+.tk-xoe { position: relative; width: 100%; max-width: 520px; margin: 18px auto 0; aspect-ratio: 100 / 66; }
+.tk-la {
+  position: absolute;
+  overflow: hidden;
+  width: 41%;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  border: 4px solid #2b2330;
+  background: #2b2330;
+  box-shadow: 0 26px 40px -14px rgba(0, 0, 0, 0.7), 0 8px 18px rgba(0, 0, 0, 0.35);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tk-la .khung { border-radius: 12px; }
+.tk-la:nth-child(1) { left: 6%; top: 11%; transform: rotate(-9deg); }
+.tk-la:nth-child(2) { z-index: 2; left: 27%; top: 2%; width: 46%; }
+.tk-la:nth-child(3) { right: 6%; top: 11%; transform: rotate(9deg); }
+@media (hover: hover) {
+  .the-khung:hover .tk-la:nth-child(1) { transform: translateX(-2%) rotate(-11deg); }
+  .the-khung:hover .tk-la:nth-child(2) { transform: translateY(-2%); }
+  .the-khung:hover .tk-la:nth-child(3) { transform: translateX(2%) rotate(11deg); }
+}
+@media (min-width: 640px) {
+  .the-khung { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 12px; padding: 36px 28px 36px 36px; }
+  .tk-xoe { margin-top: 0; }
+}
+@media (min-width: 1024px) {
+  .the-khung { grid-template-columns: 1fr 1fr; padding: 52px 56px 52px 72px; }
+  .tk-nhan { font-size: 15px; padding: 8px 18px; }
+  .the-khung h3 { font-size: 60px; }
+  .the-khung p { font-size: 20px; }
+  .tk-nut { font-size: 19px; margin-top: 26px; }
+  .tk-xoe { max-width: 560px; }
+}
+
 .bo-anh { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; outline: none; }
 .bo-anh::-webkit-scrollbar { display: none; }
 .bo-anh figure { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; }
@@ -226,5 +283,5 @@
 .khung.vua-khung .khung-img { object-fit: contain; }
 
 @media (prefers-reduced-motion: reduce) {
-  .o-quang-cao, .xep-lop button, .o-khung-anh, .bn-mau button { transition: none; }
+  .o-quang-cao, .xep-lop button, .tk-la, .tk-nut span, .bn-mau button { transition: none; }
 }
