@@ -4,57 +4,141 @@
 <meta charset="utf-8">
 <script>if(location.protocol==="http:"&&/(^|\.)c87studio\.com$/.test(location.hostname))location.replace("https://"+location.host+location.pathname+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>C87 Studio — Ứng dụng cho người Việt</title>
-<meta name="title-en" content="C87 Studio — Small apps, carefully made">
-<meta name="description" content="C87 Studio làm ứng dụng điện thoại: C87 Travel (bản đồ du lịch, lịch trình theo tỉnh) và Artio (chỉnh ảnh, làm đẹp bằng AI, làm thiệp và logo trên điện thoại).">
+<title>C87 Studio — Artio & C87 Travel</title>
+<meta name="title-en" content="C87 Studio — Artio & C87 Travel">
+<meta name="description" content="C87 Studio làm 2 ứng dụng miễn phí: Artio (chỉnh ảnh, làm đẹp bằng AI, làm thiệp, logo) và C87 Travel (lịch trình du lịch theo tỉnh, bản đồ nơi đã đến).">
 <link rel="canonical" href="https://c87studio.com/">
 <meta property="og:site_name" content="C87 Studio">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:type" content="website">
-<meta property="og:title" content="C87 Studio — Ứng dụng cho người Việt">
-<meta property="og:description" content="C87 Studio làm ứng dụng điện thoại: C87 Travel (bản đồ du lịch, lịch trình theo tỉnh) và Artio (chỉnh ảnh, làm đẹp bằng AI, làm thiệp và logo trên điện thoại).">
+<meta property="og:title" content="C87 Studio — Artio & C87 Travel">
+<meta property="og:description" content="Hai ứng dụng miễn phí: Artio chỉnh ảnh bằng AI, C87 Travel lên lịch trình du lịch.">
 <meta property="og:url" content="https://c87studio.com/">
 <meta property="og:image" content="https://c87studio.com/assets/c87-chia-se.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/c87-icon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="preload" as="image" href="/assets/v2/artio-anh-mau.webp" fetchpriority="high">
+<link rel="stylesheet" href="/assets/v2.css">
 <script src="/assets/lang.js"></script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gp" viewBox="0 0 24 24"><path fill="#fff" d="M4.2 2.4c-.3.3-.4.7-.4 1.2v16.8c0 .5.1.9.4 1.2l9.4-9.6-9.4-9.6zm10.6 10.8 2.6 2.7-11.1 6.4 8.5-9.1zm3.9-3.1 2.4 1.4c.8.5.8 1.3 0 1.8l-2.5 1.4-2.8-2.3 2.9-2.3zM6.3 1.7l11.1 6.4-2.6 2.7-8.5-9.1z"/></symbol>
+</svg>
+
 <header class="top"><div class="wrap">
-  <a class="brand" href="/"><img src="/assets/c87-logo.svg" alt="" width="32" height="32">C87<span>·</span>Studio</a>
-  <nav><a href="/tourpin/">C87 Travel</a><a href="/artio/">Artio</a></nav>
+  <a class="brand" href="/"><img src="/assets/c87-logo.svg" alt="" width="28" height="28">C87 STUDIO</a>
+  <nav>
+    <a href="#artio">Artio</a>
+    <a href="#travel">C87 Travel</a>
+    <a class="hide-s" href="/ho-tro.html" data-en="Support">Hỗ trợ</a>
+  </nav>
 </div></header>
 
-<main class="wrap">
-  <section class="hero">
-    <h1 data-en="Small apps, carefully made, for everyday life in Vietnam">Ứng dụng nhỏ, làm kỹ, cho người Việt</h1>
-    <p data-en="C87 Studio builds mobile apps in Can Tho, Vietnam. No intrusive ads, and your data is respected.">C87 Studio là nhóm làm ứng dụng ở Cần Thơ. Không quảng cáo chen ngang, dữ liệu của bạn được tôn trọng.</p>
+<main>
+  <!-- 1. Hero tĩnh: 1 ảnh chốt + 2 nút tải -->
+  <section class="hero gridbg">
+    <div class="wrap">
+      <div>
+        <p class="kicker" data-en="Free apps · Android">Ứng dụng miễn phí · Android</p>
+        <h1 class="big" data-en='Look <span class="a">better.</span><br>Go <span class="t">further.</span>'>Đẹp <span class="a">hơn.</span><br>Đi <span class="t">xa hơn.</span></h1>
+        <p class="lead" data-en="Artio edits your photos with AI in a few taps. C87 Travel gives you a ready itinerary wherever you go.">Artio chỉnh ảnh bằng AI chỉ vài chạm. C87 Travel cho bạn lịch trình có sẵn, đi đâu cũng biết chơi gì.</p>
+        <div class="ctas">
+          <a class="play artio" href="https://play.google.com/store/apps/details?id=vn.c87.artio&amp;utm_source=c87studio&amp;utm_medium=web&amp;utm_campaign=home-hero"><svg><use href="#gp"/></svg><span><small data-en="Get Artio on">Tải Artio trên</small><b>Google Play</b></span></a>
+          <a class="play travel" href="https://play.google.com/store/apps/details?id=vn.c87.tourpin&amp;utm_source=c87studio&amp;utm_medium=web&amp;utm_campaign=home-hero"><svg><use href="#gp"/></svg><span><small data-en="Get C87 Travel on">Tải C87 Travel trên</small><b>Google Play</b></span></a>
+        </div>
+        <p class="note" data-en="Android phones. No iPhone version yet.">Dành cho điện thoại Android. Chưa có bản iPhone.</p>
+      </div>
+      <div class="stage">
+        <div class="ba" style="--x:50%">
+          <img class="after" src="/assets/v2/artio-anh-mau.webp" alt="Ảnh sau khi làm đẹp bằng Artio" data-alt-en="Photo after Artio AI beauty" width="720" height="481" fetchpriority="high">
+          <img class="before" src="/assets/v2/artio-anh-mau.webp" alt="" width="720" height="481">
+          <span class="bar"></span><span class="knob" aria-hidden="true">‹ ›</span>
+          <span class="lbl l" data-en="BEFORE">TRƯỚC</span><span class="lbl r" data-en="AFTER · ARTIO">SAU · ARTIO</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Kéo để so sánh trước và sau" data-aria-label-en="Drag to compare before and after">
+          <span class="tam">ẢNH TẠM — thay bằng cặp ảnh thật chạy Artio</span>
+        </div>
+        <div class="phone"><img src="/assets/v2/travel-trang-chu.webp" alt="Màn hình C87 Travel" data-alt-en="C87 Travel screen" width="420" height="747"></div>
+      </div>
+    </div>
   </section>
 
-  <section class="apps">
-    <article class="app">
-      <img src="/assets/c87-travel.png" alt="Biểu tượng C87 Travel" data-alt-en="C87 Travel icon">
-      <span class="tag" data-en="On Google Play">Đã có trên CH Play</span>
-      <h2>C87 Travel</h2>
-      <p data-en="A travel map for Vietnam: find great spots across 34 provinces, use ready-made itineraries, mark where you have been and shoot photos with filters. Sign in with Google to keep everything when you change phones.">Bản đồ du lịch: tìm điểm đẹp theo 34 tỉnh, dùng lịch trình có sẵn, đánh dấu nơi đã đến, chụp ảnh có bộ lọc. Đăng nhập Google là tự lưu, đổi máy vẫn còn.</p>
-      <div class="btns">
-        <a class="btn main" href="https://play.google.com/store/apps/details?id=vn.c87.tourpin" data-en="Get it on Google Play">Tải trên CH Play</a>
-        <a class="btn" href="/tourpin/" data-en="Learn more">Tìm hiểu</a>
+  <!-- 2. Artio: 4 kết quả -->
+  <section class="sect artio" id="artio">
+    <div class="wrap">
+      <div class="sect-head">
+        <div>
+          <p class="kicker">[ 01 / Artio ]</p>
+          <h2 class="big" data-en='Beautiful, your way<span class="dot">.</span>'>Đẹp theo cách bạn<span class="dot">.</span></h2>
+          <p class="sub" data-en="No need to know how AI works. Pick a photo, tap once, see the result.">Không cần biết AI chạy thế nào. Chọn ảnh, bấm một lần, thấy ngay kết quả.</p>
+        </div>
       </div>
-    </article>
-    <article class="app">
-      <img src="/assets/artio.png" alt="Biểu tượng Artio" data-alt-en="Artio icon">
-      <span class="tag" data-en="On Google Play">Đã có trên CH Play</span>
-      <h2>Artio</h2>
-      <p data-en="Edit photos, retouch and apply makeup with AI, try new hairstyles, remove objects and cut out backgrounds in HD. Make cards, logos, posters, menus and photo frames right on your phone.">Chỉnh ảnh, làm đẹp và trang điểm bằng AI, thử kiểu tóc, xóa vật thừa, tách nền HD. Làm thiệp, logo, poster, menu, khung ảnh ngay trên điện thoại.</p>
-      <div class="btns">
-        <a class="btn main" href="https://play.google.com/store/apps/details?id=vn.c87.artio" data-en="Get it on Google Play">Tải trên CH Play</a>
-        <a class="btn" href="/artio/" data-en="Learn more">Tìm hiểu</a>
+      <div class="cards">
+        <article class="card">
+          <div class="pic"><img src="/assets/v2/artio-lamdep.webp" alt="Làm đẹp AI trong Artio" data-alt-en="AI beauty in Artio" width="420" height="746" loading="lazy"></div>
+          <div class="txt"><h3 data-en="Glow in every photo">Tỏa sáng trong từng ảnh</h3><p data-en="AI beauty and makeup: Natural, Korean, Douyin.">Làm đẹp, trang điểm AI: Tự nhiên, Hàn Quốc, Douyin.</p></div>
+        </article>
+        <article class="card">
+          <div class="pic"><img src="/assets/v2/artio-toc.webp" alt="Đổi màu tóc AI trong Artio" data-alt-en="AI hair color in Artio" width="420" height="746" loading="lazy"></div>
+          <div class="txt"><h3 data-en="Try a new look">Thử diện mạo mới</h3><p data-en="New hairstyles and hair colors in seconds.">Đổi kiểu tóc, màu tóc trong vài giây.</p>
+            <div class="swatch" aria-hidden="true"><i style="background:#1c1a1a"></i><i style="background:#8a5a3c"></i><i style="background:#a5552c"></i><i style="background:#7a1f2f"></i><i style="background:#8d8278"></i></div></div>
+        </article>
+        <article class="card">
+          <div class="pic empty"><span>ẢNH TẠM<br>Cặp Trước/Sau thật:<br>Xóa vật thể / Tách nền</span></div>
+          <div class="txt"><h3 data-en="Clean up any photo">Ảnh nào cũng gọn</h3><p data-en="Circle what you don't want, AI removes it. HD background cutout.">Khoanh vật thừa, AI tự xóa. Tách nền HD sắc nét.</p></div>
+        </article>
+        <article class="card">
+          <div class="pic"><img src="/assets/v2/artio-thietke.webp" alt="Thiết kế thiệp, logo trong Artio" data-alt-en="Design cards and logos in Artio" width="420" height="746" loading="lazy"></div>
+          <div class="txt"><h3 data-en="Anyone can design">Ai cũng thiết kế được</h3><p data-en="Cards, logos, posters, menus and 42 photo frames.">Thiệp, logo, poster, menu và 42 khung ảnh.</p></div>
+        </article>
       </div>
-    </article>
+      <div class="ctas" style="margin-top:30px">
+        <a class="play artio" href="https://play.google.com/store/apps/details?id=vn.c87.artio&amp;utm_source=c87studio&amp;utm_medium=web&amp;utm_campaign=home-artio"><svg><use href="#gp"/></svg><span><small data-en="Get Artio on">Tải Artio trên</small><b>Google Play</b></span></a>
+        <a class="link-more" href="/artio/" data-en="See all tools →">Xem đủ công cụ →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. C87 Travel -->
+  <section class="sect travel" id="travel">
+    <div class="wrap grid2">
+      <div>
+        <p class="kicker">[ 02 / C87 Travel ]</p>
+        <h2 class="big" data-en='A plan for every trip<span class="dot">.</span>'>Đi đâu cũng có lịch trình<span class="dot">.</span></h2>
+        <p class="sub" style="margin-bottom:28px" data-en="See a beautiful place, then let the app plan it and keep it for you.">Thấy cảnh đẹp, app giúp bạn lên lịch trình và giữ lại chuyến đi đó.</p>
+        <ul class="feats">
+          <li><span class="n">1</span><div><b data-en="Ready itineraries by province">Lịch trình có sẵn theo tỉnh</b><span data-en="Pick a province, use a real trip someone shared.">Chọn tỉnh, dùng ngay chuyến đi người khác đã chia sẻ.</span></div></li>
+          <li><span class="n">2</span><div><b data-en="Weather, directions, photo tips">Thời tiết, chỉ đường, mẹo chụp</b><span data-en="Everything for each stop on one screen.">Mỗi điểm đến có đủ trên một màn hình.</span></div></li>
+          <li><span class="n">3</span><div><b data-en="Your own travel map">Bản đồ của riêng bạn</b><span data-en="Check in and pin every place you've been.">Check-in, ghim lại mọi nơi bạn đã đến.</span></div></li>
+        </ul>
+        <div class="ctas">
+          <a class="play travel" href="https://play.google.com/store/apps/details?id=vn.c87.tourpin&amp;utm_source=c87studio&amp;utm_medium=web&amp;utm_campaign=home-travel"><svg><use href="#gp"/></svg><span><small data-en="Get C87 Travel on">Tải C87 Travel trên</small><b>Google Play</b></span></a>
+          <a class="link-more" href="/tourpin/" data-en="Learn more →">Tìm hiểu →</a>
+        </div>
+        <p class="reach" data-en="In 16 languages · available in 178 countries">16 thứ tiếng · có ở 178 quốc gia</p>
+      </div>
+      <div class="collage">
+        <figure class="pol p1"><img src="/assets/diem/hon-son.jpg" alt="Hòn Sơn" width="480" height="600" loading="lazy"><em>Hòn Sơn</em></figure>
+        <figure class="pol p2"><img src="/assets/diem/ninh-kieu.jpg" alt="Bến Ninh Kiều" width="480" height="600" loading="lazy"><em>Ninh Kiều</em></figure>
+        <figure class="pol p3"><img src="/assets/diem/bai-truong.jpg" alt="Bãi Trường" width="480" height="600" loading="lazy"><em>Phú Quốc</em></figure>
+        <div class="phone"><img src="/assets/v2/travel-lich-trinh.webp" alt="Lịch trình trong C87 Travel" data-alt-en="Itinerary in C87 Travel" width="420" height="747" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Vì sao C87 -->
+  <section class="why">
+    <div class="wrap">
+      <p class="kicker">[ C87 Studio ]</p>
+      <h2 class="big" style="font-size:clamp(32px,4.6vw,52px)" data-en="Small apps, carefully made.">Ứng dụng nhỏ, làm kỹ.</h2>
+      <div class="row">
+        <div class="item"><b data-en="Free">Miễn phí</b><span data-en="Editing, design and trip planning cost nothing.">Chỉnh ảnh, thiết kế, lên lịch trình đều không mất tiền.</span></div>
+        <div class="item"><b data-en="No intrusive ads">Không quảng cáo chen ngang</b><span data-en="Nothing pops up while you work.">Không có gì bật ra giữa lúc bạn đang dùng.</span></div>
+        <div class="item"><b data-en="Your data, respected">Tôn trọng dữ liệu</b><span data-en="Photos go to AI only when you tap to use it.">Ảnh chỉ gửi đi xử lý AI khi bạn bấm dùng.</span></div>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -69,5 +153,13 @@
     <a href="/ho-tro.html" data-en="Support">Hỗ trợ</a>
   </span>
 </div></footer>
+
+<script>
+// Thanh kéo Trước / Sau: kéo ngang bằng ngón tay hoặc chuột, bàn phím dùng mũi tên.
+document.querySelectorAll('.ba input[type=range]').forEach(function (r) {
+  var box = r.closest('.ba');
+  r.addEventListener('input', function () { box.style.setProperty('--x', r.value + '%'); });
+});
+</script>
 </body>
 </html>
