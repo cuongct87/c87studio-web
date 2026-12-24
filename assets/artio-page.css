@@ -52,6 +52,13 @@
 .ba-stage.thieu-ca-hai { cursor: default; }
 .ba-stage.thieu-ca-hai .khung-sau .khung-chu { left: 50%; }
 .ba-stage.thieu-ca-hai .ba-chi-khi-co { display: none; }
+/* Ô hẹp: chữ xuống dưới ảnh để không che người và vật ở đáy ảnh. */
+@media (max-width: 1023px) {
+  .ba-stage .dai-chu { display: none; }
+}
+@media (min-width: 1024px) {
+  .chu-duoi { display: none; }
+}
 
 /* Hai ảnh kiểu quảng cáo (Đổi màu tóc, Tách nền): ảnh trong rõ, chữ trên dải tối mỏng ở đáy.
    Ảnh gốc rộng 680px nên ô không bao giờ rộng hơn. */

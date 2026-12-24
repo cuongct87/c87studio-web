@@ -108,11 +108,12 @@
       "id": "xoa-vat-the",
       "nhom": "chinh-anh",
       "ten": { "vi": "Xóa vật thể AI", "en": "AI Object Eraser" },
-      "mo_ta": { "vi": "Xóa người hoặc vật thừa khỏi ảnh.", "en": "Remove unwanted people or objects." },
+      "mo_ta": { "vi": "Xóa người đi ngang, giữ lại khung cảnh trọn vẹn.", "en": "Remove passersby, keep the whole scene." },
       "nhan_truoc": { "vi": "Chưa xóa", "en": "Original" },
       "nhan_sau": { "vi": "Đã xóa", "en": "Erased" },
-      "anh": { "truoc": "", "sau": "" },
-      "alt": { "vi": "Ảnh trước và sau khi xóa vật thể", "en": "Photo before and after object removal" }
+      "anh": { "truoc": "assets/artio/xoa-vat-the/truoc.webp", "sau": "assets/artio/xoa-vat-the/sau.webp" },
+      "vi_tri": 75,
+      "alt": { "vi": "Cầu đi bộ Ninh Kiều về đêm", "en": "Ninh Kiều pedestrian bridge at night" }
     },
     {
       "id": "thiep-poster-menu",

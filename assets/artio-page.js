@@ -138,6 +138,7 @@
           <span class="${badge} right-4 bg-white/95 text-zinc-950 ba-chi-khi-co">${esc(sideName(tool, 'sau'))}</span>
           ${name}
         </div>
+        ${tones ? '' : `<div class="chu-duoi">${captionHtml(tool)}</div>`}
         ${tones ? `
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-1.5 whitespace-nowrap"><span class="w-full text-xs font-bold uppercase tracking-wider text-zinc-400 sm:w-auto">${esc(label('tong_anh'))}</span>${tones}</div>
@@ -328,10 +329,10 @@
     setImage(before, images.truoc, `${t(tool.alt)} — ${sideName(tool, 'truoc')}`, refresh);
     buttons.forEach((b, i) => b.addEventListener('click', () => showTone(i)));
     showTone(view.tone[tool.id] || 0);
-    bindSlider(stage, tool.id);
+    bindSlider(stage, tool.id, tool.vi_tri);
   }
 
-  function bindSlider(stage, id) {
+  function bindSlider(stage, id, first = 50) {
     const input = stage.querySelector('.ba-input');
     const clip = stage.querySelector('.ba-before');
     const line = stage.querySelector('.ba-line');
@@ -374,7 +375,7 @@
     });
     stage.addEventListener('pointercancel', () => { start = null; });
     input.addEventListener('input', () => show(input.value));
-    show(view.slider[id] === undefined ? 50 : view.slider[id]);
+    show(view.slider[id] === undefined ? first : view.slider[id]);
   }
 
   /* ---------- Các phần của trang ---------- */

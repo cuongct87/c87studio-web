@@ -49,12 +49,11 @@ Thứ tự trên trang theo thứ tự trong file. Ô tự xếp chỗ, kể c�
 
 Mỗi tấm trong `bo_anh` có `ten` (`vi`, `en`) và `anh`.
 
-## Xóa vật thể: thêm ảnh khi có
+## Xóa vật thể: đổi cặp ảnh
 
-Mục `xoa-vat-the` đang để trống hai ảnh nên trang hiện "Ảnh đang cập nhật". Khi có cặp ảnh từ Artio:
+Hai ảnh phải cùng một tấm, cùng kích thước, cắt bằng đúng một khung (tỷ lệ 3 × 2), nếu không kéo thanh sẽ lệch hình. Chép đè `assets/artio/xoa-vat-the/truoc.webp` và `sau.webp`.
 
-1. Chép vào `assets/artio/xoa-vat-the/truoc.webp` và `sau.webp`, cùng một tấm, cùng kích thước, tỷ lệ 3 × 2.
-2. Điền hai đường dẫn đó vào `anh.truoc` và `anh.sau`. Thanh kéo tự hiện.
+`vi_tri` là chỗ thanh kéo đứng lúc mở trang, từ 5 đến 95. Không ghi thì đứng giữa. Đặt gần chỗ có người bị xóa để thấy ngay khác biệt.
 
 ## Digicam: thêm ảnh cổ điển khi có
 
