@@ -138,11 +138,11 @@
       "nut": { "vi": "Mở kho khung", "en": "Browse frames" },
       "xoe": [
         "assets/artio/khung-anh/ao-dai-xuan.webp",
-        "assets/artio/khung-anh/xuan-an-khang.webp",
+        "assets/artio/khung-anh/tet-ben-nhau.webp",
         "assets/artio/khung-anh/lavender.webp"
       ],
       "bo_anh": [
-        { "ten": { "vi": "Xuân an khang", "en": "Lunar New Year" }, "anh": "assets/artio/khung-anh/xuan-an-khang.webp" },
+        { "ten": { "vi": "Tết bên nhau", "en": "Tết together" }, "anh": "assets/artio/khung-anh/tet-ben-nhau.webp" },
         { "ten": { "vi": "Giáng sinh an lành", "en": "Merry Christmas" }, "anh": "assets/artio/khung-anh/noel.webp" },
         { "ten": { "vi": "Vườn hoa của em", "en": "Flower garden" }, "anh": "assets/artio/khung-anh/lavender.webp" },
         { "ten": { "vi": "Bản sắc", "en": "Editorial" }, "anh": "assets/artio/khung-anh/editorial.webp" },
