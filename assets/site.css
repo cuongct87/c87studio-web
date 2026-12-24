@@ -66,3 +66,10 @@ nav a:hover { color: var(--text); }
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 footer .wrap { padding: 22px 20px; display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
 footer a { color: var(--muted); }
+/* Chuyển ngôn ngữ VI | EN (assets/lang.js). Không có JavaScript thì hiện cả hai bản như cũ. */
+.lang-switch { margin-left: 18px; display: inline-flex; align-items: center; gap: 4px; color: var(--line); }
+.lang-switch button { background: none; border: 0; padding: 4px 2px; font: inherit; font-size: 14px; color: var(--muted); cursor: pointer; }
+.lang-switch button[aria-pressed="true"] { color: var(--text); font-weight: 700; }
+html[data-ui="en"] main [lang="vi"], html[data-ui="vi"] main [lang="en"] { display: none; }
+html[data-ui] main.doc > hr { display: none; }
+@media (max-width: 420px) { nav a { margin-left: 12px; } .lang-switch { margin-left: 12px; } }
