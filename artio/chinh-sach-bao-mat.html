@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <script>if(location.protocol==="http:"&&/(^|\.)c87studio\.com$/.test(location.hostname))location.replace("https://"+location.host+location.pathname+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chính sách bảo mật — Artio | C87 Studio</title>
+<title>Chính sách bảo mật — C87 Artio | C87 Studio</title>
+<meta name="description" content="Chính sách bảo mật của C87 Artio: tài khoản Google, khi nào ảnh được gửi đi để xử lý AI, ai xử lý, lưu bao lâu, cách tắt AI và xóa tài khoản.">
 <link rel="icon" href="/assets/artio.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
@@ -17,31 +18,77 @@
 </div></header>
 
 <main class="wrap doc">
-  <h1>Chính sách bảo mật của Artio</h1>
-  <p class="muted">Cập nhật: 18/11/2026</p>
-  <p>Artio là ứng dụng thiết kế ảnh do C87 Studio làm. Artio không có tài khoản, không quảng cáo, không dùng công cụ theo dõi hay phân tích người dùng.</p>
+  <section id="vi" lang="vi">
+    <h1>Chính sách bảo mật của C87 Artio</h1>
+    <p class="muted">Cập nhật: 23/12/2026 · <a href="#en">English</a></p>
 
-  <h2>Dữ liệu nằm trên máy bạn</h2>
-  <p>Thiết kế, ảnh bạn chọn hoặc chụp, và cài đặt đều lưu trong máy. Artio không gửi chúng lên máy chủ nào. Gỡ app sẽ xóa các dữ liệu này, trừ những file bạn đã lưu ra ngoài.</p>
+    <h2>Tài khoản là lựa chọn của bạn</h2>
+    <p>Bạn có thể làm thiệp, thiết kế và chỉnh ảnh trên máy mà không cần tài khoản. Nếu bạn đăng nhập, C87 Studio dùng Google và Firebase Authentication để tạo và xác thực tài khoản Artio. Dữ liệu có thể gồm tên, email, ảnh đại diện và mã tài khoản. Artio dùng mã này để kiểm tra quyền, giới hạn lượt AI và chống lạm dụng.</p>
 
-  <h2>Quyền trên máy</h2>
-  <p>Ảnh và máy ảnh: chỉ khi bạn bấm chọn ảnh hoặc chụp ảnh để đưa vào thiết kế (ảnh chụp được lưu vào Ảnh/Artio). Hình nền: chỉ khi bạn bấm "Đặt làm hình nền". File: chỉ khi bạn lưu, xuất hay mở file.</p>
+    <h2>Khi nào ảnh rời khỏi máy?</h2>
+    <p>Khi bạn chọn AI trực tuyến và đồng ý, Artio gửi bản ảnh đã thu nhỏ hoặc vùng ảnh cần sửa qua Cloudflare Workers bằng HTTPS. Ảnh có thể chứa khuôn mặt và thông tin riêng tư. Hãy chỉ chọn ảnh bạn có quyền sử dụng. Lần đầu chọn Tiếp tục để đồng ý. Chạm bên ngoài hoặc quay lại để đóng mà không gửi ảnh. Bạn vẫn dùng được các công cụ thông thường.</p>
 
-  <h2>Tách nền ảnh</h2>
-  <p>Tính năng "Tách nền" dùng Google ML Kit chạy ngay trên máy; ảnh không rời khỏi máy. ML Kit có thể gửi cho Google số liệu về hiệu năng và cách dùng tính năng (không có ảnh của bạn).</p>
+    <h2>Ai xử lý ảnh?</h2>
+    <p>Modal chạy BiRefNet để Tách nền HD. Meta Muse xử lý Làm đẹp, Trang điểm, đổi màu và kiểu tóc, Phục hồi, Đổi nền và Xóa vật thể. Với Xóa vật thể, Artio gửi vùng ảnh quanh vật thể, đánh dấu phần bạn muốn xóa. Trạm gửi hướng dẫn có sẵn tương ứng với lựa chọn của bạn. Meta xử lý theo điều khoản của Meta.</p>
 
-  <h2>Chia sẻ và liên kết</h2>
-  <p>Khi bạn chia sẻ ảnh sang ứng dụng khác hay bấm một liên kết, chính sách của nơi nhận sẽ áp dụng.</p>
+    <h2>Ảnh và dữ liệu được giữ bao lâu?</h2>
+    <p>Artio không lưu ảnh đầu vào hoặc kết quả AI trên máy chủ của Artio. Việc xử lý và lưu giữ của nhà cung cấp tuân theo chính sách của họ. Khi mở Tách nền, ứng dụng có thể gửi yêu cầu chuẩn bị dịch vụ cho tài khoản đã đăng nhập mà không gửi ảnh. Chế độ nhanh chạy trên máy. Nếu chuyển chế độ sau lỗi mạng, nhà cung cấp có thể đã nhận ảnh.</p>
 
-  <h2>Trẻ em</h2>
-  <p>Artio không cố ý thu thập dữ liệu của bất kỳ ai, kể cả trẻ em, vì không gửi dữ liệu đi đâu.</p>
+    <h2>Đồng ý, hạn mức và báo cáo</h2>
+    <p>Cloudflare lưu trạng thái đồng ý, bộ đếm lượt, mã yêu cầu và thời gian xử lý theo tài khoản. Đồng ý được lưu tới khi bạn thu hồi hoặc xóa tài khoản. Bộ đếm được cập nhật theo kỳ của dịch vụ. Khi bạn chọn Báo cáo trên kết quả AI trực tuyến, Artio ghi công cụ, lý do, thời gian và mã tài khoản đã băm để kiểm duyệt. Báo cáo không kèm ảnh. Mã kết quả được lên lịch dọn sau 24 giờ, báo cáo sau 30 ngày.</p>
 
-  <h2>Liên hệ</h2>
-  <p>Câu hỏi về quyền riêng tư: gửi email tới <a href="mailto:dqcuong2@gmail.com">dqcuong2@gmail.com</a>.</p>
+    <h2>Chống gian lận</h2>
+    <p>Bản cài từ Google Play dùng Firebase App Check và Play Integrity của Google để xác nhận yêu cầu AI đến từ đúng ứng dụng Artio. Trạm chỉ kiểm tra mã xác nhận này, không lưu lại. Để chặn việc gọi dồn dập, Cloudflare đếm tạm số yêu cầu theo địa chỉ IP trong khoảng một phút. Artio không lưu và không ghi nhật ký địa chỉ IP.</p>
+
+    <h2>Quyền trên thiết bị và sao lưu</h2>
+    <p>Artio có thể xin quyền ảnh để hiển thị ảnh gần đây và đọc ảnh bạn chọn. Máy ảnh và micrô phục vụ chụp và quay theo lựa chọn của bạn. Quyền đặt hình nền dùng khi bạn chọn chức năng đó. Công cụ cục bộ có thể tải mô hình. ML Kit có thể gửi số liệu kỹ thuật tới Google. Nếu bật sao lưu Google Drive, dự án cùng ảnh liên quan được lưu trong thư mục riêng của ứng dụng trên Drive của bạn. Khi bạn chia sẻ hoặc mở liên kết, chính sách nơi nhận sẽ áp dụng.</p>
+
+    <h2>Thu hồi và xóa</h2>
+    <p>Vào Cá nhân → Tài khoản Google → Tắt AI để lần sau Artio hỏi lại. Việc này không thu hồi ảnh đã gửi. Chọn Xóa tài khoản Artio và xác thực lại để yêu cầu xóa tài khoản và dữ liệu AI liên quan. Không cần cài lại app để yêu cầu xóa qua email. Tài khoản Google, tệp trên máy và bản sao lưu Drive do bạn quản lý. Artio không chủ đích thu thập dữ liệu trẻ em.</p>
+    <p><a href="/artio/xoa-tai-khoan.html">Yêu cầu xóa tài khoản</a></p>
+
+    <h2>Liên hệ</h2>
+    <p>C87 Studio, nhà phát triển cá nhân tại Cần Thơ, Việt Nam. Email: <a href="mailto:hotro@c87studio.com">hotro@c87studio.com</a>.</p>
+  </section>
+
+  <hr>
+
+  <section id="en" lang="en">
+    <h1>C87 Artio Privacy Policy</h1>
+    <p class="muted">Updated: 23/12/2026 · <a href="#vi">Tiếng Việt</a></p>
+
+    <h2>An account is optional</h2>
+    <p>You can design cards and edit photos on your device without an account. If you sign in, C87 Studio uses Google and Firebase Authentication to create and verify your Artio account. This may include your name, email address, profile picture and account ID. Artio uses the ID for access, AI usage limits and abuse prevention.</p>
+
+    <h2>When does a photo leave my device?</h2>
+    <p>When you select an online AI tool and consent, Artio sends a resized copy or the area to be edited over HTTPS through Cloudflare Workers. Photos may include faces or private details. Only use photos you have permission to use. Select Continue to consent. Tap outside or go back to dismiss without sending a photo. Standard editing remains available.</p>
+
+    <h2>Who processes the photo?</h2>
+    <p>Modal runs BiRefNet for HD background removal. Meta Muse processes beauty, makeup, hair color and style, restoration, background replacement and object removal. For object removal, Artio sends a crop around the object with the area marked. The service uses a preset matching your selection. Meta processes data under its terms.</p>
+
+    <h2>Photo handling and retention</h2>
+    <p>Artio does not store AI input or result images on Artio servers. Providers apply their own processing and retention policies. Opening background removal while signed in may start the service without sending a photo. Quick mode runs locally. If an online attempt fails after upload, the provider may already have received the photo.</p>
+
+    <h2>Consent, usage and reports</h2>
+    <p>Cloudflare maintains consent, usage counters, request IDs and timestamps by account. Consent lasts until withdrawn or your account is deleted. Counters are updated by usage period. Reporting an online AI result records the tool, reason, time and hashed account ID for moderation, without a photo. Result IDs are scheduled for removal after 24 hours and reports after 30 days.</p>
+
+    <h2>Abuse prevention</h2>
+    <p>The Google Play version uses Google’s Firebase App Check and Play Integrity to confirm that AI requests come from the genuine Artio app. Our service only checks this proof and does not keep it. To stop request floods, Cloudflare briefly counts requests per IP address for about one minute. Artio does not store or log IP addresses.</p>
+
+    <h2>Device permissions and backup</h2>
+    <p>Artio may request photo access to show recent images and open selected files. Camera and microphone access support capture and recording when requested. Wallpaper access is used when you set wallpaper. Local tools may download models. ML Kit may send technical metrics to Google. If you enable Google Drive backup, projects and related images are stored in your private app folder on Drive. Sharing and external links are subject to the recipient’s policies.</p>
+
+    <h2>Withdraw consent or delete your account</h2>
+    <p>Under Personal → Google account, turn off AI to be asked again next time. This cannot recall previously sent photos. Choose Delete Artio account and verify your identity to delete your account and related AI data. You can also email a request without reinstalling. Your Google account, local files and Drive backups remain under your control. Artio does not intentionally collect children’s data.</p>
+    <p><a href="/artio/xoa-tai-khoan.html#en">How to delete your account</a></p>
+
+    <h2>Contact</h2>
+    <p>C87 Studio, an individual developer in Can Tho, Vietnam. Email: <a href="mailto:hotro@c87studio.com">hotro@c87studio.com</a>.</p>
+  </section>
 </main>
 
 <footer><div class="wrap">
-  <span>Artio · C87 Studio</span>
+  <span>C87 Artio · C87 Studio</span>
   <span><a href="/artio/">Giới thiệu Artio</a> · <a href="/">C87 Studio</a></span>
   <span>
     <a href="/tourpin/chinh-sach-bao-mat.html">Chính sách bảo mật C87 Travel</a> ·
