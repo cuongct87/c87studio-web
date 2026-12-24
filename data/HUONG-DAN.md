@@ -29,12 +29,30 @@ Giữa hai mục phải có dấu phẩy. Sau mục cuối cùng thì không.
 | `nhom` | Một trong ba: `lam-dep`, `chinh-anh`, `thiet-ke`. Viết khác đi thì công cụ không hiện. |
 | `ten`, `mo_ta` | Tên và mô tả một dòng, có `vi` và `en`. |
 | `anh.sau` | Ảnh kết quả. |
-| `anh.truoc` | Không bắt buộc. Có ảnh này thì ô tự thành thanh kéo trước/sau. |
+| `anh.truoc` | Không bắt buộc. Có dòng này thì ô tự thành thanh kéo trước/sau. Để trống `""` nếu chưa có ảnh. |
+| `nhan_truoc`, `nhan_sau` | Không bắt buộc. Tên hai bên thanh kéo, ví dụ Hiện đại / Cổ điển. Không ghi thì là Trước / Sau. |
+| `kieu` | Không bắt buộc. `quang-cao`, `xep-lop` hoặc `bo-suu-tap`, xem mục dưới. |
 | `alt` | Câu tả ảnh cho người dùng trình đọc màn hình và cho Google. |
 | `nhan` | Không bắt buộc. Dòng chữ nhỏ phía trên tên. |
 | `tong` | Không bắt buộc. Các nút tông ảnh, xem mục `lam-dep-ai`. Có `tong` thì ảnh sau lấy từ từng tông, không cần `anh.sau`. |
 
 Thứ tự trên trang theo thứ tự trong file. Ô tự xếp chỗ, kể cả khi số ô lẻ.
+
+## Các kiểu ô
+
+- Không ghi `kieu`: một ảnh, chữ nằm trên nền chuyển tối.
+- `quang-cao`: ảnh để trong, chữ trên dải tối mỏng ở đáy. Dùng ảnh tỷ lệ 4 × 3, rộng ít nhất 680px.
+- `xep-lop`: bốn tấm trong `bo_anh` xếp chồng so le, theo thứ tự thiệp, poster, thiệp, poster. Thiệp tỷ lệ A5 đứng, poster 4 × 5.
+- `bo-suu-tap`: hiện tấm đầu của `bo_anh`, bấm vào mở cả bộ để vuốt xem. Nên có 5–6 tấm.
+
+Mỗi tấm trong `bo_anh` có `ten` (`vi`, `en`) và `anh`.
+
+## Xóa vật thể: thêm ảnh khi có
+
+Mục `xoa-vat-the` đang để trống hai ảnh nên trang hiện "Ảnh đang cập nhật". Khi có cặp ảnh từ Artio:
+
+1. Chép vào `assets/artio/xoa-vat-the/truoc.webp` và `sau.webp`, cùng một tấm, cùng kích thước, tỷ lệ 3 × 2.
+2. Điền hai đường dẫn đó vào `anh.truoc` và `anh.sau`. Thanh kéo tự hiện.
 
 ## Đổi ảnh
 
@@ -42,7 +60,7 @@ Chép đè ảnh mới lên ảnh cũ, giữ nguyên tên file.
 
 - Dùng `.webp`, cạnh dài khoảng 1200–1400px, nên dưới 150 KB.
 - Ảnh trước, ảnh sau và ảnh các tông phải cùng kích thước, cùng khung hình.
-- Ảnh màn hình điện thoại theo tỷ lệ 360 × 780.
+- Chỉ dùng ảnh kết quả. Không đưa ảnh chụp giao diện app (nút, thanh trượt, menu) lên web.
 
 ## Chưa có ảnh
 
@@ -53,7 +71,7 @@ Cứ thêm mục trước. Trang hiện ô màu nhạt "Ảnh đang cập nhật
 - `dau_trang`: khung lớn đầu trang.
 - `chu_chung`: chữ dùng chung như Trước, Sau, Ảnh đang cập nhật.
 - `nhom`: tên và mô tả ba nhóm.
-- `man_hinh`: ba tab và màn hình trong điện thoại.
+- `ket_qua`: ba ảnh kết quả trong khung điện thoại. Chân dung nên theo tỷ lệ 6 × 13. Thiệp và poster ghi thêm `nen` (mã màu nền của tấm đó) để hiện trọn tấm.
 
 ## Xem thử trên máy
 

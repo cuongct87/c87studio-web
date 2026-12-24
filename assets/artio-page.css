@@ -52,3 +52,74 @@
 .ba-stage.thieu-ca-hai { cursor: default; }
 .ba-stage.thieu-ca-hai .khung-sau .khung-chu { left: 50%; }
 .ba-stage.thieu-ca-hai .ba-chi-khi-co { display: none; }
+
+/* Hai ảnh kiểu quảng cáo (Đổi màu tóc, Tách nền): ảnh trong rõ, chữ trên dải tối mỏng ở đáy.
+   Ảnh gốc rộng 680px nên ô không bao giờ rộng hơn. */
+.o-quang-cao, .bong-mem { box-shadow: 0 22px 44px -20px rgba(24, 16, 32, 0.38), 0 4px 12px rgba(24, 16, 32, 0.08); }
+.o-quang-cao { position: relative; width: 100%; max-width: 680px; overflow: hidden; border-radius: 1rem; justify-self: center; transition: transform 0.35s ease, box-shadow 0.35s ease; }
+.o-quang-cao:hover { transform: translateY(-3px); box-shadow: 0 30px 54px -20px rgba(24, 16, 32, 0.45), 0 4px 12px rgba(24, 16, 32, 0.08); }
+.dai-chu {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 17;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+  padding: 9px 16px 10px;
+  color: #fff;
+  background: rgba(16, 13, 20, 0.72);
+  pointer-events: none;
+}
+
+/* Thiệp và poster xếp lộn xộn có chủ đích: x, y, độ rộng (theo %), độ nghiêng, lớp. */
+.xep-lop {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: radial-gradient(circle at 25% 15%, #fff7f2 0%, #f3e8ec 48%, #e6e0f1 100%);
+}
+.xep-lop button {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: var(--lop);
+  width: var(--rong);
+  aspect-ratio: var(--ty-le);
+  transform: rotate(var(--nghieng));
+  border-radius: 4px;
+  box-shadow: 0 18px 34px -12px rgba(30, 18, 36, 0.42), 0 2px 6px rgba(30, 18, 36, 0.14);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.xep-lop button:hover, .xep-lop button:focus-visible { z-index: 9; transform: rotate(0deg) scale(1.05); }
+.xep-lop .khung { border-radius: 4px; }
+.xep-lop button:nth-child(1) { --x: 5%; --y: 4%; --rong: 47%; --ty-le: 1748 / 2480; --nghieng: -7deg; --lop: 1; }
+.xep-lop button:nth-child(2) { --x: 47%; --y: 14%; --rong: 48%; --ty-le: 4 / 5; --nghieng: 5deg; --lop: 2; }
+.xep-lop button:nth-child(3) { --x: 50%; --y: 47%; --rong: 43%; --ty-le: 1748 / 2480; --nghieng: 8deg; --lop: 3; }
+.xep-lop button:nth-child(4) { --x: 9%; --y: 50%; --rong: 50%; --ty-le: 4 / 5; --nghieng: -4deg; --lop: 4; }
+@media (min-width: 640px) {
+  .xep-lop { aspect-ratio: 8 / 5; }
+  .xep-lop button:nth-child(1) { --x: 4%; --y: 7%; --rong: 30%; --nghieng: -7deg; }
+  .xep-lop button:nth-child(2) { --x: 26%; --y: 29%; --rong: 30%; --nghieng: 4deg; --lop: 3; }
+  .xep-lop button:nth-child(3) { --x: 47%; --y: 5%; --rong: 29%; --nghieng: -3deg; --lop: 2; }
+  .xep-lop button:nth-child(4) { --x: 67%; --y: 30%; --rong: 29%; --nghieng: 8deg; }
+}
+
+/* Khung ảnh: một ảnh đại diện, bấm vào mở bộ sưu tập. */
+.o-khung { display: flex; flex-direction: column; }
+.o-khung-anh { position: relative; display: block; width: 100%; max-width: 380px; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 1rem; box-shadow: 0 22px 44px -20px rgba(24, 16, 32, 0.38), 0 4px 12px rgba(24, 16, 32, 0.08); transition: transform 0.35s ease; }
+.o-khung:hover .o-khung-anh { transform: translateY(-3px); }
+.o-khung-mo { position: absolute; right: 12px; top: 12px; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 999px; background: rgba(255, 255, 255, 0.95); color: #0a0a0b; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18); }
+.bo-anh { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; outline: none; }
+.bo-anh::-webkit-scrollbar { display: none; }
+.bo-anh figure { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; }
+.bo-anh img { display: block; margin: 0 auto; width: auto; height: auto; max-width: 100%; max-height: 62vh; }
+.bo-anh figcaption { margin-top: 10px; text-align: center; font-size: 14px; font-weight: 600; color: #18181b; }
+
+/* Thiệp, poster trong khung điện thoại: hiện trọn tấm trên nền cùng màu. */
+.khung.vua-khung .khung-img { object-fit: contain; }
+
+@media (prefers-reduced-motion: reduce) {
+  .o-quang-cao, .xep-lop button, .o-khung-anh { transition: none; }
+}

@@ -10,9 +10,9 @@
     'lam-dep': { grid: 'grid gap-6 lg:grid-cols-12', o: [['lg:col-span-7', 'aspect-[4/3]'], ['lg:col-span-5', 'aspect-[4/3] min-h-[300px]']] },
     'chinh-anh': {
       grid: 'grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-12',
-      o: [['lg:col-span-6', 'aspect-[16/10]'], ['lg:col-span-6', 'aspect-[16/10]'], ['lg:col-span-5', 'aspect-[4/3]'], ['lg:col-span-7', 'aspect-[4/3]']]
+      o: [['lg:col-span-6', 'aspect-[4/3]'], ['lg:col-span-6', 'aspect-[4/3]'], ['lg:col-span-6', 'aspect-[3/2]'], ['lg:col-span-6', 'aspect-[3/2]']]
     },
-    'thiet-ke': { grid: 'grid gap-6 lg:grid-cols-12', o: [['lg:col-span-6', 'aspect-[4/3]']] }
+    'thiet-ke': { grid: 'grid gap-6 lg:grid-cols-12', o: [['lg:col-span-8', 'aspect-[4/3]'], ['lg:col-span-4', 'aspect-[4/3]']] }
   };
 
   const view = { data: null, lang: 'en', openModal: null, tone: {}, slider: {}, screen: 0 };
@@ -72,7 +72,14 @@
 
   /* ---------- Công cụ ---------- */
 
-  const isCompare = (tool) => Boolean((tool.anh || {}).truoc || (tool.tong || []).length);
+  // Có ô "truoc" (kể cả còn để trống) hoặc có tông ảnh thì là thanh kéo so sánh.
+  const isCompare = (tool) => 'truoc' in (tool.anh || {}) || Boolean((tool.tong || []).length);
+
+  const stripHtml = (tool) => `
+    <span class="dai-chu">
+      <span class="font-display text-[15px] font-bold sm:text-base">${esc(t(tool.ten))}</span>
+      <span class="text-xs text-white/80">${esc(t(tool.mo_ta))}</span>
+    </span>`;
 
   // Số ô lẻ (từ 3 trở lên): 3 ô cuối chia đều một hàng để không hở chỗ trống.
   function cellLayout(groupId, i, total) {
@@ -85,6 +92,14 @@
 
   function tileHtml(tool, i, total) {
     const [span, ratio] = cellLayout(tool.nhom, i, total);
+    if (tool.kieu === 'quang-cao') {
+      return `
+        <button type="button" data-cong-cu="${esc(tool.id)}" class="o-quang-cao text-left ${span}">
+          <span class="block w-full ${ratio}"></span>
+          ${frameHtml()}
+          ${stripHtml(tool)}
+        </button>`;
+    }
     const tag = t(tool.nhan);
     return `
       <button type="button" data-cong-cu="${esc(tool.id)}" class="visual-tile group rounded-2xl text-left ${span}">
@@ -99,30 +114,119 @@
   }
 
   function compareHtml(tool, i, total) {
-    const [span] = cellLayout(tool.nhom, i, total);
+    const [span, ratio] = cellLayout(tool.nhom, i, total);
     const badge = 'pointer-events-none absolute top-4 z-10 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider';
     const tones = (tool.tong || []).map((tone, k) => `
       <button type="button" data-tong="${k}"><span class="h-2.5 w-2.5 rounded-full" style="background:${esc(tone.mau || '#d4d4d8')}"></span><span>${esc(t(tone.ten))}</span></button>`).join('');
+    const name = tones ? `
+          <div class="pointer-events-none absolute bottom-3 left-4 z-10">
+            <span class="rounded-full bg-zinc-950/65 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">${esc(t(tool.ten))}</span>
+          </div>` : stripHtml(tool);
     return `
       <div data-cong-cu="${esc(tool.id)}" class="space-y-3 ${span}">
-        <div class="ba-stage aspect-[16/11] w-full overflow-hidden rounded-2xl">
+        <div class="ba-stage w-full overflow-hidden rounded-2xl ${tones ? 'aspect-[16/11]' : `${ratio} bong-mem`}">
           ${frameHtml('khung-sau')}
           <div class="ba-before ba-chi-khi-co">${frameHtml('khung-truoc')}</div>
           <div class="ba-line ba-chi-khi-co"></div>
           <div class="ba-knob ba-chi-khi-co"><i data-lucide="move-horizontal" class="h-4 w-4"></i></div>
           <input type="range" min="5" max="95" value="50" aria-label="${esc(label('keo_so_sanh'))}: ${esc(t(tool.ten))}" class="ba-input ba-chi-khi-co" />
-          <span class="${badge} left-4 bg-zinc-950/70 text-white ba-chi-khi-co">${esc(label('truoc'))}</span>
-          <span class="${badge} right-4 bg-white/95 text-zinc-950 ba-chi-khi-co">${esc(label('sau'))}</span>
-          <div class="pointer-events-none absolute bottom-3 left-4 z-10">
-            <span class="rounded-full bg-zinc-950/65 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">${esc(t(tool.ten))}</span>
-          </div>
+          <span class="${badge} left-4 bg-zinc-950/70 text-white ba-chi-khi-co">${esc(sideName(tool, 'truoc'))}</span>
+          <span class="${badge} right-4 bg-white/95 text-zinc-950 ba-chi-khi-co">${esc(sideName(tool, 'sau'))}</span>
+          ${name}
         </div>
+        ${tones ? `
         <div class="flex flex-wrap items-center justify-between gap-2">
-          ${tones ? `<div class="flex items-center gap-1.5"><span class="text-xs font-bold uppercase tracking-wider text-zinc-400">${esc(label('tong_anh'))}</span>${tones}</div>` : ''}
+          <div class="flex flex-wrap items-center gap-1.5 whitespace-nowrap"><span class="w-full text-xs font-bold uppercase tracking-wider text-zinc-400 sm:w-auto">${esc(label('tong_anh'))}</span>${tones}</div>
           <span class="text-[11px] text-zinc-400">${esc(t(tool.mo_ta))}</span>
-        </div>
+        </div>` : ''}
       </div>`;
   }
+
+  // Tên hai bên thanh kéo: lấy tên riêng của công cụ, không có thì dùng Trước / Sau.
+  const sideName = (tool, side) => t(tool[`nhan_${side}`]) || label(side);
+
+  const captionHtml = (tool) => `
+    <span class="mt-4 block">
+      <span class="block font-display text-xl font-bold text-zinc-950">${esc(t(tool.ten))}</span>
+      <span class="mt-1 block text-[13px] leading-relaxed text-zinc-500">${esc(t(tool.mo_ta))}</span>
+    </span>`;
+
+  // Thiệp và poster xếp chồng so le. Vị trí từng tấm nằm trong artio-page.css (.xep-lop).
+  function scatterHtml(tool, i, total) {
+    const [span] = cellLayout(tool.nhom, i, total);
+    const items = (tool.bo_anh || []).slice(0, 4).map((x, k) => `
+      <button type="button" data-anh="${k}" aria-label="${esc(label('phong_to'))}: ${esc(t(x.ten))}">${frameHtml()}</button>`).join('');
+    return `<div data-cong-cu="${esc(tool.id)}" class="${span}"><div class="xep-lop">${items}</div>${captionHtml(tool)}</div>`;
+  }
+
+  function bindScatter(el, tool) {
+    el.querySelectorAll('[data-anh]').forEach((b, k) => {
+      const item = tool.bo_anh[k];
+      const frame = b.firstElementChild;
+      setImage(frame, item.anh, t(item.ten));
+      b.addEventListener('click', () => {
+        if (hasImage(frame)) zoom(t(item.ten), item.anh, t(item.ten), 'mx-auto max-h-[74vh] rounded-lg');
+      });
+    });
+  }
+
+  // Khung ảnh: một ảnh đại diện, bấm vào mở bộ sưu tập vuốt ngang.
+  function galleryHtml(tool, i, total) {
+    const [span] = cellLayout(tool.nhom, i, total);
+    return `
+      <button type="button" data-cong-cu="${esc(tool.id)}" aria-haspopup="dialog" class="o-khung text-left ${span}">
+        <span class="o-khung-anh">${frameHtml()}<span class="o-khung-mo"><i data-lucide="images" class="h-4 w-4"></i></span></span>
+        ${captionHtml(tool)}
+      </button>`;
+  }
+
+  function bindGallery(el, tool) {
+    const items = tool.bo_anh || [];
+    if (items.length) setImage(el.querySelector('.khung'), items[0].anh, t(items[0].ten));
+    el.addEventListener('click', () => { if (items.length) openGallery(tool, items); });
+  }
+
+  function openGallery(tool, items) {
+    const arrow = 'inline-flex h-10 w-10 items-center justify-center rounded-full bg-zinc-100 text-zinc-950 transition hover:bg-zinc-950 hover:text-white disabled:opacity-30 disabled:hover:bg-zinc-100 disabled:hover:text-zinc-950';
+    view.openModal(t(tool.ten), `
+      <div class="bo-anh" tabindex="0">${items.map((x) => `
+        <figure><img src="${esc(x.anh)}" alt="${esc(t(x.ten))}" draggable="false" /><figcaption>${esc(t(x.ten))}</figcaption></figure>`).join('')}
+      </div>
+      <div class="mt-3 flex items-center justify-center gap-4">
+        <button type="button" data-lui class="${arrow}" aria-label="${esc(label('anh_truoc_do'))}"><i data-lucide="arrow-left" class="h-4 w-4"></i></button>
+        <span class="min-w-[44px] text-center text-xs font-semibold text-zinc-500" data-dem aria-live="polite"></span>
+        <button type="button" data-toi class="${arrow}" aria-label="${esc(label('anh_tiep'))}"><i data-lucide="arrow-right" class="h-4 w-4"></i></button>
+      </div>`);
+    const track = document.querySelector('.bo-anh');
+    const count = document.querySelector('[data-dem]');
+    const back = document.querySelector('[data-lui]');
+    const next = document.querySelector('[data-toi]');
+    const at = () => Math.round(track.scrollLeft / track.clientWidth);
+    const update = () => {
+      count.textContent = `${at() + 1} / ${items.length}`;
+      back.disabled = at() === 0;
+      next.disabled = at() === items.length - 1;
+    };
+    const step = (d) => track.scrollTo({ left: (at() + d) * track.clientWidth, behavior: 'smooth' });
+    back.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+    track.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      step(e.key === 'ArrowRight' ? 1 : -1);
+    });
+    track.addEventListener('scroll', update, { passive: true });
+    track.focus({ preventScroll: true });
+    update();
+  }
+
+  const KINDS = {
+    'so-sanh': [compareHtml, (el, tool) => bindCompare(el, tool)],
+    'xep-lop': [scatterHtml, bindScatter],
+    'bo-suu-tap': [galleryHtml, bindGallery],
+    o: [tileHtml, (el, tool) => bindTile(el, tool)]
+  };
+  const kindOf = (tool) => (isCompare(tool) ? KINDS['so-sanh'] : KINDS[tool.kieu] || KINDS.o);
 
   function bindTile(el, tool) {
     const frame = el.querySelector('.khung');
@@ -148,7 +252,7 @@
       view.tone[tool.id] = k;
       const tone = tones[k];
       const name = tone ? ` (${t(tone.ten)})` : '';
-      setImage(after, tone ? tone.anh : images.sau, `${t(tool.alt)} — ${label('sau')}${name}`, (ok) => {
+      setImage(after, tone ? tone.anh : images.sau, `${t(tool.alt)} — ${sideName(tool, 'sau')}${name}`, (ok) => {
         refresh();
         if (ok && !preloaded) {
           preloaded = true;
@@ -164,7 +268,7 @@
       });
     };
 
-    setImage(before, images.truoc, `${t(tool.alt)} — ${label('truoc')}`, refresh);
+    setImage(before, images.truoc, `${t(tool.alt)} — ${sideName(tool, 'truoc')}`, refresh);
     buttons.forEach((b, i) => b.addEventListener('click', () => showTone(i)));
     showTone(view.tone[tool.id] || 0);
     bindSlider(stage, tool.id);
@@ -240,7 +344,7 @@
 
     $('artio-groups').innerHTML = groups.map((g, n) => {
       const list = tools.filter((x) => x.nhom === g.id);
-      const cells = list.map((x, i) => (isCompare(x) ? compareHtml : tileHtml)(x, i, list.length)).join('');
+      const cells = list.map((x, i) => kindOf(x)[0](x, i, list.length)).join('');
       return `
         <section id="artio-${esc(g.id)}" class="scroll-mt-24 pt-16">
           <div class="mb-6 flex items-end justify-between gap-4 border-b border-zinc-200 pb-4">
@@ -256,12 +360,13 @@
 
     const shown = groups.flatMap((g) => tools.filter((x) => x.nhom === g.id));
     $('artio-groups').querySelectorAll('[data-cong-cu]').forEach((el, i) => {
-      (isCompare(shown[i]) ? bindCompare : bindTile)(el, shown[i]);
+      kindOf(shown[i])[1](el, shown[i]);
     });
   }
 
+  // Khung điện thoại chỉ hiện ảnh kết quả, không hiện giao diện app.
   function renderScreens() {
-    const block = view.data.man_hinh || {};
+    const block = view.data.ket_qua || {};
     const screens = block.muc || [];
     $('artio-screens').classList.toggle('hidden', !screens.length);
     if (!screens.length) return;
@@ -278,6 +383,8 @@
     const show = (k) => {
       view.screen = k;
       const cur = screens[k];
+      frame.classList.toggle('vua-khung', Boolean(cur.nen));
+      frame.style.background = cur.nen || '';
       setImage(frame, cur.anh, t(cur.alt), (ok) => {
         if (ok && !preloaded) {
           preloaded = true;

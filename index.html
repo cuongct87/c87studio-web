@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link href="assets/artio-page.css" rel="stylesheet" />
+  <link href="assets/artio-page.css?v=2" rel="stylesheet" />
   <style>
     :root {
       --ink: #0f1115;
@@ -71,6 +71,28 @@
       border-radius: 999px;
       z-index: 10;
     }
+
+    h1, h2, h3 { text-wrap: balance; }
+    p { text-wrap: pretty; }
+
+    .phone-nho { border-radius: 28px; padding: 5px; }
+    .phone-nho .phone-screen { border-radius: 23px; }
+    .phone-nho .phone-notch { top: 7px; width: 40px; height: 10px; }
+
+    /* Banner: mỗi slide rộng đúng một màn. Chữ của slide đang rời đi ẩn ngay nên hai tiêu đề không bao giờ cùng hiện. */
+    .carousel-track { display: flex; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); touch-action: pan-y; }
+    .slide { position: relative; flex: 0 0 100%; overflow: hidden; }
+    .slide-noi-dung { position: relative; z-index: 10; min-height: 480px; opacity: 0; transition: opacity 0.12s linear; }
+    .slide.dang-hien .slide-noi-dung { opacity: 1; transition: opacity 0.45s ease 0.3s; }
+    .tieu-de-banner { font-size: clamp(19px, 5.7vw, 34px); line-height: 1.16; white-space: nowrap; }
+    .carousel-dot { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 32px; }
+    .carousel-dot span { width: 8px; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.5); transition: width 0.3s; }
+    .carousel-dot[aria-current="true"] span { width: 24px; background: #fff; }
+    #site-header.text-zinc-950 .bong-chu { filter: none; }
+    .khi-dung, .banner-dung .khi-chay { display: none; }
+    .banner-dung .khi-dung { display: block; }
+    @media (min-width: 768px) { .tieu-de-banner { font-size: clamp(36px, 4.1vw, 56px); line-height: 1.08; } }
+    @media (min-width: 1024px) { .slide-noi-dung { min-height: 540px; } }
 
     /* Artio seamless portrait fade — zero rectangular frame */
     .artio-portrait-fade {
@@ -173,6 +195,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .carousel-track, .slide-noi-dung { transition: none !important; }
       .reveal, .visual-tile img {
         transition: none !important;
         transform: none !important;
@@ -186,12 +209,12 @@
   <!-- Top Navigation: Completely Transparent Over Hero, Frosted Light When Scrolled -->
   <header id="site-header" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-transparent border-b border-transparent text-white">
     <div class="mx-auto flex max-w-[1320px] items-center justify-between px-5 py-4 sm:px-10 sm:py-5">
-      <button type="button" data-route="home" class="flex items-start gap-1 text-left drop-shadow-[0_1px_8px_rgba(0,0,0,0.35)]">
+      <button type="button" data-route="home" class="flex items-start gap-1 text-left bong-chu drop-shadow-[0_1px_8px_rgba(0,0,0,0.35)]">
         <span class="font-display text-[15px] font-extrabold tracking-[-0.02em] sm:text-[17px]">C87 STUDIO</span>
         <span class="mt-0.5 text-[9px] font-semibold opacity-75">®</span>
       </button>
 
-      <nav class="hidden items-center gap-9 text-[13px] font-medium tracking-wide md:flex drop-shadow-[0_1px_6px_rgba(0,0,0,0.3)]" aria-label="Main navigation">
+      <nav class="hidden items-center gap-9 text-[13px] font-medium tracking-wide md:flex bong-chu drop-shadow-[0_1px_6px_rgba(0,0,0,0.3)]" aria-label="Main navigation">
         <button type="button" data-route="home" class="nav-link transition" data-i18n="nav_home">Trang chủ</button>
         <button type="button" data-route="travel" class="nav-link transition">C87Travel</button>
         <button type="button" data-route="artio" class="nav-link transition">Artio</button>
@@ -224,238 +247,209 @@
   <!-- ===================================================================== -->
   <main id="view-home" class="view-section">
 
-    <!-- =================================================================== -->
-    <!-- BAND 1: FULL-VIEWPORT STATIC LANDSCAPE HERO (~100vh, NO CAROUSEL)   -->
-    <!-- =================================================================== -->
-    <section id="hero" class="relative flex min-h-[100svh] w-full items-center overflow-hidden bg-zinc-950 lg:min-h-[96svh] lg:h-[min(100svh,900px)]">
-      <!-- Single Static Full-Bleed Landscape Photo -->
-      <img
-        src="assets/home/hero-coastal.jpg"
-        alt="C87Travel coastal mountain panorama"
-        class="absolute inset-0 h-full w-full object-cover object-[58%_center] sm:object-center"
-      />
-      <!-- Refined Scrims: Subtle Top Sky Scrim for Crisp Transparent Nav + Luminous Horizon + Left Text Contrast -->
-      <div class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-slate-950/60 via-slate-950/25 to-transparent"></div>
-      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-slate-950/48"></div>
-      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/58 via-slate-950/18 to-transparent"></div>
+    <!-- Banner chuyển: C87Travel và Artio -->
+    <section id="hero-carousel" class="relative overflow-hidden bg-zinc-950" role="region" aria-roledescription="carousel" aria-label="C87Travel, Artio">
+      <div id="carousel-track" class="carousel-track">
 
-      <div class="relative z-10 mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-10 px-6 pb-12 pt-24 sm:px-10 sm:pt-28 lg:grid-cols-12 lg:gap-8 lg:pb-14 lg:pt-24">
-        <!-- Left: Eyebrow, Large 2-Line White Headline, Subtitle -->
-        <div class="space-y-4 text-white lg:col-span-6 lg:space-y-5">
-          <div class="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/80 sm:text-[11px]" data-i18n="hero_eyebrow">BỘ ỨNG DỤNG KHÁM PHÁ &amp; SÁNG TẠO</div>
-          <h1 class="font-display text-[44px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.28)] sm:text-[60px] lg:text-[72px] xl:text-[78px]">
-            <span class="block" data-i18n="h1_line1">Mỗi chuyến đi,</span>
-            <span class="block" data-i18n="h1_line2">một câu chuyện.</span>
-          </h1>
-          <p class="max-w-[360px] text-[13px] leading-relaxed text-white/88 sm:text-[15px]" data-i18n="h1_sub">Ghi dấu hành trình theo thời gian thực. Biến từng cung đường du lịch thành cuốn nhật ký sống động.</p>
+        <!-- Slide 1: C87Travel -->
+        <div class="slide bg-zinc-950 text-white">
+          <img src="assets/home/hero-coastal.jpg" alt="" class="absolute inset-0 h-full w-full object-cover object-[22%_center] md:object-[center_12%]" />
+          <div class="absolute inset-0 bg-gradient-to-r from-zinc-950/80 via-zinc-950/35 to-zinc-950/25"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/55 via-transparent to-zinc-950/40"></div>
+
+          <div class="slide-noi-dung mx-auto grid max-w-[1320px] grid-cols-12 items-center gap-3 px-5 pb-16 pt-20 sm:gap-5 sm:px-10">
+            <div class="col-span-7 space-y-3 md:col-span-5 md:space-y-4">
+              <div class="text-[10px] font-bold uppercase leading-relaxed tracking-[0.16em] text-amber-200 sm:text-[11px]">
+                <span class="inline-block" data-i18n="hero_eyebrow1">Sáng tạo không giới hạn.</span>
+                <span class="hidden sm:inline-block" data-i18n="hero_eyebrow2">Khám phá không biên giới.</span>
+              </div>
+              <h1 class="tieu-de-banner font-display font-extrabold">
+                <span class="block" data-i18n="h1_line1">Mỗi chuyến đi,</span>
+                <span class="block" data-i18n="h1_line2">một câu chuyện.</span>
+              </h1>
+              <p class="max-w-sm text-[13px] leading-relaxed text-white/90 lg:text-[15px]" data-i18n="h1_sub">Tìm điểm đến, quán ngon, chỗ ở và đánh dấu các tỉnh đã đến, sắp đi, muốn đi trên bản đồ.</p>
+              <div class="flex flex-col items-start gap-2 pt-1 lg:flex-row lg:items-center">
+                <button type="button" data-download-app="travel" class="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-white px-4 py-2.5 text-xs font-bold text-zinc-950 shadow-lg transition hover:bg-amber-50 md:px-5 md:text-[13px]">
+                  <svg viewBox="0 0 24 24" class="hidden h-4 w-4 shrink-0 md:block" aria-hidden="true">
+                    <path fill="#0ea5e9" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z" />
+                    <path fill="#22c55e" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.6 2.1c1 .6 1 1.6 0 2.2l-3.6 2-.1 0z" />
+                    <path fill="#f59e0b" d="M16.1 15.5L12.9 12.3 3.6 21.6c.4.4 1 .4 1.7 0l10.8-6.1z" />
+                    <path fill="#ef4444" d="M16.1 9.3L5.3 3.2c-.7-.4-1.3-.3-1.7.1l9.3 9.2 3.2-3.2z" />
+                  </svg>
+                  <span data-i18n="cta_play">Tải trên Google Play</span>
+                </button>
+                <button type="button" data-route="travel" class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/45 bg-zinc-950/45 px-4 py-2 text-xs font-semibold transition hover:bg-white/20 md:px-5 md:py-2.5 md:text-[13px]">
+                  <span data-i18n="cta_explore_travel">Khám phá C87Travel</span>
+                  <i data-lucide="arrow-right" class="hidden h-3.5 w-3.5 md:block"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Bản đồ là kết quả của app: chỗ duy nhất trên trang chủ dùng khung điện thoại này -->
+            <div class="col-span-5 flex justify-end md:col-span-4 md:justify-center">
+              <button type="button" data-route="travel" class="group w-[128px] sm:w-[165px] lg:w-[196px]" aria-label="C87Travel">
+                <div class="phone-frame phone-nho transition duration-500 group-hover:-translate-y-1">
+                  <div class="phone-screen">
+                    <div class="phone-notch"></div>
+                    <img data-ban-do alt="" class="h-full w-full object-cover" />
+                  </div>
+                </div>
+              </button>
+            </div>
+
+          </div>
         </div>
 
-        <!-- Right: Floating Map Phone + Google Play Button Directly Below Phone -->
-        <div class="flex flex-col items-center lg:col-span-6 lg:items-end lg:pr-4">
-          <div class="flex flex-col items-center">
-            <button type="button" data-route="travel" class="group relative w-[205px] text-left focus:outline-none sm:w-[240px] lg:w-[264px]" aria-label="Open C87Travel">
-              <div class="phone-frame !rounded-[34px] !p-[6px] sm:!rounded-[40px] sm:!p-[8px] transition duration-500 group-hover:-translate-y-1.5">
-                <div class="phone-screen !rounded-[28px] sm:!rounded-[32px]">
-                  <div class="phone-notch !h-[12px] !w-[54px] sm:!h-[15px] sm:!w-[64px]"></div>
-                  <img src="assets/home/screen-travel-map.jpg" alt="C87Travel interactive map" class="h-full w-full object-cover" />
-                </div>
-              </div>
-            </button>
+        <!-- Slide 2: Artio -->
+        <div class="slide bg-[#f9ecea] text-zinc-950">
+          <img src="assets/home/artio-banner.jpg" alt="" class="absolute inset-0 h-full w-full object-cover object-[59%_center] md:object-center" />
+          <div class="absolute inset-0 bg-gradient-to-r from-[#fdf1ef] via-[#fdf1ef]/70 via-45% to-transparent md:via-[#fdf1ef]/40"></div>
 
-            <!-- Google Play Button Directly Under Phone -->
-            <button
-              type="button"
-              data-download-app="travel"
-              class="mt-5 inline-flex items-center justify-center gap-2.5 rounded-full bg-white px-6 py-3 text-[13px] font-bold text-zinc-950 shadow-[0_16px_38px_rgba(0,0,0,0.4)] transition hover:-translate-y-0.5 hover:bg-amber-50 sm:mt-6 sm:px-7"
-            >
-              <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" aria-hidden="true">
-                <path fill="#0ea5e9" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/>
-                <path fill="#22c55e" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.6 2.1c1 .6 1 1.6 0 2.2l-3.6 2-.1 0z"/>
-                <path fill="#f59e0b" d="M16.1 15.5L12.9 12.3 3.6 21.6c.4.4 1 .4 1.7 0l10.8-6.1z"/>
-                <path fill="#ef4444" d="M16.1 9.3L5.3 3.2c-.7-.4-1.3-.3-1.7.1l9.3 9.2 3.2-3.2z"/>
-              </svg>
-              <span data-i18n="cta_play">Tải trên Google Play</span>
+          <div class="slide-noi-dung mx-auto flex max-w-[1320px] items-center px-5 pb-16 pt-20 sm:px-10">
+            <div class="w-[58%] space-y-3 md:w-auto md:max-w-xl md:space-y-4">
+              <div class="text-[10px] font-bold uppercase leading-relaxed tracking-[0.16em] text-fuchsia-700 sm:text-[11px]" data-i18n="h2_tag">Artio • Làm đẹp • Thiết kế</div>
+              <h2 class="tieu-de-banner font-display font-extrabold">
+                <span class="block" data-i18n="artio_line1">Đẹp theo cách bạn,</span>
+                <span class="block" data-i18n="artio_line2">chất theo gu riêng.</span>
+              </h2>
+              <p class="max-w-md text-[13px] leading-relaxed text-zinc-700 lg:text-[15px]" data-i18n="h2_sub">Làm đẹp tự nhiên, đổi màu tóc, tách nền, tông Digicam, làm thiệp và poster ngay trên điện thoại.</p>
+              <div class="flex flex-col items-start gap-2 pt-1 md:flex-row md:items-center">
+                <button type="button" data-download-app="artio" class="whitespace-nowrap rounded-full bg-zinc-950 px-4 py-2.5 text-xs font-bold text-white shadow-lg transition hover:bg-zinc-800 md:px-6 md:text-[13px]" data-i18n="cta_play">Tải trên Google Play</button>
+                <button type="button" data-route="artio" class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-zinc-950/25 bg-white/80 px-4 py-2 text-xs font-semibold backdrop-blur-sm transition hover:bg-white md:px-6 md:py-2.5 md:text-[13px]">
+                  <span data-i18n="cta_explore_artio">Khám phá Artio</span>
+                  <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pointer-events-none absolute inset-x-0 bottom-4 z-20">
+        <div class="mx-auto flex max-w-[1320px] items-center justify-between px-5 sm:px-10">
+          <div class="pointer-events-auto flex items-center rounded-full bg-zinc-950/65 px-1.5 backdrop-blur-md">
+            <button type="button" data-slide-to="0" aria-label="C87Travel" class="carousel-dot"><span></span></button>
+            <button type="button" data-slide-to="1" aria-label="Artio" class="carousel-dot"><span></span></button>
+            <span class="mx-1 h-3 w-px bg-white/25"></span>
+            <button type="button" id="carousel-pause" class="inline-flex h-8 w-8 items-center justify-center text-white">
+              <span class="khi-chay"><i data-lucide="pause" class="h-3.5 w-3.5"></i></span>
+              <span class="khi-dung"><i data-lucide="play" class="h-3.5 w-3.5"></i></span>
             </button>
+          </div>
+          <div class="pointer-events-auto flex items-center gap-1.5">
+            <button type="button" id="carousel-prev" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-zinc-950/65 text-white backdrop-blur-md transition hover:bg-zinc-950"><i data-lucide="arrow-left" class="h-4 w-4"></i></button>
+            <button type="button" id="carousel-next" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-zinc-950/65 text-white backdrop-blur-md transition hover:bg-zinc-950"><i data-lucide="arrow-right" class="h-4 w-4"></i></button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- BAND 2: 01 / C87TRAVEL — LARGE LEFT PHOTO + OFFSET BOTTOM-RIGHT     -->
-    <!-- =================================================================== -->
-    <section id="section-travel" class="bg-[#f7f3ec] py-16 sm:py-24 lg:py-28">
-      <div class="mx-auto w-full max-w-[1220px] px-6 sm:px-10">
-        <!-- Editorial Header -->
-        <div class="reveal">
-          <div class="flex flex-wrap items-center gap-3 text-[10px] font-bold uppercase tracking-[0.18em]">
-            <span class="rounded-full bg-[#eae4d9] px-3 py-1 text-zinc-900">01 / C87TRAVEL</span>
-            <span class="text-zinc-500" data-i18n="t_suite">NHẬT KÝ &amp; BẢN ĐỒ HÀNH TRÌNH</span>
-          </div>
-          <h2 class="mt-4 font-display text-[30px] font-extrabold leading-[1.14] tracking-[-0.02em] text-zinc-950 sm:text-[42px] lg:text-[48px]" data-i18n="t_sec_h">Hành trình điện ảnh, ghi dấu trọn vẹn trên bản đồ.</h2>
-          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-[15px]" data-i18n="t_sec_p">Khám phá điểm đến, lên lịch trình cùng bạn bè, đánh dấu từng vùng đất đã qua và lưu giữ kỷ niệm.</p>
-        </div>
-
-        <!-- Asymmetric Collage (Left) + Floating Map Phone (Right) -->
-        <div class="reveal mt-10 grid grid-cols-1 items-center gap-12 sm:mt-12 lg:grid-cols-12 lg:gap-10">
-          <!-- Left (8 cols): 1 Large Photo + Smaller Photo Overlapping Offset Down Bottom-Right -->
-          <div class="lg:col-span-8">
-            <div class="relative">
-              <!-- Large Left Photo -->
-              <div class="visual-tile w-[85%] rounded-2xl shadow-[0_24px_52px_-16px_rgba(24,20,14,0.22)] sm:w-[78%]">
-                <img
-                  src="assets/home/travel-road.jpg"
-                  alt="Scenic coastal cliff highway road trip"
-                  class="aspect-[16/10] w-full -scale-x-100 object-cover"
-                  loading="lazy"
-                />
+    <!-- 01 / C87Travel -->
+    <section id="section-travel" data-route="travel" class="cursor-pointer border-b border-stone-300/60 bg-[#fbf9f4] py-10 transition hover:bg-[#f7f3ea] sm:py-12 lg:flex lg:min-h-[540px] lg:items-center">
+      <div class="mx-auto w-full max-w-[1320px] px-5 sm:px-10">
+        <div class="reveal grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
+          <div class="space-y-5 lg:col-span-8">
+            <div>
+              <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-500 sm:text-[11px]">
+                <span class="text-zinc-950">01 / C87Travel</span>
+                <span class="h-px w-4 bg-zinc-300"></span>
+                <span data-i18n="t_suite">Bản đồ &amp; lịch trình</span>
               </div>
-
-              <!-- Bottom Row: Metadata + CTA on Bottom-Left | Smaller Photo Overlapping Bottom-Right & Hanging Lower -->
-              <div class="relative z-10 grid grid-cols-12 items-end gap-4">
-                <!-- Bottom-Left Meta & CTA -->
-                <div class="order-2 col-span-12 pt-5 sm:order-1 sm:col-span-5 sm:pb-2 sm:pt-7">
-                  <div class="flex items-center justify-between gap-2 sm:block">
-                    <div>
-                      <div class="text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-400">ROUTE ARCHIVE — 2026</div>
-                      <p class="mt-1 text-xs font-medium text-zinc-600" data-i18n="t_meta_sub">Mỗi chặng đường được lưu giữ tự động</p>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    data-route="travel"
-                    class="mt-4 inline-flex items-center gap-1.5 rounded-full border border-zinc-900/15 bg-white px-4 py-2 text-xs font-bold text-zinc-950 shadow-sm transition hover:bg-zinc-950 hover:text-white"
-                  >
-                    <span data-i18n="cta_explore_travel">Khám phá C87Travel</span>
-                    <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
-                  </button>
-                </div>
-
-                <!-- Smaller Photo Overlapping Offset Down-Right Corner of Large Photo -->
-                <div class="order-1 col-span-9 col-start-4 -mt-14 sm:order-2 sm:col-span-7 sm:col-start-6 sm:-mt-28 lg:-mt-32">
-                  <div class="visual-tile rounded-2xl border-[4px] border-[#f7f3ec] shadow-[0_24px_48px_-14px_rgba(20,18,14,0.3)]">
-                    <img
-                      src="assets/home/travel-friends.jpg"
-                      alt="Friends enjoying golden hour sunset on trip"
-                      class="aspect-[16/10] w-full object-cover object-top"
-                      loading="lazy"
-                    />
-                  </div>
-                </div>
-              </div>
+              <h2 class="mt-2 font-display text-[25px] font-extrabold leading-[1.18] text-zinc-950 sm:text-[34px] lg:text-[40px]">
+                <span class="block sm:inline" data-i18n="t_sec_h1">Hành trình của bạn,</span>
+                <span class="block sm:inline" data-i18n="t_sec_h2">hiện rõ trên bản đồ.</span>
+              </h2>
+              <p class="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-600" data-i18n="t_sec_p">Khám phá điểm đến theo tỉnh, xem lịch trình cộng đồng, tạo chuyến đi và chụp ảnh check-in.</p>
             </div>
-          </div>
 
-          <!-- Right (4 cols): Standalone Floating Real C87Travel Map Phone -->
-          <div class="flex justify-center lg:col-span-4 lg:justify-end lg:pr-4">
-            <button type="button" data-route="travel" class="group w-[215px] text-left focus:outline-none sm:w-[238px] lg:w-[248px]" aria-label="Explore C87Travel map">
-              <div class="phone-frame !rounded-[36px] !p-[7px] transition duration-500 group-hover:-translate-y-1.5">
-                <div class="phone-screen !rounded-[29px]">
-                  <div class="phone-notch !h-[13px] !w-[56px]"></div>
-                  <img src="assets/home/screen-travel-map.jpg" alt="C87Travel interactive Vietnam map screen" class="h-full w-full object-cover" loading="lazy" />
-                </div>
+            <div class="grid grid-cols-12 items-end">
+              <div class="visual-tile col-span-7 rounded-xl shadow-md sm:rounded-2xl">
+                <img src="assets/home/travel-road.jpg" alt="Đường ven biển lúc hoàng hôn" class="aspect-[16/10] w-full object-cover lg:aspect-[16/9]" loading="lazy" />
               </div>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- BAND 3: 02 / ARTIO — SEAMLESS RIGHT-BLEED PORTRAIT + DIVERSE FILM   -->
-    <!-- =================================================================== -->
-    <section id="section-artio" class="relative overflow-hidden bg-gradient-to-b from-[#f6ece7] via-[#f5eae4] to-[#f4e8e2] pt-16 sm:pt-24 lg:min-h-[700px] lg:py-0">
-      <!-- Desktop: Large Seamless Portrait Bleeding Toward Right Edge, Melted Into Blush-Cream (Zero Rectangular Box) -->
-      <div class="pointer-events-none hidden lg:block absolute inset-y-0 right-0 left-[34%] xl:left-[35%] overflow-hidden">
-        <div class="relative flex h-full w-full items-end justify-center xl:justify-start xl:pl-[3%]">
-          <img
-            src="assets/home/artio-portrait-cutout.png"
-            alt="Artio natural beauty editorial portrait"
-            class="artio-portrait-fade h-[96%] max-h-[680px] w-auto max-w-none object-contain object-bottom select-none"
-            loading="lazy"
-          />
-        </div>
-        <!-- Soft blush ambient veil near edges so portrait dissolves gracefully into blush-cream -->
-        <div class="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#f5eae4] to-transparent"></div>
-        <div class="absolute inset-y-0 right-0 w-40 bg-gradient-to-l from-[#f5eae4]/80 via-[#f5eae4]/30 to-transparent"></div>
-      </div>
-
-      <!-- Content Layer: Left Empty Space (Text + Filmstrip) | Center Clear Face | Right Phone -->
-      <div class="relative z-10 mx-auto grid w-full max-w-[1220px] grid-cols-1 items-center gap-8 px-6 pb-16 sm:px-10 sm:pb-20 lg:min-h-[700px] lg:grid-cols-12 lg:gap-6 lg:py-16">
-        <!-- Left (5 cols on desktop): Header at top + Filmstrip & CTA at bottom — NEVER overlapping face -->
-        <div class="reveal flex flex-col justify-between gap-8 lg:col-span-5 lg:min-h-[540px]">
-          <div>
-            <div class="flex flex-wrap items-center gap-3 text-[10px] font-bold uppercase tracking-[0.18em]">
-              <span class="rounded-full bg-[#ebdcd5] px-3 py-1 text-zinc-900">02 / ARTIO</span>
-              <span class="text-zinc-500" data-i18n="a_suite">STUDIO SÁNG TẠO &amp; LÀM ĐẸP AI</span>
-            </div>
-            <h2 class="mt-4 font-display text-[34px] font-extrabold leading-[1.12] tracking-[-0.02em] text-zinc-950 sm:text-[44px] lg:text-[48px]">
-              <span class="block" data-i18n="artio_line1">Đẹp theo cách bạn,</span>
-              <span class="block" data-i18n="artio_line2">chất theo gu riêng.</span>
-            </h2>
-          </div>
-
-          <!-- Mobile-only Seamless Portrait (bleeding cleanly to right edge, zero box, zero text over face) -->
-          <div class="relative -mx-6 flex justify-end overflow-hidden sm:-mx-10 lg:hidden">
-            <img
-              src="assets/home/artio-portrait-cutout.png"
-              alt="Artio natural beauty editorial portrait"
-              class="artio-portrait-fade h-[340px] w-auto max-w-none translate-x-6 object-contain object-bottom sm:h-[420px]"
-              loading="lazy"
-            />
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#f5eae4] via-[#f5eae4]/65 to-transparent"></div>
-          </div>
-
-          <!-- Filmstrip (ONLY diverse portraits of different people) + Pills + CTA -->
-          <div class="space-y-4">
-            <div class="filmstrip w-full max-w-[420px] transition duration-300 hover:scale-[1.01]">
-              <div class="filmstrip-holes mb-1.5">
-                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-              </div>
-              <div class="grid grid-cols-5 gap-1">
-                <img src="assets/home/film-1.jpg" alt="Sunlit portrait" class="aspect-[3/4] w-full rounded-[1px] object-cover object-top" loading="lazy" />
-                <img src="assets/home/film-2.jpg" alt="Smiling natural portrait" class="aspect-[3/4] w-full rounded-[1px] object-cover object-top" loading="lazy" />
-                <img src="assets/home/film-3.jpg" alt="Editorial hair portrait" class="aspect-[3/4] w-full rounded-[1px] object-cover object-top" loading="lazy" />
-                <img src="assets/home/film-4.jpg" alt="Two friends portrait" class="aspect-[3/4] w-full rounded-[1px] object-cover object-top" loading="lazy" />
-                <img src="assets/home/film-5.jpg" alt="Fashion portrait" class="aspect-[3/4] w-full rounded-[1px] object-cover object-top" loading="lazy" />
-              </div>
-              <div class="filmstrip-holes mt-1.5">
-                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <div class="visual-tile col-span-5 -ml-6 translate-y-4 rounded-xl border-2 border-[#fbf9f4] shadow-xl sm:-ml-10 sm:rounded-2xl sm:border-4">
+                <img src="assets/home/travel-friends.jpg" alt="Nhóm bạn chụp ảnh check-in ở biển" class="aspect-[4/3] w-full object-cover" loading="lazy" />
               </div>
             </div>
 
-            <div class="flex flex-wrap gap-1.5 text-[11px] font-medium text-zinc-700">
-              <span class="rounded-full border border-zinc-900/10 bg-white/80 px-3 py-1 backdrop-blur-sm" data-i18n="pill_1">Làm đẹp AI tự nhiên</span>
-              <span class="rounded-full border border-zinc-900/10 bg-white/80 px-3 py-1 backdrop-blur-sm" data-i18n="pill_2">Bộ lọc màu điện ảnh</span>
-              <span class="rounded-full border border-zinc-900/10 bg-white/80 px-3 py-1 backdrop-blur-sm" data-i18n="pill_3">Mẫu Thiệp &amp; Poster</span>
-            </div>
-
-            <div class="pt-1">
-              <button
-                type="button"
-                data-route="artio"
-                class="inline-flex items-center gap-1.5 rounded-full border border-zinc-900/15 bg-white px-5 py-2.5 text-xs font-bold text-zinc-950 shadow-sm transition hover:bg-zinc-950 hover:text-white"
-              >
-                <span data-i18n="cta_explore_artio">Khám phá Artio</span>
+            <div class="pt-3">
+              <button type="button" data-route="travel" class="inline-flex items-center gap-1.5 rounded-full border border-zinc-950/15 bg-white px-5 py-2.5 text-xs font-bold text-zinc-950 shadow-sm transition hover:bg-zinc-950 hover:text-white">
+                <span data-i18n="cta_explore_travel">Khám phá C87Travel</span>
                 <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
               </button>
             </div>
           </div>
+
+          <div class="grid grid-cols-2 gap-3 lg:col-span-4 lg:grid-cols-1 lg:gap-4">
+            <div class="visual-tile rounded-xl shadow-md sm:rounded-2xl">
+              <img src="assets/home/travel-food.jpg" alt="Món ăn bên sông" class="aspect-[4/3] w-full object-cover lg:aspect-[2/1]" loading="lazy" />
+              <span class="absolute bottom-2.5 left-2.5 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-zinc-950" data-i18n="t_an_uong">Ăn uống</span>
+            </div>
+            <div class="visual-tile rounded-xl shadow-md sm:rounded-2xl">
+              <img src="assets/home/travel-stay.jpg" alt="Homestay nhìn ra vịnh" class="aspect-[4/3] w-full object-cover lg:aspect-[2/1]" loading="lazy" />
+              <span class="absolute bottom-2.5 left-2.5 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-zinc-950" data-i18n="t_luu_tru">Lưu trú</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / Artio -->
+    <section id="section-artio" data-route="artio" class="relative cursor-pointer overflow-hidden bg-[#efe0dc] lg:h-[540px]">
+      <img src="assets/home/artio-portrait-cutout.png" alt="" class="artio-portrait-fade pointer-events-none absolute bottom-0 left-1/2 hidden h-[94%] w-auto max-w-none -translate-x-[46%] lg:block" loading="lazy" />
+
+      <div class="relative z-10 mx-auto grid w-full max-w-[1320px] gap-6 px-5 py-10 sm:px-10 sm:py-12 lg:h-full lg:grid-cols-12 lg:items-center">
+        <div class="reveal lg:col-span-5 lg:flex lg:h-full lg:flex-col lg:justify-between">
+          <div>
+            <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-600 sm:text-[11px]">
+              <span class="text-zinc-950">02 / Artio</span>
+              <span class="h-px w-4 bg-zinc-400"></span>
+              <span data-i18n="a_suite">Làm đẹp &amp; sáng tạo</span>
+            </div>
+            <h2 class="mt-2 font-display text-[25px] font-extrabold leading-[1.18] text-zinc-950 sm:text-[34px] lg:text-[40px]">
+              <span class="block" data-i18n="a_sec_h1">Đẹp theo cách bạn.</span>
+              <span class="block" data-i18n="a_sec_h2">Sáng tạo theo</span>
+              <span class="block" data-i18n="a_sec_h3">phong cách riêng.</span>
+            </h2>
+          </div>
+
+          <!-- Điện thoại: chân dung lớn và khung điện thoại đứng cạnh nhau -->
+          <div class="relative -mx-5 mt-4 h-[320px] overflow-hidden sm:-mx-10 lg:hidden">
+            <img src="assets/home/artio-portrait-cutout.png" alt="" class="artio-portrait-fade absolute -left-12 bottom-0 h-[290px] w-auto max-w-none sm:left-[12%]" loading="lazy" />
+            <div class="absolute right-5 top-2 w-[128px] sm:right-[16%]">
+              <div class="phone-frame phone-nho"><div class="phone-screen"><div class="phone-notch"></div>
+                <img src="assets/artio/ket-qua/chan-dung.webp" alt="Chân dung đã chỉnh trong Artio" class="h-full w-full object-cover" loading="lazy" />
+              </div></div>
+            </div>
+          </div>
+
+          <div class="mt-5 space-y-3 lg:mt-0">
+            <div class="filmstrip w-full max-w-[360px]">
+              <div class="filmstrip-holes mb-1.5"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="grid grid-cols-5 gap-1">
+                <img src="assets/home/film-1.jpg" alt="" class="aspect-[3/4] w-full object-cover object-top" loading="lazy" />
+                <img src="assets/home/film-2.jpg" alt="" class="aspect-[3/4] w-full object-cover object-top" loading="lazy" />
+                <img src="assets/home/film-3.jpg" alt="" class="aspect-[3/4] w-full object-cover object-top" loading="lazy" />
+                <img src="assets/home/film-4.jpg" alt="" class="aspect-[3/4] w-full object-cover object-top" loading="lazy" />
+                <img src="assets/home/film-5.jpg" alt="" class="aspect-[3/4] w-full object-cover object-top" loading="lazy" />
+              </div>
+              <div class="filmstrip-holes mt-1.5"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="flex max-w-[400px] flex-wrap gap-1.5 text-[11px] font-medium text-zinc-700">
+              <span class="rounded-full border border-zinc-950/10 bg-white/85 px-3 py-1" data-i18n="pill_1">Làm đẹp tự nhiên</span>
+              <span class="rounded-full border border-zinc-950/10 bg-white/85 px-3 py-1" data-i18n="pill_2">Đổi màu tóc &amp; tách nền</span>
+              <span class="rounded-full border border-zinc-950/10 bg-white/85 px-3 py-1" data-i18n="pill_3">Thiệp, poster &amp; 42 khung ảnh</span>
+            </div>
+            <button type="button" data-route="artio" class="inline-flex items-center gap-1.5 rounded-full border border-zinc-950/15 bg-white px-5 py-2.5 text-xs font-bold text-zinc-950 shadow-sm transition hover:bg-zinc-950 hover:text-white">
+              <span data-i18n="cta_explore_artio">Khám phá Artio</span>
+              <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+            </button>
+          </div>
         </div>
 
-        <!-- Center (4 cols on desktop): Open Breathing Room for Clear Portrait Face -->
-        <div class="hidden lg:col-span-4 lg:block"></div>
-
-        <!-- Right (3 cols on desktop): Floating Real Artio Editor Phone -->
-        <div class="reveal flex justify-center lg:col-span-3 lg:justify-end">
-          <button type="button" data-route="artio" class="group w-[205px] text-left focus:outline-none sm:w-[225px] lg:w-[228px]" aria-label="Open Artio editor">
-            <div class="phone-frame !rounded-[36px] !p-[7px] transition duration-500 group-hover:-translate-y-1.5">
-              <div class="phone-screen !rounded-[29px]">
-                <div class="phone-notch !h-[13px] !w-[54px]"></div>
-                <img src="assets/home/screen-artio-editor.jpg" alt="Artio real AI beauty editor screen" class="h-full w-full object-cover" loading="lazy" />
-              </div>
-            </div>
-          </button>
+        <div class="reveal hidden justify-end lg:col-span-4 lg:col-start-9 lg:flex lg:justify-center">
+          <div class="phone-frame phone-nho w-[196px]"><div class="phone-screen"><div class="phone-notch"></div>
+            <img src="assets/artio/ket-qua/chan-dung.webp" alt="Chân dung đã chỉnh trong Artio" class="h-full w-full object-cover" loading="lazy" />
+          </div></div>
         </div>
       </div>
     </section>
@@ -493,7 +487,7 @@
           <div class="max-w-xl">
             <div class="text-xs font-bold uppercase tracking-[0.2em] text-amber-200">C87TRAVEL</div>
             <h1 class="mt-2 font-display text-3xl font-extrabold leading-[1.14] tracking-[-0.02em] sm:text-5xl" data-i18n="travel_h">Mỗi chuyến đi, một câu chuyện.</h1>
-            <p class="mt-2.5 text-sm leading-relaxed text-white/85" data-i18n="h1_sub">Ghi dấu hành trình theo thời gian thực. Biến từng cung đường du lịch thành cuốn nhật ký sống động.</p>
+            <p class="mt-2.5 text-sm leading-relaxed text-white/85" data-i18n="h1_sub">Tìm điểm đến, quán ngon, chỗ ở và đánh dấu các tỉnh đã đến, sắp đi, muốn đi trên bản đồ.</p>
           </div>
           <button type="button" data-download-app="travel" class="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-zinc-950 shadow-lg transition hover:bg-amber-50">
             <span data-i18n="cta_play">Tải trên Google Play</span>
@@ -554,23 +548,29 @@
         <div class="grid items-center gap-8 rounded-3xl border border-stone-200 bg-white p-6 sm:p-10 lg:grid-cols-12">
           <div class="lg:col-span-5 flex flex-col items-center">
             <div class="w-[225px] sm:w-[245px]">
-              <button type="button" id="travel-phone-zoom" class="block w-full focus:outline-none" aria-label="Zoom C87Travel tool screen">
-                <div class="phone-frame">
-                  <div class="phone-screen">
-                    <div class="phone-notch"></div>
-                    <img id="travel-phone-img" src="assets/home/screen-travel-map.jpg" alt="C87Travel interactive map tool" class="h-full w-full object-cover" loading="lazy" />
-                  </div>
+              <div class="phone-frame">
+                <div class="phone-screen">
+                  <div class="phone-notch"></div>
+                  <img data-ban-do alt="" class="h-full w-full object-cover" loading="lazy" />
                 </div>
-              </button>
+              </div>
             </div>
-            <div id="travel-screen-tabs" class="mt-4 flex flex-wrap justify-center gap-1.5"></div>
+            <div class="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs font-semibold text-zinc-700">
+              <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#e06b52]"></span><span data-i18n="map_da_den">Đã đến</span></span>
+              <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#f5ae3b]"></span><span data-i18n="map_sap_di">Sắp đi</span></span>
+              <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#9061ee]"></span><span data-i18n="map_muon_di">Muốn đi</span></span>
+            </div>
           </div>
 
           <div class="lg:col-span-7 space-y-5">
             <div class="visual-tile overflow-hidden rounded-2xl">
               <img src="assets/home/travel-plan.jpg" alt="Trip planning flatlay on sunlit cream table" class="aspect-[16/9] w-full object-cover" loading="lazy" />
             </div>
-            <p id="travel-phone-caption" class="text-sm leading-relaxed text-zinc-700 sm:text-base"></p>
+            <ul class="space-y-3 text-sm leading-relaxed text-zinc-700 sm:text-base">
+              <li data-i18n="tp2_ban_do">Chạm vào tỉnh trên bản đồ để đánh dấu Đã đến, Sắp đi hoặc Muốn đi.</li>
+              <li data-i18n="tp2_lich_trinh">Xem lịch trình cộng đồng để lấy ý tưởng.</li>
+              <li data-i18n="tp2_tao">Tạo chuyến đi của bạn với ngày đi, ngày về và các điểm dừng.</li>
+            </ul>
           </div>
         </div>
       </section>
@@ -586,19 +586,19 @@
         </div>
 
         <div class="grid gap-6 lg:grid-cols-12">
-          <button type="button" data-zoom-card="1" data-zoom-title="Travel Journal" class="visual-tile group rounded-2xl text-left lg:col-span-7">
-            <img src="assets/home/travel-journal.jpg" alt="Travel map journal with stacked Polaroid snapshots" class="aspect-[16/10] w-full object-cover" loading="lazy" />
+          <button type="button" data-zoom-card="1" data-zoom-title="C87Travel" class="visual-tile group rounded-2xl text-left lg:col-span-7">
+            <img src="assets/home/travel-road.jpg" alt="Đường ven biển lúc hoàng hôn" class="aspect-[16/10] w-full object-cover" loading="lazy" />
             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-zinc-950/85 via-zinc-950/20 to-transparent p-6 text-white">
-              <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-sky-200">Travel Journal</div>
-              <div class="mt-1 font-display text-2xl font-bold" data-i18n="tv_jour_t">Lưu giữ từng chặng đường như cuốn nhật ký</div>
+              <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-sky-200">C87Travel</div>
+              <div class="mt-1 font-display text-2xl font-bold" data-i18n="tv_jour_t">Đi tới đâu, đánh dấu tỉnh tới đó</div>
             </div>
           </button>
 
           <button type="button" data-zoom-card="1" data-zoom-title="Check-in & Memories" class="visual-tile group rounded-2xl text-left lg:col-span-5">
             <img src="assets/home/travel-friends.jpg" alt="Friends taking sunset vacation photos" class="h-full min-h-[280px] w-full object-cover" loading="lazy" />
             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-zinc-950/85 via-zinc-950/20 to-transparent p-6 text-white">
-              <div class="font-display text-xl font-bold" data-i18n="tt4_t">Check-in &amp; Kỷ niệm</div>
-              <div class="mt-1 text-xs text-white/85" data-i18n="tt4_d">Chụp ảnh có bộ lọc màu, đồng bộ Google an toàn.</div>
+              <div class="font-display text-xl font-bold" data-i18n="tt4_t">Check-in &amp; chụp ảnh</div>
+              <div class="mt-1 text-xs text-white/85" data-i18n="tt4_d">Chụp ảnh check-in tại nơi bạn vừa đến.</div>
             </div>
           </button>
         </div>
@@ -636,7 +636,7 @@
         <!-- Text Content: Guaranteed Top Padding + Capped Left Column So It Never Overlaps Phone -->
         <div class="relative z-10 flex w-full flex-col gap-4 px-6 pb-5 pt-8 sm:px-10 sm:pt-10 md:w-[46%] md:max-w-[500px] md:py-14 lg:w-[45%] lg:px-12 lg:py-16">
           <div id="artio-hero-tag" class="text-xs font-bold uppercase tracking-[0.2em] text-fuchsia-700"></div>
-          <h1 id="artio-hero-heading" class="font-display text-[26px] font-extrabold leading-[1.18] tracking-[-0.015em] text-zinc-950 sm:text-[32px] lg:text-[40px]">Artio</h1>
+          <h1 id="artio-hero-heading" style="text-wrap: wrap" class="font-display text-[26px] font-extrabold leading-[1.18] tracking-[-0.015em] text-zinc-950 sm:text-[32px] lg:text-[40px]">Artio</h1>
           <p id="artio-hero-desc" class="text-sm leading-relaxed text-zinc-700 sm:text-[15px]"></p>
           <div class="pt-1">
             <button type="button" data-download-app="artio" class="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-6 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-zinc-800">
@@ -656,11 +656,11 @@
       <!-- Các nhóm công cụ: tự vẽ từ data/artio.json (assets/artio-page.js) -->
       <div id="artio-groups"></div>
 
-      <!-- Real Artio Tool Screen Switcher -->
+      <!-- Kết quả làm từ Artio, hiện trong khung điện thoại (data/artio.json, mục ket_qua) -->
       <div id="artio-screens" class="mt-10 grid items-center gap-8 rounded-3xl border border-zinc-200 bg-zinc-50/70 p-6 sm:p-10 lg:grid-cols-12">
         <div class="lg:col-span-5 flex flex-col items-center">
           <div class="w-[220px] sm:w-[240px]">
-            <button type="button" id="artio-phone-zoom" class="block w-full focus:outline-none" aria-label="Zoom Artio tool screen">
+            <button type="button" id="artio-phone-zoom" class="block w-full focus:outline-none" aria-label="Phóng to ảnh">
               <div class="phone-frame">
                 <div class="phone-screen">
                   <div class="phone-notch"></div>
@@ -732,40 +732,48 @@
     </div>
   </div>
 
-  <script src="assets/artio-page.js"></script>
+  <script src="assets/artio-page.js?v=2"></script>
   <script>
     const PLAY_LINKS = {
       travel: 'https://play.google.com/store/apps/details?id=vn.c87.tourpin',
       artio: 'https://play.google.com/store/apps/details?id=vn.c87.artio'
     };
 
-    const TRAVEL_SCREENS = [
-      { img: 'assets/home/screen-travel-map.jpg', label: { vi: 'Bản đồ dấu chân', en: 'Travel Map' }, caption: { vi: 'Bản đồ du lịch Việt Nam đầy đủ: chạm trực tiếp vào tỉnh thành để đánh dấu Đã đến, Sắp đi hoặc Muốn đi.', en: 'Interactive Vietnam & world map: tap any province to track Visited, Upcoming, or Wishlist places.' } },
-      { img: 'assets/home/screen-travel-itinerary.jpg', label: { vi: 'Lịch trình cộng đồng', en: 'Itineraries' }, caption: { vi: 'Dùng ngay lịch trình thực tế 2N1Đ kèm số điểm đến và chi phí tham khảo từ người đi trước.', en: 'Apply tested 2D1N traveler itineraries complete with stop counts and reference budgets.' } },
-      { img: 'assets/home/screen-travel-planner.jpg', label: { vi: 'Tạo chuyến đi', en: 'Trip Planner' }, caption: { vi: 'Lên kế hoạch ngày đi – ngày về, chọn ảnh bìa minh họa đẹp và tự động đồng bộ qua Google.', en: 'Pick travel dates, illustrated trip covers, and sync seamlessly with your Google account.' } }
-    ];
-
     const I18N = {
       en: {
+        tp2_tao: 'Create your own trip with dates and stops.',
+        tp2_lich_trinh: 'Browse community itineraries for ideas.',
+        tp2_ban_do: 'Tap a province on the map to mark it Visited, Upcoming, or Want to go.',
+        map_muon_di: 'Want to go',
+        map_sap_di: 'Upcoming',
+        map_da_den: 'Visited',
+        a_sec_h3: 'Your creations.',
+        a_sec_h2: 'Your style.',
+        a_sec_h1: 'Your beauty.',
+        t_luu_tru: 'Stays',
+        t_an_uong: 'Food',
+        t_sec_h2: 'clear on one map.',
+        t_sec_h1: 'Your journeys,',
+        h2_sub: 'Natural retouching, hair color, background cutout, Digicam looks, plus cards and posters on your phone.',
+        h2_tag: 'Artio • Beauty • Design',
+        hero_eyebrow2: 'Explore without borders.',
+        hero_eyebrow1: 'Create without limits.',
         nav_home: 'Home',
         nav_dl: 'Download App',
-        hero_eyebrow: 'EXPLORATION & CREATIVE SUITE',
         h1_line1: 'Every journey,',
         h1_line2: 'a story.',
-        h1_sub: 'Document your expeditions in real-time. Turn every travel route into a living travel journal.',
+        h1_sub: 'Find places, food and stays, then mark the provinces you have visited, plan to visit, or dream of.',
         cta_play: 'Get on Google Play',
-        cta_explore_travel: 'Explore the World',
-        cta_explore_artio: 'Discover Artio',
-        t_suite: 'THE DOCUMENTARY SUITE',
-        t_sec_h: 'Cinematic travel, mapped in real time.',
-        t_sec_p: 'Seamless live route tracking, photo journaling, and documentary-style storytelling for modern explorers.',
-        t_meta_sub: 'Every mile recorded automatically',
-        a_suite: 'THE CREATIVE BEAUTY SUITE',
+        cta_explore_travel: 'Explore C87Travel',
+        cta_explore_artio: 'Explore Artio',
+        t_suite: 'Map & itineraries',
+        t_sec_p: 'Discover places by province, browse community itineraries, create trips, and take check-in photos.',
+        a_suite: 'Beauty & creativity',
         artio_line1: 'Your beauty,',
         artio_line2: 'your style.',
-        pill_1: 'Natural Texture Protection',
-        pill_2: 'Cinematic Color Grading',
-        pill_3: 'Poster Templates',
+        pill_1: 'Natural beauty',
+        pill_2: 'Hair color & cutout',
+        pill_3: 'Cards, posters & 42 frames',
         tp1_t: 'Discover',
         tp1_d: 'Find breathtaking places.',
         tp2_t: 'Plan Trips',
@@ -774,13 +782,13 @@
         tp3_d: 'Record everywhere you go.',
         travel_h: 'Every journey, a story.',
         tv_win_t: 'Discover destinations before takeoff',
-        tv_jour_t: 'Keep every trip like a living travel journal',
+        tv_jour_t: 'Mark each province as you go',
         tv_food_t: 'Local Culinary Spots',
-        tv_food_d: 'Authentic local dishes and riverside cafes.',
+        tv_food_d: 'Good food and coffee, province by province.',
         tv_stay_t: 'Boutique Stays & Resorts',
-        tv_stay_d: 'Scenic homestays curated by region.',
-        tt4_t: 'Check-in & Memories',
-        tt4_d: 'Travel camera filters with safe Google sync.',
+        tv_stay_d: 'Stays with great views in every region.',
+        tt4_t: 'Check-in photos',
+        tt4_d: 'Take a check-in photo wherever you arrive.',
         back_home: 'Back to C87 Studio Home',
         footer_privacy_artio: 'Privacy (Artio)',
         footer_privacy_travel: 'Privacy (C87Travel)',
@@ -789,25 +797,39 @@
         footer_support: 'Support'
       },
       vi: {
+        tp2_tao: 'Tạo chuyến đi của bạn với ngày đi, ngày về và các điểm dừng.',
+        tp2_lich_trinh: 'Xem lịch trình cộng đồng để lấy ý tưởng.',
+        tp2_ban_do: 'Chạm vào tỉnh trên bản đồ để đánh dấu Đã đến, Sắp đi hoặc Muốn đi.',
+        map_muon_di: 'Muốn đi',
+        map_sap_di: 'Sắp đi',
+        map_da_den: 'Đã đến',
+        a_sec_h3: 'phong cách riêng.',
+        a_sec_h2: 'Sáng tạo theo',
+        a_sec_h1: 'Đẹp theo cách bạn.',
+        t_luu_tru: 'Lưu trú',
+        t_an_uong: 'Ăn uống',
+        t_sec_h2: 'hiện rõ trên bản đồ.',
+        t_sec_h1: 'Hành trình của bạn,',
+        h2_sub: 'Làm đẹp tự nhiên, đổi màu tóc, tách nền, tông Digicam, làm thiệp và poster ngay trên điện thoại.',
+        h2_tag: 'Artio • Làm đẹp • Thiết kế',
+        hero_eyebrow2: 'Khám phá không biên giới.',
+        hero_eyebrow1: 'Sáng tạo không giới hạn.',
         nav_home: 'Trang chủ',
         nav_dl: 'Tải ứng dụng',
-        hero_eyebrow: 'BỘ ỨNG DỤNG KHÁM PHÁ & SÁNG TẠO',
         h1_line1: 'Mỗi chuyến đi,',
         h1_line2: 'một câu chuyện.',
-        h1_sub: 'Ghi dấu hành trình theo thời gian thực. Biến từng cung đường du lịch thành cuốn nhật ký sống động.',
+        h1_sub: 'Tìm điểm đến, quán ngon, chỗ ở và đánh dấu các tỉnh đã đến, sắp đi, muốn đi trên bản đồ.',
         cta_play: 'Tải trên Google Play',
         cta_explore_travel: 'Khám phá C87Travel',
         cta_explore_artio: 'Khám phá Artio',
-        t_suite: 'NHẬT KÝ & BẢN ĐỒ HÀNH TRÌNH',
-        t_sec_h: 'Hành trình điện ảnh, ghi dấu trọn vẹn trên bản đồ.',
-        t_sec_p: 'Khám phá điểm đến, lên lịch trình cùng bạn bè, đánh dấu từng vùng đất đã qua và lưu giữ kỷ niệm.',
-        t_meta_sub: 'Mỗi chặng đường được lưu giữ tự động',
-        a_suite: 'STUDIO SÁNG TẠO & LÀM ĐẸP AI',
+        t_suite: 'Bản đồ & lịch trình',
+        t_sec_p: 'Khám phá điểm đến theo tỉnh, xem lịch trình cộng đồng, tạo chuyến đi và chụp ảnh check-in.',
+        a_suite: 'Làm đẹp & sáng tạo',
         artio_line1: 'Đẹp theo cách bạn,',
         artio_line2: 'chất theo gu riêng.',
-        pill_1: 'Làm đẹp AI tự nhiên',
-        pill_2: 'Bộ lọc màu điện ảnh',
-        pill_3: 'Mẫu Thiệp & Poster',
+        pill_1: 'Làm đẹp tự nhiên',
+        pill_2: 'Đổi màu tóc & tách nền',
+        pill_3: 'Thiệp, poster & 42 khung ảnh',
         tp1_t: 'Khám phá',
         tp1_d: 'Tìm điểm đến tuyệt đẹp.',
         tp2_t: 'Lên hành trình',
@@ -816,13 +838,13 @@
         tp3_d: 'Ghi lại những nơi đã đến.',
         travel_h: 'Mỗi chuyến đi, một câu chuyện.',
         tv_win_t: 'Khám phá điểm đến trước khi cất cánh',
-        tv_jour_t: 'Lưu giữ từng chặng đường như cuốn nhật ký',
+        tv_jour_t: 'Đi tới đâu, đánh dấu tỉnh tới đó',
         tv_food_t: 'Ẩm thực địa phương',
-        tv_food_d: 'Quán ngon bản địa, cà phê ven sông thực tế.',
+        tv_food_d: 'Quán ngon, cà phê đẹp theo từng tỉnh.',
         tv_stay_t: 'Lưu trú & Homestay',
-        tv_stay_d: 'Góc nghỉ dưỡng có tầm nhìn đẹp theo từng vùng.',
-        tt4_t: 'Check-in & Kỷ niệm',
-        tt4_d: 'Chụp ảnh có bộ lọc màu, đồng bộ Google an toàn.',
+        tv_stay_d: 'Chỗ nghỉ có góc nhìn đẹp theo từng vùng.',
+        tt4_t: 'Check-in & chụp ảnh',
+        tt4_d: 'Chụp ảnh check-in tại nơi bạn vừa đến.',
         back_home: 'Về trang chủ C87 Studio',
         footer_privacy_artio: 'Bảo mật Artio',
         footer_privacy_travel: 'Bảo mật C87Travel',
@@ -832,7 +854,7 @@
       }
     };
 
-    const state = { lang: 'vi', route: 'home', travelScreen: 0 };
+    const state = { lang: 'vi', route: 'home', slide: 0 };
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -867,19 +889,23 @@
       const h = document.getElementById('site-header');
       const pill = document.getElementById('lang-pill');
       const dl = document.getElementById('header-download-btn');
-      const heroEl = document.getElementById('hero');
+      const heroEl = document.getElementById('hero-carousel');
       const threshold = heroEl ? Math.max(240, heroEl.offsetHeight - 24) : 560;
       const onLight = state.route !== 'home' || window.scrollY > threshold;
       if (onLight) {
         h.className = 'fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-white/90 backdrop-blur-md border-b border-stone-200/80 text-zinc-950';
         pill.className = 'inline-flex items-center rounded-full border border-zinc-200 bg-white p-0.5 text-[11px] font-bold';
         dl.className = 'hidden rounded-full bg-zinc-950 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-zinc-800 sm:inline-flex';
+      } else if (state.slide === 1) { // Slide Artio nền sáng: chữ tối, nền trong suốt.
+        h.className = 'fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-transparent border-b border-transparent text-zinc-950';
+        pill.className = 'inline-flex items-center rounded-full border border-zinc-300 bg-white/70 p-0.5 text-[11px] font-bold backdrop-blur-sm';
+        dl.className = 'hidden rounded-full bg-zinc-950 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-zinc-800 sm:inline-flex';
       } else {
         h.className = 'fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-transparent border-b border-transparent text-white';
         pill.className = 'inline-flex items-center rounded-full border border-white/30 bg-black/15 p-0.5 text-[11px] font-bold backdrop-blur-sm';
         dl.className = 'hidden rounded-full border border-white/40 bg-white/15 px-4 py-1.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-white hover:text-zinc-950 sm:inline-flex';
       }
-      styleLangButtons(onLight);
+      styleLangButtons(onLight || state.slide === 1);
     }
 
     function styleLangButtons(onLight) {
@@ -902,29 +928,72 @@
       document.getElementById('header-download-btn').setAttribute('data-download-app', route === 'artio' ? 'artio' : 'travel');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       updateHeaderStyle();
+      runBanner();
       initScrollReveal();
     }
 
-    function renderTravelTabs() {
-      const box = document.getElementById('travel-screen-tabs');
-      const cap = document.getElementById('travel-phone-caption');
-      if (!box || !cap) return;
-      box.innerHTML = '';
-      cap.textContent = TRAVEL_SCREENS[state.travelScreen].caption[state.lang];
-      TRAVEL_SCREENS.forEach((s, i) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.textContent = s.label[state.lang];
-        b.className = `rounded-full px-3 py-1 text-xs font-semibold transition ${
-          i === state.travelScreen ? 'bg-zinc-950 text-white' : 'border border-stone-300 bg-white/80 text-zinc-700 hover:border-zinc-950'
-        }`;
-        b.addEventListener('click', () => {
-          state.travelScreen = i;
-          document.getElementById('travel-phone-img').src = s.img;
-          renderTravelTabs();
-        });
-        box.appendChild(b);
+    /* Banner: tự chuyển sau 5 giây; dừng khi rê chuột, chạm, dùng bàn phím, ẩn tab hoặc máy bật giảm chuyển động. */
+    const SLIDES = 2;
+    const banner = { timer: null, stopped: matchMedia('(prefers-reduced-motion: reduce)').matches, held: false };
+
+    function showSlide(i) {
+      state.slide = (i + SLIDES) % SLIDES;
+      const track = document.getElementById('carousel-track');
+      track.style.transform = `translateX(-${state.slide * 100}%)`;
+      [...track.children].forEach((slide, k) => {
+        slide.classList.toggle('dang-hien', k === state.slide);
+        slide.inert = k !== state.slide;
       });
+      document.querySelectorAll('.carousel-dot').forEach((dot, k) => dot.setAttribute('aria-current', k === state.slide));
+      updateHeaderStyle();
+    }
+
+    function runBanner() {
+      clearInterval(banner.timer);
+      document.getElementById('hero-carousel').classList.toggle('banner-dung', banner.stopped);
+      if (!banner.stopped && !banner.held && !document.hidden && state.route === 'home') {
+        banner.timer = setInterval(() => showSlide(state.slide + 1), 5000);
+      }
+    }
+
+    function initBanner() {
+      const el = document.getElementById('hero-carousel');
+      const go = (i) => { showSlide(i); runBanner(); };
+      const hold = (on) => () => { banner.held = on; runBanner(); };
+      document.getElementById('carousel-prev').addEventListener('click', () => go(state.slide - 1));
+      document.getElementById('carousel-next').addEventListener('click', () => go(state.slide + 1));
+      document.querySelectorAll('.carousel-dot').forEach((dot) => dot.addEventListener('click', () => go(Number(dot.dataset.slideTo))));
+      document.getElementById('carousel-pause').addEventListener('click', () => {
+        banner.stopped = !banner.stopped;
+        runBanner();
+        labelBanner();
+      });
+      el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold(true)(); });
+      el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hold(false)(); });
+      el.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) hold(true)(); });
+      el.addEventListener('focusout', hold(false));
+      let start = null;
+      el.addEventListener('touchstart', (e) => { start = e.touches[0]; hold(true)(); }, { passive: true });
+      el.addEventListener('touchend', (e) => {
+        const end = e.changedTouches[0];
+        const dx = start ? end.clientX - start.clientX : 0;
+        const dy = start ? end.clientY - start.clientY : 0;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) showSlide(state.slide + (dx < 0 ? 1 : -1));
+        start = null;
+        hold(false)();
+      });
+      el.addEventListener('touchcancel', hold(false));
+      document.addEventListener('visibilitychange', runBanner);
+      showSlide(0);
+      runBanner();
+    }
+
+    function labelBanner() {
+      const vi = state.lang === 'vi';
+      const set = (id, text) => document.getElementById(id).setAttribute('aria-label', text);
+      set('carousel-prev', vi ? 'Slide trước' : 'Previous slide');
+      set('carousel-next', vi ? 'Slide sau' : 'Next slide');
+      set('carousel-pause', banner.stopped ? (vi ? 'Cho banner chạy' : 'Play') : (vi ? 'Dừng banner' : 'Pause'));
     }
 
     function initScrollReveal() {
@@ -968,7 +1037,11 @@
         if (d[k]) el.textContent = d[k];
       });
       updateHeaderStyle();
-      renderTravelTabs();
+      labelBanner();
+      document.querySelectorAll('[data-ban-do]').forEach((img) => {
+        img.src = `assets/home/travel-map-${lang}.webp`;
+        img.alt = lang === 'vi' ? 'Bản đồ Việt Nam trong C87Travel, tô màu các tỉnh đã đến, sắp đi và muốn đi' : 'Vietnam map in C87Travel with visited, upcoming and wish-list provinces colored';
+      });
       if (window.ArtioPage) ArtioPage.render(lang);
     }
 
@@ -990,6 +1063,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       applyLanguage(initialLanguage());
       setRoute('home');
+      initBanner();
       if (window.ArtioPage) ArtioPage.init({ lang: state.lang, openModal });
       initScrollReveal();
       if (window.lucide) window.lucide.createIcons();
@@ -1019,11 +1093,6 @@
           const img = card.querySelector('img').src;
           openModal(title, `<img src="${img}" alt="${title}" class="w-full max-h-[72vh] rounded-2xl object-contain bg-zinc-50" />`);
         });
-      });
-
-      document.getElementById('travel-phone-zoom').addEventListener('click', () => {
-        const cur = TRAVEL_SCREENS[state.travelScreen];
-        openModal(`C87Travel — ${cur.label[state.lang]}`, `<img src="${cur.img}" alt="C87Travel" class="mx-auto max-h-[70vh] rounded-2xl border border-zinc-200" />`);
       });
 
       document.querySelectorAll('[data-download-app]').forEach((b) => {
