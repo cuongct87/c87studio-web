@@ -43,7 +43,7 @@ Thứ tự trên trang theo thứ tự trong file. Ô tự xếp chỗ, kể c�
 - Không ghi `kieu`: một ảnh, chữ nằm trên nền chuyển tối.
 - `quang-cao`: ảnh để trong, chữ trên dải tối mỏng ở đáy. Dùng ảnh tỷ lệ 4 × 3, rộng ít nhất 680px.
 - `nen-sang`: ảnh nền sáng hiện trọn tấm, chữ phía trên. Ghi thêm `nen` là mã màu nền của ảnh. Ảnh tỷ lệ 1800 × 1230.
-- `banner`: dải quảng cáo rộng cả hàng. `tieu_de` gồm hai dòng ngắn, `mau_toc` gồm ba ảnh dọc cùng khổ, rộng ít nhất 470px. Xuống dòng trong tiêu đề đầu trang bằng `\n`. Tấm đầu hiện trong điện thoại.
+- `banner`: dải quảng cáo rộng cả hàng. `tieu_de` gồm hai dòng ngắn, `lua_chon` gồm ba ảnh dọc cùng khổ, rộng ít nhất 470px. Xuống dòng trong tiêu đề đầu trang bằng `\n`. Tấm đầu hiện trong điện thoại. Không bắt buộc: `dao_chieu` là `true` thì điện thoại nằm bên trái, `bieu_tuong` là ba tên biểu tượng trên lucide.dev.
 - `xep-lop`: bốn tấm trong `bo_anh` xếp chồng so le, theo thứ tự thiệp, poster, thiệp, poster. Thiệp tỷ lệ A5 đứng, poster 4 × 5.
 - `bo-suu-tap`: hiện tấm đầu của `bo_anh`, bấm vào mở cả bộ để vuốt xem. Nên có 5–6 tấm.
 

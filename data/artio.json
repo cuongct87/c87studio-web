@@ -72,7 +72,7 @@
       "tieu_de": { "vi": ["Đổi màu tóc", "trong một chạm"], "en": ["A new hair color", "in one tap"] },
       "mo_ta": { "vi": "Thử màu trước khi ra tiệm, khuôn mặt vẫn là bạn.", "en": "See it before the salon. Your face stays yours." },
       "alt": { "vi": "Cô gái áo trắng, tóc", "en": "Woman in a white top, hair color" },
-      "mau_toc": [
+      "lua_chon": [
         { "ten": { "vi": "Đỏ nâu", "en": "Auburn" }, "mau": "#8f3f20", "anh": "assets/artio/doi-mau-toc/do-nau.webp" },
         { "ten": { "vi": "Đen", "en": "Black" }, "mau": "#17181b", "anh": "assets/artio/doi-mau-toc/den.webp" },
         { "ten": { "vi": "Vàng khói", "en": "Ash blonde" }, "mau": "#a8957e", "anh": "assets/artio/doi-mau-toc/vang-khoi.webp" }
@@ -81,11 +81,18 @@
     {
       "id": "tach-nen-hd",
       "nhom": "chinh-anh",
-      "kieu": "quang-cao",
+      "kieu": "banner",
+      "dao_chieu": true,
+      "bieu_tuong": ["scissors", "image", "layers"],
       "ten": { "vi": "Tách nền AI HD", "en": "HD Background Cutout" },
-      "mo_ta": { "vi": "Tách sắc nét cả tóc con, đổi nền trong 1 chạm.", "en": "Razor-sharp cutout preserving fine hair edges in one tap." },
-      "anh": { "sau": "assets/artio/tach-nen-hd/sau.webp" },
-      "alt": { "vi": "Người được tách khỏi nền, một bên trong suốt, một bên nền tím", "en": "Person cut out from the background, half transparent, half purple" }
+      "tieu_de": { "vi": ["Tách nền gọn,", "đổi cảnh mới"], "en": ["Clean cutout,", "brand-new scene"] },
+      "mo_ta": { "vi": "Giữ lại người, thay phông nền theo ý bạn.", "en": "Keep the person, change the background." },
+      "alt": { "vi": "Chàng trai cầm ly cà phê, nền", "en": "Man holding an iced coffee, background:" },
+      "lua_chon": [
+        { "ten": { "vi": "Bờ biển", "en": "Seaside" }, "mau": "linear-gradient(#f0cfa4 50%, #6f93a3 50%)", "anh": "assets/artio/tach-nen-hd/bo-bien.webp" },
+        { "ten": { "vi": "Trong suốt", "en": "Transparent" }, "mau": "conic-gradient(#fff 25%, #9aa3ad 0 50%, #fff 0 75%, #9aa3ad 0)", "anh": "assets/artio/tach-nen-hd/trong-suot.webp" },
+        { "ten": { "vi": "Màu trơn", "en": "Solid color" }, "mau": "#b9d3e5", "anh": "assets/artio/tach-nen-hd/mau-tron.webp" }
+      ]
     },
     {
       "id": "digicam",

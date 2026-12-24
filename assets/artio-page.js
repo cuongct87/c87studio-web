@@ -10,7 +10,7 @@
     'lam-dep': { grid: 'grid gap-6 lg:grid-cols-12', o: [['lg:col-span-7', 'aspect-[4/3]'], ['lg:col-span-5', 'aspect-[4/3] min-h-[300px]']] },
     'chinh-anh': {
       grid: 'grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-12',
-      o: [['lg:col-span-6', 'aspect-[4/3]'], ['lg:col-span-6', 'aspect-[4/3]'], ['lg:col-span-6', 'aspect-[3/2]'], ['lg:col-span-6', 'aspect-[3/2]']]
+      o: [['lg:col-span-6', 'aspect-[3/2]']]
     },
     'thiet-ke': { grid: 'grid gap-6 lg:grid-cols-12', o: [['lg:col-span-8', 'aspect-[4/3]'], ['lg:col-span-4', 'aspect-[4/3]']] }
   };
@@ -242,7 +242,7 @@
   function bannerHtml(tool) {
     const icon = (name, spot) => `<span class="bn-icon ${spot}" aria-hidden="true"><i data-lucide="${name}"></i></span>`;
     return `
-      <div data-cong-cu="${esc(tool.id)}" class="bn sm:col-span-2 lg:col-span-12">
+      <div data-cong-cu="${esc(tool.id)}" class="bn ${tool.dao_chieu ? 'bn-dao' : ''} sm:col-span-2 lg:col-span-12">
         <div class="bn-chu">
           <span class="bn-nhan">${esc(t(tool.ten))}</span>
           <h3>${t(tool.tieu_de).map((line) => `<span>${esc(line)}</span>`).join('')}</h3>
@@ -250,8 +250,8 @@
         </div>
         <div class="bn-san">
           <div class="bn-may"><div class="bn-man">${frameHtml()}</div></div>
-          ${icon('palette', 'bn-i1')}${icon('sparkles', 'bn-i2')}${icon('droplet', 'bn-i3')}
-          <div class="bn-mau">${tool.mau_toc.map((x, k) => `
+          ${(tool.bieu_tuong || ['palette', 'sparkles', 'droplet']).map((name, k) => icon(name, `bn-i${k + 1}`)).join('')}
+          <div class="bn-mau">${tool.lua_chon.map((x, k) => `
             <button type="button" data-mau="${k}"><span class="bn-anh">${frameHtml()}</span><span class="bn-ten"><i style="background:${esc(x.mau)}"></i>${esc(t(x.ten))}</span></button>`).join('')}
           </div>
         </div>
@@ -264,11 +264,11 @@
     const alt = (x) => `${t(tool.alt)} ${t(x.ten).toLowerCase()}`;
     const show = (k) => {
       view.tone[tool.id] = k;
-      setImage(big, tool.mau_toc[k].anh, alt(tool.mau_toc[k]));
+      setImage(big, tool.lua_chon[k].anh, alt(tool.lua_chon[k]));
       buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === k));
     };
     buttons.forEach((b, k) => {
-      setImage(b.querySelector('.khung'), tool.mau_toc[k].anh, '');
+      setImage(b.querySelector('.khung'), tool.lua_chon[k].anh, '');
       b.addEventListener('click', () => show(k));
     });
     show(view.tone[tool.id] || 0);
