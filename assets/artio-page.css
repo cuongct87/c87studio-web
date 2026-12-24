@@ -1,0 +1,54 @@
+/* Khung ảnh trang Artio: nền nhạt giữ chỗ, ảnh chỉ hiện khi đã tải xong. */
+.khung {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fbeee9 0%, #f6eaf0 55%, #eee7f6 100%);
+}
+.khung-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.khung.co-anh .khung-img { opacity: 1; }
+.khung.thieu-anh .khung-img { visibility: hidden; }
+.khung-chu {
+  display: none;
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+  color: #7a5f6c;
+}
+.khung.thieu-anh .khung-chu { display: block; }
+/* Ô chờ nền nhạt: tên và mô tả chuyển sang chữ đậm màu, bỏ lớp tối phía sau. */
+.visual-tile .khung.thieu-anh + span { background-image: none; color: #3f3f46; }
+.visual-tile .khung.thieu-anh + span span { color: inherit; }
+
+/* Ảnh đầu trang nằm dưới lớp chữ, nên để nền của thẻ lộ ra và đẩy chữ sang phía điện thoại. */
+.khung-dau-trang { background: none; }
+.khung-dau-trang .khung-img { object-position: right; }
+.khung-dau-trang .khung-chu { left: 72%; top: 50%; }
+.khung-dau-trang-nho { background: none; }
+.khung-dau-trang-nho .khung-img { object-position: 76% center; }
+
+/* Thanh kéo trước/sau: kéo ngang để so sánh, vuốt dọc vẫn cuộn trang. */
+#view-artio .ba-stage { cursor: ew-resize; touch-action: pan-y; -webkit-user-select: none; }
+#view-artio .ba-stage img { -webkit-user-drag: none; pointer-events: none; }
+#view-artio .ba-input { pointer-events: none; }
+#view-artio .ba-stage:has(.ba-input:focus-visible) .ba-knob { outline: 3px solid #a21caf; outline-offset: 2px; }
+/* Mỗi bên thiếu ảnh thì chữ nằm giữa nửa của bên đó. */
+.ba-stage .khung-truoc .khung-chu { left: 25%; top: 50%; width: 40%; }
+.ba-stage .khung-sau .khung-chu { left: 75%; top: 50%; width: 40%; }
+/* Thiếu cả hai: chỉ còn một ô chờ, không có gì để kéo. */
+.ba-stage.thieu-ca-hai { cursor: default; }
+.ba-stage.thieu-ca-hai .khung-sau .khung-chu { left: 50%; }
+.ba-stage.thieu-ca-hai .ba-chi-khi-co { display: none; }

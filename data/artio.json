@@ -1,0 +1,151 @@
+{
+  "dau_trang": {
+    "nhan": { "vi": "ARTIO STUDIO", "en": "ARTIO STUDIO" },
+    "ten": { "vi": "Đẹp theo cách bạn. Sáng tạo theo phong cách riêng.", "en": "Your beauty, your style." },
+    "mo_ta": {
+      "vi": "Mỗi công cụ được minh họa bằng kết quả trực quan — từ làm đẹp AI, đổi màu tóc, tách nền HD đến thiệp, poster và menu.",
+      "en": "Every tool shown through real visual results — from AI beauty, hair color, and HD cutouts to cards, posters, and menus."
+    },
+    "anh": "assets/artio/hero/banner.webp",
+    "alt": { "vi": "Điện thoại mở Artio với ảnh chân dung đang được chỉnh", "en": "Phone running Artio with a portrait being edited" }
+  },
+
+  "chu_chung": {
+    "dang_cap_nhat": { "vi": "Ảnh đang cập nhật", "en": "Image coming soon" },
+    "truoc": { "vi": "Trước", "en": "Before" },
+    "sau": { "vi": "Sau", "en": "After" },
+    "keo_so_sanh": { "vi": "Kéo để so sánh trước và sau", "en": "Drag to compare before and after" },
+    "tong_anh": { "vi": "Tông ảnh:", "en": "Mood:" },
+    "phong_to": { "vi": "Phóng to màn hình", "en": "Enlarge screen" }
+  },
+
+  "nhom": [
+    {
+      "id": "lam-dep",
+      "ten": { "vi": "Làm đẹp", "en": "Beauty" },
+      "mo_ta": { "vi": "Tỏa sáng theo cách riêng.", "en": "Shine in your own way." }
+    },
+    {
+      "id": "chinh-anh",
+      "ten": { "vi": "Chỉnh ảnh AI", "en": "AI Photo Edit" },
+      "mo_ta": { "vi": "Biến đổi hình ảnh.", "en": "Transform every shot." }
+    },
+    {
+      "id": "thiet-ke",
+      "ten": { "vi": "Thiết kế", "en": "Design" },
+      "mo_ta": { "vi": "Ai cũng có thể sáng tạo.", "en": "Anyone can create." }
+    }
+  ],
+
+  "cong_cu": [
+    {
+      "id": "lam-dep-ai",
+      "nhom": "lam-dep",
+      "ten": { "vi": "Làm đẹp & Trang điểm AI", "en": "AI Beauty & Makeup" },
+      "mo_ta": { "vi": "Mịn da, trang điểm AI, chỉnh tông ảnh.", "en": "Skin retouch, AI makeup, and photo mood." },
+      "anh": { "truoc": "assets/artio/lam-dep-ai/truoc.webp" },
+      "tong": [
+        { "id": "tu-nhien", "ten": { "vi": "Tự nhiên", "en": "Natural" }, "mau": "#e8b4a2", "anh": "assets/artio/lam-dep-ai/tu-nhien.webp" },
+        { "id": "nang-am", "ten": { "vi": "Nắng ấm", "en": "Sunlit" }, "mau": "#d98a5b", "anh": "assets/artio/lam-dep-ai/nang-am.webp" },
+        { "id": "digicam", "ten": { "vi": "Digicam", "en": "Digicam" }, "mau": "#5b6fd9", "anh": "assets/artio/lam-dep-ai/digicam.webp" }
+      ],
+      "alt": { "vi": "Chân dung cô gái tóc dài trước giàn lá", "en": "Portrait of a long-haired woman in front of green leaves" }
+    },
+    {
+      "id": "cat-ghep",
+      "nhom": "lam-dep",
+      "nhan": { "vi": "Editorial Style", "en": "Editorial Style" },
+      "ten": { "vi": "Cắt ghép & Sáng tạo không giới hạn", "en": "Editorial Collage & Creative Style" },
+      "mo_ta": { "vi": "Ghép nhiều ảnh thành một bố cục như trang tạp chí.", "en": "Combine photos into one magazine-style layout." },
+      "anh": { "sau": "assets/artio/cat-ghep/sau.webp" },
+      "alt": { "vi": "Ảnh cắt ghép nhóm bạn đeo kính tím theo phong cách tạp chí", "en": "Magazine-style collage of friends in purple sunglasses" }
+    },
+    {
+      "id": "doi-mau-toc",
+      "nhom": "chinh-anh",
+      "ten": { "vi": "Đổi màu tóc AI", "en": "AI Hair Color" },
+      "mo_ta": { "vi": "Đen tuyền, nâu đồng hay vàng khói tự nhiên từng sợi.", "en": "Jet black, copper auburn, or ash blonde with natural strand detail." },
+      "anh": { "sau": "assets/artio/doi-mau-toc/sau.webp" },
+      "alt": { "vi": "Cùng một người với ba màu tóc đen, nâu đồng và vàng khói", "en": "The same person with black, copper, and ash blonde hair" }
+    },
+    {
+      "id": "tach-nen-hd",
+      "nhom": "chinh-anh",
+      "ten": { "vi": "Tách nền AI HD", "en": "HD Background Cutout" },
+      "mo_ta": { "vi": "Tách sắc nét cả tóc con, đổi nền trong 1 chạm.", "en": "Razor-sharp cutout preserving fine hair edges in one tap." },
+      "anh": { "sau": "assets/artio/tach-nen-hd/sau.webp" },
+      "alt": { "vi": "Người được tách khỏi nền, một bên trong suốt, một bên nền tím", "en": "Person cut out from the background, half transparent, half purple" }
+    },
+    {
+      "id": "digicam",
+      "nhom": "chinh-anh",
+      "ten": { "vi": "Digicam", "en": "Digicam" },
+      "mo_ta": { "vi": "Flash đêm máy ảnh số cổ điển.", "en": "Classic 2000s night-flash digicam look." },
+      "anh": { "sau": "assets/artio/digicam/sau.webp" },
+      "alt": { "vi": "Hai cô gái chụp flash ban đêm ở phố đèn lồng", "en": "Two women in a night-flash photo on a lantern-lit street" }
+    },
+    {
+      "id": "xoa-vat-the",
+      "nhom": "chinh-anh",
+      "ten": { "vi": "Xóa vật thể AI", "en": "AI Object Eraser" },
+      "mo_ta": { "vi": "Xóa người đi ngang, trả lại bãi biển tinh tươm.", "en": "Remove passersby to restore pristine views." },
+      "anh": { "sau": "assets/artio/xoa-vat-the/sau.webp" },
+      "alt": { "vi": "Bãi biển vắng với hàng dừa sau khi xóa người", "en": "Empty palm beach after people were removed" }
+    },
+    {
+      "id": "thiep-poster-menu",
+      "nhom": "thiet-ke",
+      "ten": { "vi": "Thiệp, Poster & Menu", "en": "Cards, Posters & Menus" },
+      "mo_ta": { "vi": "Mẫu thật trong Artio — sửa chữ là xong.", "en": "Real Artio templates — just edit text." },
+      "anh": { "sau": "assets/artio/thiep-poster-menu/sau.webp" },
+      "alt": { "vi": "Mẫu thiệp cưới hoa cẩm tú cầu và poster bán trà sữa", "en": "Hydrangea wedding card and bubble tea poster templates" }
+    },
+    {
+      "id": "khung-anh",
+      "nhom": "thiet-ke",
+      "ten": { "vi": "42+ Khung ảnh & Thiệp Tết", "en": "42+ Photo Frames & Cards" },
+      "mo_ta": { "vi": "Gắn ảnh vào khung đẹp miễn phí, sửa chữ tiếng Việt.", "en": "Free decorative frames and holiday cards." },
+      "anh": { "sau": "assets/artio/khung-anh/sau.webp" },
+      "alt": { "vi": "Kho khung ảnh miễn phí trong Artio", "en": "Free photo frame library in Artio" }
+    }
+  ],
+
+  "man_hinh": {
+    "nhan": { "vi": "Giao diện công cụ thật trong ứng dụng", "en": "Real in-app tool screens" },
+    "muc": [
+      {
+        "id": "chinh-sua-khoa-nen",
+        "tab": { "vi": "Chỉnh sửa & Khóa nền", "en": "AI Beauty Editor" },
+        "ten": { "vi": "Làm đẹp AI & Vóc dáng có Khóa nền", "en": "AI Beauty & Body with Background Lock" },
+        "mo_ta": {
+          "vi": "Chỉnh mịn da, trang điểm AI, salon tóc và vóc dáng với chế độ Khóa nền giữ đường nét hậu cảnh không bị méo.",
+          "en": "Retouch skin, AI makeup, hair salon, and proportions with Background Lock so lines behind you stay crisp."
+        },
+        "anh": "assets/artio/man-hinh/chinh-sua-khoa-nen.webp",
+        "alt": { "vi": "Màn hình chỉnh vóc dáng có Khóa nền trong Artio", "en": "Artio body editor screen with Background Lock" }
+      },
+      {
+        "id": "mau-thiep-poster",
+        "tab": { "vi": "Mẫu Thiệp & Poster", "en": "Design Templates" },
+        "ten": { "vi": "Kho mẫu Thiệp cưới, Poster & Menu", "en": "Wedding Cards, Posters & Menus" },
+        "mo_ta": {
+          "vi": "Chọn mẫu có sẵn cho quán trà sữa, quán ăn, thiệp cưới hay mạng xã hội — thay chữ và xuất ảnh ngay.",
+          "en": "Pick ready-made templates for cafes, menus, wedding invitations, and social posts — edit text and export."
+        },
+        "anh": "assets/artio/man-hinh/mau-thiep-poster.webp",
+        "alt": { "vi": "Màn hình kho mẫu thiệp và poster trong Artio", "en": "Artio card and poster template library screen" }
+      },
+      {
+        "id": "tao-thiep-nhanh",
+        "tab": { "vi": "Tạo Thiệp Nhanh", "en": "Quick Greeting Cards" },
+        "ten": { "vi": "Thiệp nhanh đa ngôn ngữ Việt · EN · 中文", "en": "Instant Cards in VI · EN · 中文" },
+        "mo_ta": {
+          "vi": "Tạo thiệp chúc Tết, Giáng Sinh, Sinh Nhật, Mừng Tân Gia và Khai Trương kèm lịch nhắc sự kiện.",
+          "en": "Create Lunar New Year, Christmas, Birthday, and Grand Opening greeting cards in seconds."
+        },
+        "anh": "assets/artio/man-hinh/tao-thiep-nhanh.webp",
+        "alt": { "vi": "Màn hình Tạo Thiệp Nhanh trong Artio", "en": "Artio Quick Greeting Cards screen" }
+      }
+    ]
+  }
+}

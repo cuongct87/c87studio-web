@@ -1,0 +1,332 @@
+/* Trang Artio: đọc data/artio.json rồi tự vẽ. Cách sửa nội dung: data/HUONG-DAN.md */
+(function () {
+  'use strict';
+
+  const DATA_URL = 'data/artio.json';
+  const TILE_TEXT = 'absolute inset-x-0 bottom-0 bg-gradient-to-t from-zinc-950/85 via-zinc-950/25 to-transparent p-5 text-white';
+
+  // Độ rộng (trên 12 cột) và tỷ lệ của từng ô theo cặp; hết danh sách thì lặp lại từ đầu.
+  const LAYOUT = {
+    'lam-dep': { grid: 'grid gap-6 lg:grid-cols-12', o: [['lg:col-span-7', 'aspect-[4/3]'], ['lg:col-span-5', 'aspect-[4/3] min-h-[300px]']] },
+    'chinh-anh': {
+      grid: 'grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-12',
+      o: [['lg:col-span-6', 'aspect-[16/10]'], ['lg:col-span-6', 'aspect-[16/10]'], ['lg:col-span-5', 'aspect-[4/3]'], ['lg:col-span-7', 'aspect-[4/3]']]
+    },
+    'thiet-ke': { grid: 'grid gap-6 lg:grid-cols-12', o: [['lg:col-span-6', 'aspect-[4/3]']] }
+  };
+
+  const view = { data: null, lang: 'en', openModal: null, tone: {}, slider: {}, screen: 0 };
+  const $ = (id) => document.getElementById(id);
+  const t = (o) => (o && (o[view.lang] || o.vi || o.en)) || '';
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const label = (key) => t((view.data.chu_chung || {})[key]);
+
+  /* ---------- Khung ảnh ---------- */
+
+  function frameHtml(cls) {
+    return `<span class="khung ${cls || ''}"><img class="khung-img" alt="" decoding="async" draggable="false" /><span class="khung-chu">${esc(label('dang_cap_nhat'))}</span></span>`;
+  }
+
+  // Tải chậm: ảnh chỉ bắt đầu tải khi khung còn cách màn hình 300px.
+  // (loading="lazy" của trình duyệt tải trước quá xa, gần như tải cả trang.)
+  const loaders = new WeakMap();
+  const nearby = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    nearby.unobserve(target);
+    target.dataset.daToi = '1';
+    loaders.get(target)();
+  }), { rootMargin: '300px 0px' });
+
+  // Đổi ảnh trong khung. Không có ảnh hoặc tải lỗi thì hiện ô "Ảnh đang cập nhật".
+  function setImage(frame, src, alt, onChange) {
+    const img = frame.querySelector('img');
+    const mark = (ok) => {
+      frame.classList.toggle('co-anh', ok);
+      frame.classList.toggle('thieu-anh', !ok);
+      if (onChange) onChange(ok);
+    };
+    img.onload = () => mark(true);
+    img.onerror = () => {
+      console.warn(`[Artio] Chưa có ảnh: ${src}`);
+      mark(false);
+    };
+    img.alt = alt;
+    if (!src) {
+      nearby.unobserve(frame);
+      img.removeAttribute('src');
+      mark(false);
+    } else if (frame.dataset.daToi) {
+      img.src = src;
+    } else {
+      loaders.set(frame, () => { img.src = src; });
+      nearby.observe(frame);
+    }
+  }
+
+  const hasImage = (frame) => frame.classList.contains('co-anh');
+  const preload = (list) => list.filter(Boolean).forEach((src) => { new Image().src = src; });
+
+  function zoom(title, src, alt, cls) {
+    view.openModal(title, `<img src="${esc(src)}" alt="${esc(alt)}" class="${cls}" />`);
+  }
+
+  /* ---------- Công cụ ---------- */
+
+  const isCompare = (tool) => Boolean((tool.anh || {}).truoc || (tool.tong || []).length);
+
+  // Số ô lẻ (từ 3 trở lên): 3 ô cuối chia đều một hàng để không hở chỗ trống.
+  function cellLayout(groupId, i, total) {
+    const cells = (LAYOUT[groupId] || LAYOUT['thiet-ke']).o;
+    const [span, ratio] = cells[i % cells.length];
+    if (total % 2 === 0) return [span, ratio];
+    if (total === 1) return ['lg:col-span-12', ratio];
+    return i >= total - 3 ? ['lg:col-span-4', 'aspect-[4/3]'] : [span, ratio];
+  }
+
+  function tileHtml(tool, i, total) {
+    const [span, ratio] = cellLayout(tool.nhom, i, total);
+    const tag = t(tool.nhan);
+    return `
+      <button type="button" data-cong-cu="${esc(tool.id)}" class="visual-tile group rounded-2xl text-left ${span}">
+        <span class="block w-full ${ratio}"></span>
+        ${frameHtml()}
+        <span class="block ${TILE_TEXT}">
+          ${tag ? `<span class="mb-0.5 block text-[10px] font-bold uppercase tracking-[0.2em] text-fuchsia-200">${esc(tag)}</span>` : ''}
+          <span class="block font-display text-xl font-bold">${esc(t(tool.ten))}</span>
+          <span class="mt-1 block text-xs text-white/85">${esc(t(tool.mo_ta))}</span>
+        </span>
+      </button>`;
+  }
+
+  function compareHtml(tool, i, total) {
+    const [span] = cellLayout(tool.nhom, i, total);
+    const badge = 'pointer-events-none absolute top-4 z-10 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider';
+    const tones = (tool.tong || []).map((tone, k) => `
+      <button type="button" data-tong="${k}"><span class="h-2.5 w-2.5 rounded-full" style="background:${esc(tone.mau || '#d4d4d8')}"></span><span>${esc(t(tone.ten))}</span></button>`).join('');
+    return `
+      <div data-cong-cu="${esc(tool.id)}" class="space-y-3 ${span}">
+        <div class="ba-stage aspect-[16/11] w-full overflow-hidden rounded-2xl">
+          ${frameHtml('khung-sau')}
+          <div class="ba-before ba-chi-khi-co">${frameHtml('khung-truoc')}</div>
+          <div class="ba-line ba-chi-khi-co"></div>
+          <div class="ba-knob ba-chi-khi-co"><i data-lucide="move-horizontal" class="h-4 w-4"></i></div>
+          <input type="range" min="5" max="95" value="50" aria-label="${esc(label('keo_so_sanh'))}: ${esc(t(tool.ten))}" class="ba-input ba-chi-khi-co" />
+          <span class="${badge} left-4 bg-zinc-950/70 text-white ba-chi-khi-co">${esc(label('truoc'))}</span>
+          <span class="${badge} right-4 bg-white/95 text-zinc-950 ba-chi-khi-co">${esc(label('sau'))}</span>
+          <div class="pointer-events-none absolute bottom-3 left-4 z-10">
+            <span class="rounded-full bg-zinc-950/65 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">${esc(t(tool.ten))}</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          ${tones ? `<div class="flex items-center gap-1.5"><span class="text-xs font-bold uppercase tracking-wider text-zinc-400">${esc(label('tong_anh'))}</span>${tones}</div>` : ''}
+          <span class="text-[11px] text-zinc-400">${esc(t(tool.mo_ta))}</span>
+        </div>
+      </div>`;
+  }
+
+  function bindTile(el, tool) {
+    const frame = el.querySelector('.khung');
+    const src = (tool.anh || {}).sau;
+    setImage(frame, src, t(tool.alt));
+    el.addEventListener('click', () => {
+      if (hasImage(frame)) zoom(t(tool.ten), src, t(tool.alt), 'w-full max-h-[72vh] rounded-2xl object-contain bg-zinc-50');
+    });
+  }
+
+  function bindCompare(el, tool) {
+    const stage = el.querySelector('.ba-stage');
+    const before = el.querySelector('.khung-truoc');
+    const after = el.querySelector('.khung-sau');
+    const tones = tool.tong || [];
+    const buttons = [...el.querySelectorAll('[data-tong]')];
+    const images = tool.anh || {};
+    const refresh = () => stage.classList.toggle('thieu-ca-hai',
+      before.classList.contains('thieu-anh') && after.classList.contains('thieu-anh'));
+    let preloaded = false;
+
+    const showTone = (k) => {
+      view.tone[tool.id] = k;
+      const tone = tones[k];
+      const name = tone ? ` (${t(tone.ten)})` : '';
+      setImage(after, tone ? tone.anh : images.sau, `${t(tool.alt)} — ${label('sau')}${name}`, (ok) => {
+        refresh();
+        if (ok && !preloaded) {
+          preloaded = true;
+          preload(tones.filter((x) => x !== tone).map((x) => x.anh));
+        }
+      });
+      buttons.forEach((b, i) => {
+        const on = i === k;
+        b.setAttribute('aria-pressed', on);
+        b.className = `tone-btn flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${
+          on ? 'border-zinc-950 bg-zinc-950 text-white' : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-950'
+        }`;
+      });
+    };
+
+    setImage(before, images.truoc, `${t(tool.alt)} — ${label('truoc')}`, refresh);
+    buttons.forEach((b, i) => b.addEventListener('click', () => showTone(i)));
+    showTone(view.tone[tool.id] || 0);
+    bindSlider(stage, tool.id);
+  }
+
+  function bindSlider(stage, id) {
+    const input = stage.querySelector('.ba-input');
+    const clip = stage.querySelector('.ba-before');
+    const line = stage.querySelector('.ba-line');
+    const knob = stage.querySelector('.ba-knob');
+    let start = null; // điểm chạm đầu; null = không kéo
+    let sliding = false;
+
+    const show = (value) => {
+      input.value = value;
+      const p = Number(input.value);
+      view.slider[id] = p;
+      clip.style.clipPath = `inset(0 ${100 - p}% 0 0)`;
+      line.style.left = `${p}%`;
+      knob.style.left = `${p}%`;
+    };
+    const follow = (e) => {
+      const r = stage.getBoundingClientRect();
+      show(((e.clientX - r.left) / r.width) * 100);
+    };
+
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || !e.isPrimary || stage.classList.contains('thieu-ca-hai')) return;
+      start = { x: e.clientX, y: e.clientY };
+      sliding = e.pointerType === 'mouse';
+      stage.setPointerCapture(e.pointerId);
+      if (sliding) follow(e);
+    });
+    stage.addEventListener('pointermove', (e) => {
+      if (!start || !e.isPrimary) return;
+      // Ngón tay: chỉ nhận khi kéo ngang rõ, để vuốt dọc cuộn trang không làm nhảy thanh.
+      const dx = Math.abs(e.clientX - start.x);
+      if (!sliding && dx > 5 && dx > Math.abs(e.clientY - start.y)) sliding = true;
+      if (sliding) follow(e);
+    });
+    stage.addEventListener('pointerup', (e) => {
+      if (!start || !e.isPrimary) return;
+      const tapped = Math.hypot(e.clientX - start.x, e.clientY - start.y) < 6;
+      if (sliding || tapped) follow(e);
+      start = null;
+    });
+    stage.addEventListener('pointercancel', () => { start = null; });
+    input.addEventListener('input', () => show(input.value));
+    show(view.slider[id] === undefined ? 50 : view.slider[id]);
+  }
+
+  /* ---------- Các phần của trang ---------- */
+
+  function renderHero() {
+    const hero = view.data.dau_trang || {};
+    $('artio-hero-tag').textContent = t(hero.nhan);
+    $('artio-hero-heading').textContent = t(hero.ten);
+    $('artio-hero-desc').textContent = t(hero.mo_ta);
+    [['artio-hero-img', 'khung-dau-trang'], ['artio-hero-img-nho', 'khung-dau-trang-nho']].forEach(([id, cls]) => {
+      $(id).innerHTML = frameHtml(cls);
+      setImage($(id).firstElementChild, hero.anh, t(hero.alt));
+    });
+  }
+
+  function renderGroups() {
+    const groups = view.data.nhom || [];
+    const tools = view.data.cong_cu || [];
+    tools.filter((x) => !groups.some((g) => g.id === x.nhom))
+      .forEach((x) => console.warn(`[Artio] Công cụ "${x.id}" có nhóm lạ "${x.nhom}" nên không hiện.`));
+
+    $('artio-nav').innerHTML = groups.map((g) =>
+      `<a href="#artio-${esc(g.id)}" class="rounded-full bg-zinc-100 px-3.5 py-1.5 text-zinc-800 hover:bg-zinc-950 hover:text-white transition">${esc(t(g.ten))}</a>`).join('');
+
+    $('artio-groups').innerHTML = groups.map((g, n) => {
+      const list = tools.filter((x) => x.nhom === g.id);
+      const cells = list.map((x, i) => (isCompare(x) ? compareHtml : tileHtml)(x, i, list.length)).join('');
+      return `
+        <section id="artio-${esc(g.id)}" class="scroll-mt-24 pt-16">
+          <div class="mb-6 flex items-end justify-between gap-4 border-b border-zinc-200 pb-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-fuchsia-600">${String(n + 1).padStart(2, '0')}</span>
+              <h2 class="mt-1 font-display text-3xl font-extrabold text-zinc-950 sm:text-4xl">${esc(t(g.ten))}</h2>
+            </div>
+            <p class="hidden text-sm text-zinc-500 sm:block">${esc(t(g.mo_ta))}</p>
+          </div>
+          <div class="${(LAYOUT[g.id] || LAYOUT['thiet-ke']).grid}">${cells}</div>
+        </section>`;
+    }).join('');
+
+    const shown = groups.flatMap((g) => tools.filter((x) => x.nhom === g.id));
+    $('artio-groups').querySelectorAll('[data-cong-cu]').forEach((el, i) => {
+      (isCompare(shown[i]) ? bindCompare : bindTile)(el, shown[i]);
+    });
+  }
+
+  function renderScreens() {
+    const block = view.data.man_hinh || {};
+    const screens = block.muc || [];
+    $('artio-screens').classList.toggle('hidden', !screens.length);
+    if (!screens.length) return;
+
+    $('artio-screens-tag').textContent = t(block.nhan);
+    $('artio-phone-zoom').setAttribute('aria-label', label('phong_to'));
+    $('artio-phone-img').innerHTML = frameHtml();
+    const frame = $('artio-phone-img').firstElementChild;
+    const tabs = $('artio-screen-tabs');
+    tabs.innerHTML = screens.map((s) => `<button type="button">${esc(t(s.tab))}</button>`).join('');
+    const buttons = [...tabs.children];
+    let preloaded = false;
+
+    const show = (k) => {
+      view.screen = k;
+      const cur = screens[k];
+      setImage(frame, cur.anh, t(cur.alt), (ok) => {
+        if (ok && !preloaded) {
+          preloaded = true;
+          preload(screens.filter((s) => s !== cur).map((s) => s.anh));
+        }
+      });
+      $('artio-phone-title').textContent = t(cur.ten);
+      $('artio-phone-caption').textContent = t(cur.mo_ta);
+      buttons.forEach((b, i) => {
+        const on = i === k;
+        b.setAttribute('aria-pressed', on);
+        b.className = `rounded-full px-3 py-1 text-xs font-semibold transition ${
+          on ? 'bg-zinc-950 text-white' : 'border border-zinc-200 bg-white text-zinc-700 hover:border-zinc-950'
+        }`;
+      });
+    };
+    buttons.forEach((b, i) => b.addEventListener('click', () => show(i)));
+    $('artio-phone-zoom').onclick = () => {
+      const cur = screens[view.screen];
+      if (hasImage(frame)) zoom(`Artio — ${t(cur.tab)}`, cur.anh, t(cur.alt), 'mx-auto max-h-[70vh] rounded-2xl border border-zinc-200');
+    };
+    show(Math.min(view.screen, screens.length - 1));
+  }
+
+  function render(lang) {
+    if (lang) view.lang = lang;
+    if (!view.data) return;
+    nearby.disconnect();
+    renderHero();
+    renderGroups();
+    renderScreens();
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  async function init(options) {
+    view.lang = options.lang;
+    view.openModal = options.openModal;
+    try {
+      const res = await fetch(DATA_URL, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      view.data = await res.json();
+      render();
+    } catch (err) {
+      console.error(`[Artio] Không đọc được ${DATA_URL}:`, err);
+      $('artio-groups').innerHTML = `<p class="py-16 text-center text-sm text-zinc-500">${
+        view.lang === 'vi' ? 'Chưa tải được nội dung. Bạn thử tải lại trang nhé.' : 'Content could not be loaded. Please refresh the page.'
+      }</p>`;
+    }
+  }
+
+  window.ArtioPage = { init, render };
+})();
