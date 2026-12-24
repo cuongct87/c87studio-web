@@ -4,12 +4,25 @@
 <meta charset="utf-8">
 <script>if(location.protocol==="http:"&&/(^|\.)c87studio\.com$/.test(location.hostname))location.replace("https://"+location.host+location.pathname+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Artio — Thiết kế ảnh trên điện thoại | C87 Studio</title>
-<meta name="description" content="Artio: làm thiệp, bài đăng mạng xã hội, bảng hiệu, hình nền ngay trên điện thoại. Không cần tài khoản, không quảng cáo. Ứng dụng của C87 Studio.">
+<title>C87 Artio — Chỉnh ảnh, làm đẹp AI, thiệp và logo | C87 Studio</title>
+<meta name="description" content="C87 Artio: chỉnh ảnh, làm đẹp và trang điểm bằng AI, thử kiểu tóc, xóa vật thừa, tách nền HD; làm thiệp, logo, poster, menu, khung ảnh ngay trên điện thoại. Ứng dụng tiếng Việt của C87 Studio.">
+<meta property="og:title" content="C87 Artio — Chỉnh ảnh, làm đẹp AI, thiệp và logo">
+<meta property="og:description" content="Làm đẹp, trang điểm, đổi tóc bằng AI; xóa vật thừa, tách nền HD; thiệp, logo, poster, menu, 42 khung ảnh tiếng Việt.">
+<meta property="og:image" content="https://c87studio.com/assets/artio/chia-se.jpg">
+<meta property="og:url" content="https://c87studio.com/artio/">
+<meta property="og:type" content="website">
 <link rel="icon" href="/assets/artio.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
-<style>:root { --accent: #c77dff; } .btn.main { color: #1d0a2b; } .tag { border-color: #5b2f7a; }</style>
+<style>
+:root { --accent: #c77dff; } .btn.main { color: #1d0a2b; } .tag { border-color: #5b2f7a; }
+.shots { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 0 18px; -webkit-overflow-scrolling: touch; }
+.shots img { flex: 0 0 auto; width: 200px; height: auto; aspect-ratio: 9 / 16; border-radius: 16px; border: 1px solid var(--line); scroll-snap-align: start; }
+@media (min-width: 900px) { .shots img { width: 210px; } }
+.note { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; max-width: 680px; }
+.note p { margin: 0 0 6px; color: #d3d8e1; font-size: 15px; }
+.note p:last-child { margin: 0; }
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -19,36 +32,53 @@
 
 <main class="wrap">
   <section class="page-head">
-    <img src="/assets/artio.png" alt="Biểu tượng Artio">
+    <img src="/assets/artio.png" alt="Biểu tượng C87 Artio">
     <div>
       <span class="tag">Đang thử nghiệm kín trên Google Play</span>
-      <h1>Artio</h1>
-      <p class="muted" style="margin:4px 0 0">Thiết kế ảnh ngay trên điện thoại</p>
+      <h1>C87 Artio</h1>
+      <p class="muted" style="margin:4px 0 0">Chỉnh ảnh, làm đẹp bằng AI, làm thiệp và logo ngay trên điện thoại</p>
     </div>
   </section>
 
-  <p style="max-width:680px">Cần một tấm thiệp mời, bài đăng bán hàng hay bảng hiệu cho quán mà không rành máy tính? Artio có sẵn mẫu, bạn chỉ việc đổi chữ, thay ảnh, chọn màu rồi lưu. Mọi thứ làm ngay trên điện thoại.</p>
+  <p style="max-width:680px">Chụp xong muốn ảnh đẹp hơn, cần tấm thiệp mời, cái logo cho quán hay tờ menu mà không rành máy tính? Artio làm được hết trên điện thoại, bằng tiếng Việt, chỉ vài chạm.</p>
+
+  <div class="shots" aria-label="Ảnh màn hình Artio">
+    <img src="/assets/artio/man-1.webp" alt="Chỉnh ảnh đẹp chỉ vài chạm" width="540" height="960" loading="lazy">
+    <img src="/assets/artio/man-2.webp" alt="Làm đẹp, trang điểm, đổi tóc bằng AI" width="540" height="960" loading="lazy">
+    <img src="/assets/artio/man-3.webp" alt="Làm đẹp AI tự nhiên, kiểu Hàn, Douyin" width="540" height="960" loading="lazy">
+    <img src="/assets/artio/man-4.webp" alt="Thử kiểu tóc và màu tóc bằng AI" width="540" height="960" loading="lazy">
+    <img src="/assets/artio/man-5.webp" alt="42 khung ảnh tiếng Việt miễn phí" width="540" height="960" loading="lazy">
+    <img src="/assets/artio/man-6.webp" alt="Thiết kế thiệp, logo, poster, menu" width="540" height="960" loading="lazy">
+    <img src="/assets/artio/man-7.webp" alt="Menu quán đẹp chỉ 3 bước" width="540" height="960" loading="lazy">
+    <img src="/assets/artio/man-8.webp" alt="Thiệp chúc mừng theo mọi dịp lễ" width="540" height="960" loading="lazy">
+  </div>
 
   <section class="features">
-    <div class="feature"><b>Mẫu có sẵn</b><span>Thiệp cưới, sinh nhật, bài mạng xã hội, bảng hiệu, hình nền điện thoại.</span></div>
-    <div class="feature"><b>Chữ tiếng Việt đẹp</b><span>Nhiều phông có dấu, hiệu ứng chữ, chữ cong, tổ hợp chữ.</span></div>
-    <div class="feature"><b>Tách nền ảnh</b><span>Tách người, vật ra khỏi nền ngay trên máy, ảnh không gửi đi đâu.</span></div>
-    <div class="feature"><b>Nhiều trang, nhiều khổ</b><span>Làm nhiều trang trong một thiết kế, đổi khổ, xuất PNG, JPG, PDF để in.</span></div>
-    <div class="feature"><b>Không tài khoản</b><span>Mở app là làm, thiết kế lưu trong máy của bạn.</span></div>
-    <div class="feature"><b>Không quảng cáo</b><span>Không quảng cáo chen ngang, không công cụ theo dõi người dùng.</span></div>
+    <div class="feature"><b>Làm đẹp, trang điểm bằng AI</b><span>Da mịn tự nhiên, kiểu Hàn, Douyin; trang điểm chỉ một chạm.</span></div>
+    <div class="feature"><b>Salon tóc AI</b><span>Thử đổi màu tóc và kiểu tóc trên chính ảnh của bạn.</span></div>
+    <div class="feature"><b>Xóa vật thừa, tách nền HD</b><span>Khoanh vật cần xóa, AI lấp nền; tách người, vật ra khỏi nền sắc nét.</span></div>
+    <div class="feature"><b>Chỉnh ảnh, bộ lọc</b><span>Cắt, xoay, chỉnh sáng, bộ lọc, chữ, nhãn dán.</span></div>
+    <div class="feature"><b>42 khung ảnh tiếng Việt</b><span>Gia đình, cưới hỏi, sinh nhật, chuyến đi; đủ khổ vuông, dọc, Story.</span></div>
+    <div class="feature"><b>Thiệp, logo, poster, menu</b><span>Mẫu có sẵn, chữ tiếng Việt có dấu đẹp, xuất PNG, JPG, PDF để in.</span></div>
   </section>
 
-  <div class="btns" style="margin-bottom:12px">
+  <div class="note">
+    <p><b>Dùng AI thế nào?</b> Chỉnh ảnh, khung ảnh và thiết kế dùng được ngay, không cần tài khoản. Các công cụ AI cần đăng nhập Google, có lượt dùng miễn phí mỗi ngày.</p>
+    <p>Khi bạn chọn công cụ AI và đồng ý, ảnh được gửi đi để xử lý; Artio không lưu ảnh trên máy chủ. Xem <a href="/artio/chinh-sach-bao-mat.html">chính sách bảo mật</a>.</p>
+  </div>
+
+  <div class="btns" style="margin:22px 0 12px">
     <a class="btn main" href="https://play.google.com/apps/testing/vn.c87.artio">Tham gia dùng thử trên Google Play</a>
   </div>
-  <p class="muted" style="font-size:14px;margin-bottom:40px">Đang trong giai đoạn thử nghiệm kín. Bấm "Tham gia dùng thử" bằng tài khoản Google trên điện thoại Android để được cài sớm.</p>
+  <p class="muted" style="font-size:14px;margin-bottom:40px">Đang trong giai đoạn thử nghiệm kín. Bấm "Tham gia dùng thử" bằng tài khoản Google trên điện thoại Android để được cài sớm. Không quảng cáo chen ngang.</p>
 </main>
 
 <footer><div class="wrap">
-  <span>Artio · C87 Studio</span>
+  <span>C87 Artio · C87 Studio</span>
   <span>
     <a href="/artio/chinh-sach-bao-mat.html">Chính sách bảo mật</a> ·
-    <a href="mailto:dqcuong2@gmail.com">dqcuong2@gmail.com</a>
+    <a href="/artio/xoa-tai-khoan.html">Xóa tài khoản</a> ·
+    <a href="mailto:hotro@c87studio.com">hotro@c87studio.com</a>
   </span>
   <span>
     <a href="/tourpin/chinh-sach-bao-mat.html">Chính sách bảo mật C87 Travel</a> ·
