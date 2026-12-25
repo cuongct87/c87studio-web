@@ -25,6 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
   <link href="assets/artio-page.css?v=7" rel="stylesheet" />
+  <link href="assets/travel-page.css?v=1" rel="stylesheet" />
   <style>
     :root {
       --ink: #0f1115;
@@ -459,151 +460,116 @@
   <!-- ===================================================================== -->
   <!-- VIEW 2: DEDICATED C87TRAVEL SHOWCASE                                  -->
   <!-- ===================================================================== -->
-  <main id="view-travel" class="view-section hidden bg-[#f7f3ec] pb-24 pt-20">
-    <div class="mx-auto max-w-[1280px] px-5 pt-4 sm:px-8">
+  <main id="view-travel" class="view-section tv hidden pt-[69px]">
 
-      <!-- Top Back Bar + Quick Tool Navigation -->
-      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-stone-300/70 pb-4">
-        <button type="button" data-route="home" class="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-4 py-2 text-xs font-bold text-zinc-900 transition hover:border-zinc-950">
-          <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
-          <span data-i18n="back_home">Về trang chủ C87 Studio</span>
+    <div class="tv-loi-di">
+      <button type="button" data-route="home"><i data-lucide="arrow-left" class="h-3.5 w-3.5"></i><span data-i18n="back_home">Về trang chủ C87 Studio</span></button>
+      <div>
+        <a href="#travel-discover" data-i18n="tp1_t">Khám phá</a>
+        <a href="#travel-plan" data-i18n="tp2_t">Lên hành trình</a>
+        <a href="#travel-journal" data-i18n="tp3_t">Lưu kỷ niệm</a>
+        <button type="button" data-route="artio"><span>Artio →</span></button>
+      </div>
+    </div>
+
+    <!-- Cảnh mở đầu: tiêu đề nằm trên khoảng trời của ảnh -->
+    <div class="tv-mo">
+      <img src="assets/home/dau-trang-chu.webp" width="2400" height="1350" alt="C87 Travel Hero" />
+      <div class="tv-mo-chu">
+        <div>C87 TRAVEL</div>
+        <h1 data-i18n="travel_h">Mỗi chuyến đi, một câu chuyện.</h1>
+      </div>
+    </div>
+
+    <!-- Cuốn sổ: bản đồ đứng yên ở giữa, hai chương đầu cuộn qua hai bên -->
+    <div class="tv-so">
+      <div class="tv-truc">
+        <div class="tv-ban-do">
+          <img data-ban-do alt="" width="720" height="1560" loading="lazy" decoding="async" />
+          <svg viewBox="0 0 720 1560" aria-hidden="true">
+            <defs>
+              <path id="tv-tuyen" d="M206 481 C214 505 212 522 207 545 S198 588 212 606 S262 672 287 696 S394 700 398 752 S384 810 386 850 S396 890 384 925 S340 1004 300 1012 S262 1000 246 1003 S214 1020 202 1036 S172 1072 160 1100" />
+              <mask id="tv-che" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="1560"><path class="tv-tuyen-mo" d="M206 481 C214 505 212 522 207 545 S198 588 212 606 S262 672 287 696 S394 700 398 752 S384 810 386 850 S396 890 384 925 S340 1004 300 1012 S262 1000 246 1003 S214 1020 202 1036 S172 1072 160 1100" /></mask>
+            </defs>
+            <g mask="url(#tv-che)"><use href="#tv-tuyen" class="tv-tuyen-nen" /><use href="#tv-tuyen" class="tv-tuyen-net" /></g>
+            <circle class="tv-cham" cx="160" cy="1100" r="13" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="tv-loi">
+        <p data-i18n="h1_sub">Tìm điểm đến, quán ngon, chỗ ở và đánh dấu các tỉnh đã đến, sắp đi, muốn đi trên bản đồ.</p>
+        <button type="button" data-download-app="travel" class="tv-tai"><span data-i18n="cta_play">Tải trên Google Play</span><i data-lucide="arrow-up-right" class="h-4 w-4"></i></button>
+      </div>
+
+      <section class="tv-chuong tv-kham-pha">
+        <div id="travel-discover" class="tv-ten">
+          <span class="tv-so-chuong">01</span>
+          <h2 data-i18n="tp1_t">Khám phá</h2>
+          <p data-i18n="tp1_d">Tìm điểm đến tuyệt đẹp.</p>
+        </div>
+
+        <button type="button" data-zoom-card="1" data-zoom-title="Discover destinations before your trip" class="tv-anh tv-hue">
+          <img src="assets/home/travel-hue.webp" srcset="assets/home/travel-hue-1080.webp 1080w, assets/home/travel-hue.webp 1800w" sizes="(min-width: 960px) 45vw, 92vw" width="1800" height="1350" alt="Two women in áo dài walking through the Huế Imperial City" loading="lazy" decoding="async" />
+          <span class="tv-nhan">Discover</span>
+          <span class="tv-chu" data-i18n="tv_win_t">Khám phá điểm đến trước chuyến đi</span>
         </button>
 
-        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
-          <a href="#travel-discover" class="rounded-full bg-white px-3.5 py-1.5 text-zinc-800 hover:bg-zinc-950 hover:text-white transition" data-i18n="tp1_t">Khám phá</a>
-          <a href="#travel-plan" class="rounded-full bg-white px-3.5 py-1.5 text-zinc-800 hover:bg-zinc-950 hover:text-white transition" data-i18n="tp2_t">Lên hành trình</a>
-          <a href="#travel-journal" class="rounded-full bg-white px-3.5 py-1.5 text-zinc-800 hover:bg-zinc-950 hover:text-white transition" data-i18n="tp3_t">Lưu kỷ niệm</a>
-          <button type="button" data-route="artio" class="rounded-full border border-stone-300 px-3.5 py-1.5 text-zinc-600 hover:border-zinc-950 hover:text-zinc-950 transition">
-            <span>Artio →</span>
-          </button>
-        </div>
-      </div>
+        <button type="button" data-zoom-card="1" data-zoom-title="Boutique Stays &amp; Resorts" class="tv-anh tv-dan tv-luu-tru">
+          <img src="assets/home/travel-stay.jpg" width="680" height="510" alt="Sunlit wooden homestay overlooking emerald bay" loading="lazy" decoding="async" />
+          <span class="tv-chu" data-i18n="tv_stay_t">Lưu trú &amp; Homestay</span>
+          <span class="tv-phu" data-i18n="tv_stay_d">Chỗ nghỉ có góc nhìn đẹp theo từng vùng.</span>
+        </button>
 
-      <!-- C87 Travel Dedicated Hero -->
-      <div class="mt-6 relative flex min-h-[340px] items-end overflow-hidden rounded-3xl sm:min-h-[420px] lg:min-h-[480px]">
-        <img src="assets/home/dau-trang-chu.webp" alt="C87 Travel Hero" class="absolute inset-0 h-full w-full object-cover" />
-        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-zinc-950/25 to-transparent"></div>
-        <div class="relative z-10 flex w-full flex-wrap items-end justify-between gap-5 p-6 text-white sm:p-10">
-          <div class="max-w-xl">
-            <div class="text-xs font-bold uppercase tracking-[0.2em] text-amber-200">C87 TRAVEL</div>
-            <h1 class="mt-2 font-display text-3xl font-extrabold leading-[1.14] tracking-[-0.02em] sm:text-5xl" data-i18n="travel_h">Mỗi chuyến đi, một câu chuyện.</h1>
-            <p class="mt-2.5 text-sm leading-relaxed text-white/85" data-i18n="h1_sub">Tìm điểm đến, quán ngon, chỗ ở và đánh dấu các tỉnh đã đến, sắp đi, muốn đi trên bản đồ.</p>
-          </div>
-          <button type="button" data-download-app="travel" class="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-zinc-950 shadow-lg transition hover:bg-amber-50">
-            <span data-i18n="cta_play">Tải trên Google Play</span>
-            <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- TRAVEL GROUP 1: DISCOVER -->
-      <section id="travel-discover" class="scroll-mt-24 pt-16">
-        <div class="mb-6 flex items-end justify-between gap-4 border-b border-stone-300/70 pb-4">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-[0.2em] text-sky-800">01</span>
-            <h2 class="mt-1 font-display text-3xl font-extrabold text-zinc-950 sm:text-4xl" data-i18n="tp1_t">Khám phá</h2>
-          </div>
-          <p class="hidden text-sm text-zinc-600 sm:block" data-i18n="tp1_d">Tìm điểm đến tuyệt đẹp.</p>
-        </div>
-
-        <div class="grid gap-6 lg:grid-cols-12">
-          <button type="button" data-zoom-card="1" data-zoom-title="Discover destinations before your trip" class="visual-tile group rounded-2xl text-left lg:col-span-6">
-            <img src="assets/home/travel-hue.webp" alt="Two women in áo dài walking through the Huế Imperial City" class="aspect-[4/3] w-full object-cover" loading="lazy" />
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-zinc-950/85 via-zinc-950/20 to-transparent p-5 text-white">
-              <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-200">Discover</div>
-              <div class="mt-1 font-display text-xl font-bold" data-i18n="tv_win_t">Khám phá điểm đến trước chuyến đi</div>
-            </div>
-          </button>
-
-          <div class="grid gap-6 sm:grid-cols-2 lg:col-span-6">
-            <button type="button" data-zoom-card="1" data-zoom-title="Local Culinary Spots" class="visual-tile group rounded-2xl text-left">
-              <img src="assets/home/travel-food.jpg" alt="Vietnamese riverside local cuisine & coffee" class="h-full min-h-[240px] w-full object-cover" loading="lazy" />
-              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-zinc-950/85 via-zinc-950/20 to-transparent p-4 text-white">
-                <div class="font-display text-lg font-bold" data-i18n="tv_food_t">Ẩm thực địa phương</div>
-                <div class="mt-0.5 text-xs text-white/80" data-i18n="tv_food_d">Quán ngon bản địa, cà phê ven sông thực tế.</div>
-              </div>
-            </button>
-
-            <button type="button" data-zoom-card="1" data-zoom-title="Boutique Stays & Resorts" class="visual-tile group rounded-2xl text-left">
-              <img src="assets/home/travel-stay.jpg" alt="Sunlit wooden homestay overlooking emerald bay" class="h-full min-h-[240px] w-full object-cover" loading="lazy" />
-              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-zinc-950/85 via-zinc-950/20 to-transparent p-4 text-white">
-                <div class="font-display text-lg font-bold" data-i18n="tv_stay_t">Lưu trú &amp; Homestay</div>
-                <div class="mt-0.5 text-xs text-white/80" data-i18n="tv_stay_d">Góc nghỉ dưỡng có tầm nhìn đẹp theo từng vùng.</div>
-              </div>
-            </button>
-          </div>
-        </div>
+        <button type="button" data-zoom-card="1" data-zoom-title="Local Culinary Spots" class="tv-anh tv-dan tv-am-thuc">
+          <img src="assets/home/travel-food.jpg" width="585" height="510" alt="Vietnamese riverside local cuisine &amp; coffee" loading="lazy" decoding="async" />
+          <span class="tv-chu" data-i18n="tv_food_t">Ẩm thực địa phương</span>
+          <span class="tv-phu" data-i18n="tv_food_d">Quán ngon, cà phê đẹp theo từng tỉnh.</span>
+        </button>
       </section>
 
-      <!-- TRAVEL GROUP 2: PLAN TRIPS -->
-      <section id="travel-plan" class="scroll-mt-24 pt-16">
-        <div class="mb-6 flex items-end justify-between gap-4 border-b border-stone-300/70 pb-4">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-[0.2em] text-sky-800">02</span>
-            <h2 class="mt-1 font-display text-3xl font-extrabold text-zinc-950 sm:text-4xl" data-i18n="tp2_t">Lên hành trình</h2>
-          </div>
-          <p class="hidden text-sm text-zinc-600 sm:block" data-i18n="tp2_d">Chuẩn bị chuyến đi.</p>
-        </div>
-
-        <div class="grid items-center gap-8 rounded-3xl border border-stone-200 bg-white p-6 sm:p-10 lg:grid-cols-12">
-          <div class="lg:col-span-5 flex flex-col items-center">
-            <div class="w-[225px] sm:w-[245px]">
-              <div class="phone-frame">
-                <div class="phone-screen">
-                  <div class="phone-notch"></div>
-                  <img data-ban-do alt="" class="h-full w-full object-cover" loading="lazy" />
-                </div>
-              </div>
-            </div>
-            <div class="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs font-semibold text-zinc-700">
-              <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#e06b52]"></span><span data-i18n="map_da_den">Đã đến</span></span>
-              <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#f5ae3b]"></span><span data-i18n="map_sap_di">Sắp đi</span></span>
-              <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#9061ee]"></span><span data-i18n="map_muon_di">Muốn đi</span></span>
-            </div>
-          </div>
-
-          <div class="lg:col-span-7 space-y-5">
-            <div class="visual-tile overflow-hidden rounded-2xl">
-              <img src="assets/home/travel-plan.jpg" alt="Trip planning flatlay on sunlit cream table" class="aspect-[16/9] w-full object-cover" loading="lazy" />
-            </div>
-            <ul class="space-y-3 text-sm leading-relaxed text-zinc-700 sm:text-base">
-              <li data-i18n="tp2_ban_do">Chạm vào tỉnh trên bản đồ để đánh dấu Đã đến, Sắp đi hoặc Muốn đi.</li>
-              <li data-i18n="tp2_lich_trinh">Xem lịch trình cộng đồng để lấy ý tưởng.</li>
-              <li data-i18n="tp2_tao">Tạo chuyến đi của bạn với ngày đi, ngày về và các điểm dừng.</li>
-            </ul>
+      <section class="tv-chuong tv-len-lich">
+        <div id="travel-plan" class="tv-ten">
+          <span class="tv-so-chuong">02</span>
+          <h2 data-i18n="tp2_t">Lên hành trình</h2>
+          <p data-i18n="tp2_d">Chuẩn bị chuyến đi.</p>
+          <div class="tv-chu-giai">
+            <span><i style="--o: var(--da-den)"></i><span data-i18n="map_da_den">Đã đến</span></span>
+            <span><i style="--o: var(--sap-di)"></i><span data-i18n="map_sap_di">Sắp đi</span></span>
+            <span><i style="--o: var(--muon-di)"></i><span data-i18n="map_muon_di">Muốn đi</span></span>
           </div>
         </div>
-      </section>
 
-      <!-- TRAVEL GROUP 3: KEEP MEMORIES -->
-      <section id="travel-journal" class="scroll-mt-24 pt-16">
-        <div class="mb-6 flex items-end justify-between gap-4 border-b border-stone-300/70 pb-4">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-[0.2em] text-sky-800">03</span>
-            <h2 class="mt-1 font-display text-3xl font-extrabold text-zinc-950 sm:text-4xl" data-i18n="tp3_t">Lưu kỷ niệm</h2>
-          </div>
-          <p class="hidden text-sm text-zinc-600 sm:block" data-i18n="tp3_d">Ghi lại những nơi đã đến.</p>
-        </div>
+        <ul class="tv-ghi">
+          <li data-i18n="tp2_ban_do">Chạm vào tỉnh trên bản đồ để đánh dấu Đã đến, Sắp đi hoặc Muốn đi.</li>
+          <li data-i18n="tp2_lich_trinh">Xem lịch trình cộng đồng để lấy ý tưởng.</li>
+          <li data-i18n="tp2_tao">Tạo chuyến đi của bạn với ngày đi, ngày về và các điểm dừng.</li>
+        </ul>
 
-        <div class="grid gap-6 lg:grid-cols-12">
-          <button type="button" data-zoom-card="1" data-zoom-title="C87 Travel" class="visual-tile group rounded-2xl text-left lg:col-span-7">
-            <img src="assets/home/travel-road.jpg" alt="Đường ven biển lúc hoàng hôn" class="aspect-[16/10] w-full object-cover" loading="lazy" />
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-zinc-950/85 via-zinc-950/20 to-transparent p-6 text-white">
-              <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-sky-200">C87 Travel</div>
-              <div class="mt-1 font-display text-2xl font-bold" data-i18n="tv_jour_t">Đi tới đâu, đánh dấu tỉnh tới đó</div>
-            </div>
-          </button>
-
-          <button type="button" data-zoom-card="1" data-zoom-title="Check-in & Memories" class="visual-tile group rounded-2xl text-left lg:col-span-5">
-            <img src="assets/home/travel-friends.jpg" alt="Friends taking sunset vacation photos" class="h-full min-h-[280px] w-full object-cover" loading="lazy" />
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-zinc-950/85 via-zinc-950/20 to-transparent p-6 text-white">
-              <div class="font-display text-xl font-bold" data-i18n="tt4_t">Check-in &amp; chụp ảnh</div>
-              <div class="mt-1 text-xs text-white/85" data-i18n="tt4_d">Chụp ảnh check-in tại nơi bạn vừa đến.</div>
-            </div>
-          </button>
+        <div class="tv-anh tv-dan tv-ke-hoach">
+          <img src="assets/home/travel-plan.jpg" width="640" height="396" alt="Trip planning flatlay on sunlit cream table" loading="lazy" decoding="async" />
         </div>
       </section>
     </div>
+
+    <section class="tv-chuong tv-ky-niem">
+      <div id="travel-journal" class="tv-ten">
+        <span class="tv-so-chuong">03</span>
+        <h2 data-i18n="tp3_t">Lưu kỷ niệm</h2>
+        <p data-i18n="tp3_d">Ghi lại những nơi đã đến.</p>
+      </div>
+
+      <button type="button" data-zoom-card="1" data-zoom-title="C87 Travel" class="tv-anh tv-duong">
+        <img src="assets/home/travel-road.webp" width="1344" height="756" alt="Đường ven biển lúc hoàng hôn" loading="lazy" decoding="async" />
+        <span class="tv-duong-chu"><span class="tv-nhan">C87 Travel</span><span class="tv-chu block" data-i18n="tv_jour_t">Đi tới đâu, đánh dấu tỉnh tới đó</span></span>
+      </button>
+
+      <button type="button" data-zoom-card="1" data-zoom-title="Check-in &amp; Memories" class="tv-anh tv-dan tv-ban-be">
+        <img src="assets/home/travel-friends.jpg" width="556" height="480" alt="Friends taking sunset vacation photos" loading="lazy" decoding="async" />
+        <span class="tv-chu" data-i18n="tt4_t">Check-in &amp; chụp ảnh</span>
+        <span class="tv-phu" data-i18n="tt4_d">Chụp ảnh check-in tại nơi bạn vừa đến.</span>
+      </button>
+    </section>
   </main>
 
   <!-- ===================================================================== -->
@@ -733,6 +699,7 @@
   </div>
 
   <script src="assets/artio-page.js?v=8"></script>
+  <script src="assets/travel-page.js?v=1"></script>
   <script>
     const PLAY_LINKS = {
       travel: 'https://play.google.com/store/apps/details?id=vn.c87.tourpin',
