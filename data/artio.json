@@ -133,7 +133,7 @@
       "kieu": "bo-suu-tap",
       "ten": { "vi": "Khung ảnh", "en": "Photo Frames" },
       "nhan": { "vi": "Miễn phí · 42 mẫu", "en": "Free · 42 designs" },
-      "mo_ta": { "vi": "Gắn ảnh vào khung đẹp có sẵn,\nsửa chữ tiếng Việt", "en": "Add your photo to a ready-made frame,\nthen edit the Vietnamese text" },
+      "mo_ta": { "vi": "Gắn ảnh vào khung đẹp có sẵn,\nsửa chữ tiếng Việt", "en": "Add your photo to a ready-made frame,\nthen edit the text" },
       "nut": { "vi": "Mở kho khung", "en": "Browse frames" },
       "xoe": [
         { "vi": "assets/artio/khung-anh/ao-dai-xuan.webp", "en": "assets/artio/khung-anh/noel.webp" },
