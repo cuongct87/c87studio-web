@@ -1,0 +1,293 @@
+/* Khung ảnh trang Artio: nền nhạt giữ chỗ, ảnh chỉ hiện khi đã tải xong. */
+.khung {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fbeee9 0%, #f6eaf0 55%, #eee7f6 100%);
+}
+.khung-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.khung.co-anh .khung-img { opacity: 1; }
+.khung.thieu-anh .khung-img { visibility: hidden; }
+.khung-chu {
+  display: none;
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+  color: #7a5f6c;
+}
+.khung.thieu-anh .khung-chu { display: block; }
+/* Ô chờ nền nhạt: tên và mô tả chuyển sang chữ đậm màu, bỏ lớp tối phía sau. */
+.visual-tile .khung.thieu-anh + span { background-image: none; color: #3f3f46; }
+.visual-tile .khung.thieu-anh + span span { color: inherit; }
+
+/* Ảnh đầu trang nằm dưới lớp chữ, nên để nền của thẻ lộ ra và đẩy chữ sang phía điện thoại. */
+.khung-dau-trang { background: none; }
+.khung-dau-trang .khung-img { object-position: right; }
+.khung-dau-trang .khung-chu { left: 72%; top: 50%; }
+.khung-dau-trang-nho { background: none; }
+.khung-dau-trang-nho .khung-img { object-position: 76% center; }
+
+/* Thanh kéo trước/sau: kéo ngang để so sánh, vuốt dọc vẫn cuộn trang. */
+#view-artio .ba-stage { cursor: ew-resize; touch-action: pan-y; -webkit-user-select: none; }
+#view-artio .ba-stage img { -webkit-user-drag: none; pointer-events: none; }
+#view-artio .ba-input { pointer-events: none; }
+#view-artio .ba-stage:has(.ba-input:focus-visible) .ba-knob { outline: 3px solid #a21caf; outline-offset: 2px; }
+/* Mỗi bên thiếu ảnh thì chữ nằm giữa nửa của bên đó. */
+.ba-stage .khung-truoc .khung-chu { left: 25%; top: 50%; width: 40%; }
+.ba-stage .khung-sau .khung-chu { left: 75%; top: 50%; width: 40%; }
+/* Thiếu cả hai: chỉ còn một ô chờ, không có gì để kéo. */
+.ba-stage.thieu-ca-hai { cursor: default; }
+.ba-stage.thieu-ca-hai .khung-sau .khung-chu { left: 50%; }
+.ba-stage.thieu-ca-hai .ba-chi-khi-co { display: none; }
+/* Ô hẹp: chữ xuống dưới ảnh để không che người và vật ở đáy ảnh. */
+@media (max-width: 1023px) {
+  .ba-stage .dai-chu { display: none; }
+}
+@media (min-width: 1024px) {
+  .chu-duoi { display: none; }
+}
+
+/* Hai ảnh kiểu quảng cáo (Đổi màu tóc, Tách nền): ảnh trong rõ, chữ trên dải tối mỏng ở đáy.
+   Ảnh gốc rộng 680px nên ô không bao giờ rộng hơn. */
+.o-quang-cao, .bong-mem { box-shadow: 0 22px 44px -20px rgba(24, 16, 32, 0.38), 0 4px 12px rgba(24, 16, 32, 0.08); }
+.o-quang-cao { position: relative; width: 100%; max-width: 680px; overflow: hidden; border-radius: 1rem; justify-self: center; transition: transform 0.35s ease, box-shadow 0.35s ease; }
+.o-quang-cao:hover { transform: translateY(-3px); box-shadow: 0 30px 54px -20px rgba(24, 16, 32, 0.45), 0 4px 12px rgba(24, 16, 32, 0.08); }
+.dai-chu {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 17;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+  padding: 9px 16px 10px;
+  color: #fff;
+  background: rgba(16, 13, 20, 0.72);
+  pointer-events: none;
+}
+
+/* Ảnh nền sáng: ô cùng màu với nền ảnh, ảnh hiện trọn tấm sát đáy. */
+.o-nen-sang { display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; border-radius: 1rem; box-shadow: 0 22px 44px -20px rgba(24, 16, 32, 0.28), 0 4px 12px rgba(24, 16, 32, 0.06); }
+.o-nen-sang-anh { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; }
+.o-nen-sang-anh .khung { background: none; }
+
+/* Digicam 4:3 cạnh Xóa vật thể 9:16: chia cột theo tỷ lệ ảnh (4/3 : 9/16 = 64 : 27) để hai ảnh cao bằng nhau. */
+.luoi-ngang-doc { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) {
+  .luoi-ngang-doc { grid-template-columns: minmax(0, 64fr) minmax(0, 27fr); }
+}
+
+/* Banner công cụ: Đổi màu tóc, Tách nền. */
+.bn {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(255, 255, 255, 0.85) 0, transparent 32%),
+    radial-gradient(circle at 60% 105%, #fbd9c6 0, transparent 46%),
+    linear-gradient(115deg, #fff3ec 0%, #fce7ea 48%, #ebe4f8 100%);
+}
+.bn-chu { position: relative; z-index: 2; padding: 32px 24px 0; }
+.bn-nhan { display: inline-block; border-radius: 999px; background: rgba(255, 255, 255, 0.8); padding: 5px 13px; font-size: 12px; font-weight: 700; color: #a2442b; }
+.bn h3 { margin-top: 14px; font-family: inherit; font-size: clamp(29px, 9vw, 40px); font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; color: #1c1417; }
+.bn h3 span { display: block; white-space: nowrap; }
+.bn-chu p { margin-top: 12px; max-width: 340px; text-wrap: balance; font-size: 14px; line-height: 1.6; color: #5d4a50; }
+.bn-san { position: relative; height: 430px; }
+.bn-may {
+  position: absolute;
+  left: 7%;
+  top: 40px;
+  width: min(176px, 45vw);
+  transform: rotate(-6deg);
+  border-radius: 32px;
+  background: linear-gradient(145deg, #4a4148, #17131a 40%);
+  padding: 6px;
+  box-shadow: 0 34px 54px -18px rgba(92, 42, 46, 0.5), 0 8px 18px rgba(92, 42, 46, 0.16);
+}
+.bn-may::after { content: ''; position: absolute; left: 50%; top: 14px; width: 50px; height: 13px; margin-left: -25px; border-radius: 999px; background: #0d0b0f; }
+.bn-man { position: relative; overflow: hidden; border-radius: 26px; aspect-ratio: 6 / 13; }
+.bn-mau { position: absolute; right: 5%; top: 22px; display: grid; gap: 14px; }
+.bn-mau button { display: block; width: 88px; text-align: center; transition: transform 0.3s ease; }
+.bn-mau button:nth-child(2) { transform: translateX(-4px); }
+.bn-mau button:hover { transform: translateY(-3px); }
+.bn-anh { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border: 3px solid #fff; border-radius: 20px; box-shadow: 0 14px 24px -10px rgba(92, 42, 46, 0.4); }
+.bn-mau [aria-pressed='true'] .bn-anh { border-color: #c2573a; }
+.bn-man .khung-img { object-position: 45% 50%; }
+.bn-anh .khung-img { object-position: 50% 9%; }
+.bn-ten { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 6px; font-size: 12px; font-weight: 600; white-space: nowrap; color: #3d2e33; }
+.bn-ten i { flex: none; width: 9px; height: 9px; border-radius: 999px; }
+.bn-icon { position: absolute; z-index: 3; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 15px; background: linear-gradient(150deg, #fff, #fff4f0); color: #c2573a; box-shadow: 0 16px 26px -10px rgba(122, 58, 60, 0.42), 0 3px 8px rgba(122, 58, 60, 0.1); }
+.bn-icon svg { width: 21px; height: 21px; }
+.bn-i1 { left: 3%; top: 96px; transform: rotate(-10deg); }
+.bn-i2 { left: calc(7% + 146px); top: 74px; transform: rotate(9deg); color: #8a5cc9; }
+.bn-i3 { left: 7%; top: 322px; transform: rotate(-7deg); color: #d0668a; }
+@media (min-width: 640px) {
+  .bn { grid-template-columns: 1fr 1fr; align-items: center; }
+  .bn-chu { padding: 32px 0 32px 36px; }
+  .bn h3 { font-size: clamp(30px, 4.6vw, 58px); }
+  .bn-san { height: 460px; }
+  .bn-may { left: 6%; top: 24px; width: 194px; }
+  .bn-i2 { left: calc(6% + 166px); top: 48px; }
+  .bn-i3 { left: calc(6% + 178px); top: 348px; }
+  .bn-mau { top: 38px; }
+}
+@media (min-width: 1024px) {
+  .bn-chu { padding-left: 64px; }
+  .bn-chu p { max-width: 380px; font-size: 16px; }
+  .bn-san { height: 540px; }
+  .bn-may { left: 12%; top: 26px; width: 228px; }
+  .bn-i1 { left: 6%; top: 120px; width: 56px; height: 56px; }
+  .bn-i2 { left: calc(12% + 200px); top: 60px; width: 52px; height: 52px; }
+  .bn-i3 { left: calc(12% + 210px); top: 400px; width: 52px; height: 52px; }
+  .bn-mau { right: 12%; top: 34px; gap: 16px; }
+  .bn-mau button { width: 112px; }
+  .bn-mau button:nth-child(2) { transform: translateX(-18px); }
+}
+
+/* Banner đảo chiều: nền mát, từ máy tính bảng trở lên điện thoại nằm bên trái. */
+.bn-dao {
+  background:
+    radial-gradient(circle at 10% 10%, rgba(255, 255, 255, 0.9) 0, transparent 34%),
+    radial-gradient(circle at 42% 108%, #fbe3c8 0, transparent 44%),
+    linear-gradient(245deg, #eef5fb 0%, #dcebf3 50%, #e2e6f7 100%);
+}
+.bn-dao .bn-nhan { color: #1f5f7d; }
+.bn-dao h3 { color: #10222c; }
+.bn-dao .bn-chu p { color: #47606c; }
+.bn-dao .bn-may { transform: rotate(6deg); }
+.bn-dao .bn-man .khung-img { object-position: 50% 50%; }
+.bn-dao .bn-anh .khung-img { object-position: 50% 3%; }
+.bn-dao .bn-mau [aria-pressed='true'] .bn-anh { border-color: #2b7a9e; }
+.bn-dao .bn-ten { color: #24363f; }
+.bn-dao .bn-icon { color: #2b7a9e; background: linear-gradient(150deg, #fff, #f1f7fb); }
+.bn-dao .bn-i2 { color: #d9843b; }
+.bn-dao .bn-i3 { color: #6f6bc4; }
+@media (min-width: 640px) {
+  .bn-dao .bn-chu { order: 2; padding: 32px 24px 32px 12px; }
+}
+@media (min-width: 1024px) {
+  .bn-dao .bn-chu { padding-left: 56px; }
+}
+
+/* Thiệp và poster xếp lộn xộn có chủ đích: x, y, độ rộng (theo %), độ nghiêng, lớp. */
+.xep-lop {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: radial-gradient(circle at 25% 15%, #fff7f2 0%, #f3e8ec 48%, #e6e0f1 100%);
+}
+.xep-lop button {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: var(--lop);
+  width: var(--rong);
+  aspect-ratio: var(--ty-le);
+  transform: rotate(var(--nghieng));
+  border-radius: 4px;
+  box-shadow: 0 18px 34px -12px rgba(30, 18, 36, 0.42), 0 2px 6px rgba(30, 18, 36, 0.14);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.xep-lop button:hover, .xep-lop button:focus-visible { z-index: 9; transform: rotate(0deg) scale(1.05); }
+.xep-lop .khung { border-radius: 4px; }
+.xep-lop button:nth-child(1) { --x: 5%; --y: 4%; --rong: 47%; --ty-le: 1748 / 2480; --nghieng: -7deg; --lop: 1; }
+.xep-lop button:nth-child(2) { --x: 47%; --y: 14%; --rong: 48%; --ty-le: 4 / 5; --nghieng: 5deg; --lop: 2; }
+.xep-lop button:nth-child(3) { --x: 50%; --y: 47%; --rong: 43%; --ty-le: 1748 / 2480; --nghieng: 8deg; --lop: 3; }
+.xep-lop button:nth-child(4) { --x: 9%; --y: 50%; --rong: 50%; --ty-le: 4 / 5; --nghieng: -4deg; --lop: 4; }
+@media (min-width: 640px) {
+  .xep-lop { aspect-ratio: 8 / 5; }
+  .xep-lop button:nth-child(1) { --x: 4%; --y: 7%; --rong: 30%; --nghieng: -7deg; }
+  .xep-lop button:nth-child(2) { --x: 26%; --y: 29%; --rong: 30%; --nghieng: 4deg; --lop: 3; }
+  .xep-lop button:nth-child(3) { --x: 47%; --y: 5%; --rong: 29%; --nghieng: -3deg; --lop: 2; }
+  .xep-lop button:nth-child(4) { --x: 67%; --y: 30%; --rong: 29%; --nghieng: 8deg; }
+}
+@media (min-width: 1024px) {
+  .xep-lop { aspect-ratio: 5 / 2; }
+  .xep-lop button:nth-child(1) { --x: 5%; --y: 8%; --rong: 23%; --nghieng: -6deg; }
+  .xep-lop button:nth-child(2) { --x: 27%; --y: 15%; --rong: 24%; --nghieng: 4deg; }
+  .xep-lop button:nth-child(3) { --x: 50%; --y: 6%; --rong: 23%; --nghieng: -3deg; }
+  .xep-lop button:nth-child(4) { --x: 71%; --y: 15%; --rong: 24%; --nghieng: 6deg; }
+}
+
+/* Thẻ Khung ảnh: giống thẻ trong app Artio, chữ bên trái, ba khung 4:5 xòe bên phải. */
+.the-khung {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 1.5rem;
+  padding: 32px 24px 28px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 0% 45%, rgba(92, 24, 58, 0.5) 0, transparent 42%),
+    radial-gradient(circle at 48% 100%, rgba(36, 38, 78, 0.55) 0, transparent 52%),
+    #17141b;
+}
+.tk-chu { position: relative; z-index: 1; }
+.tk-nhan { display: inline-block; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 700; color: #ecd5e0; background: #4a2437; }
+.the-khung h3 { margin-top: 14px; font-family: 'Playfair Display', Georgia, serif; font-size: 40px; font-weight: 700; line-height: 1.2; letter-spacing: 0; }
+.the-khung p { margin-top: 8px; max-width: 25em; font-size: 16px; line-height: 1.55; color: #cfc8d3; text-wrap: balance; white-space: pre-line; }
+.tk-nut { margin-top: 18px; padding: 8px 0; font-size: 16px; font-weight: 700; color: #fff; }
+.tk-nut span { display: inline-block; margin-left: 2px; transition: transform 0.25s ease; }
+.the-khung:hover .tk-nut span { transform: translateX(4px); }
+.tk-nut:focus-visible { outline: 3px solid #f0a8c8; outline-offset: 4px; border-radius: 6px; }
+.tk-xoe { position: relative; width: 100%; max-width: 520px; margin: 18px auto 0; aspect-ratio: 100 / 66; }
+.tk-la {
+  position: absolute;
+  overflow: hidden;
+  width: 41%;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  border: 4px solid #2b2330;
+  background: #2b2330;
+  box-shadow: 0 26px 40px -14px rgba(0, 0, 0, 0.7), 0 8px 18px rgba(0, 0, 0, 0.35);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tk-la .khung { border-radius: 12px; }
+.tk-la:nth-child(1) { left: 6%; top: 11%; transform: rotate(-9deg); }
+.tk-la:nth-child(2) { z-index: 2; left: 27%; top: 2%; width: 46%; }
+.tk-la:nth-child(3) { right: 6%; top: 11%; transform: rotate(9deg); }
+@media (hover: hover) {
+  .the-khung:hover .tk-la:nth-child(1) { transform: translateX(-2%) rotate(-11deg); }
+  .the-khung:hover .tk-la:nth-child(2) { transform: translateY(-2%); }
+  .the-khung:hover .tk-la:nth-child(3) { transform: translateX(2%) rotate(11deg); }
+}
+@media (min-width: 640px) {
+  .the-khung { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 12px; padding: 36px 28px 36px 36px; }
+  .tk-xoe { margin-top: 0; }
+}
+@media (min-width: 1024px) {
+  .the-khung { grid-template-columns: 1fr 1fr; padding: 52px 56px 52px 72px; }
+  .tk-nhan { font-size: 15px; padding: 8px 18px; }
+  .the-khung h3 { font-size: 60px; }
+  .the-khung p { font-size: 20px; }
+  .tk-nut { font-size: 19px; margin-top: 26px; }
+  .tk-xoe { max-width: 560px; }
+}
+
+.bo-anh { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; outline: none; }
+.bo-anh::-webkit-scrollbar { display: none; }
+.bo-anh figure { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; }
+.bo-anh img { display: block; margin: 0 auto; width: auto; height: auto; max-width: 100%; max-height: 62vh; }
+.bo-anh figcaption { margin-top: 10px; text-align: center; font-size: 14px; font-weight: 600; color: #18181b; }
+
+/* Thiệp, poster trong khung điện thoại: hiện trọn tấm trên nền cùng màu. */
+.khung.vua-khung .khung-img { object-fit: contain; }
+
+@media (prefers-reduced-motion: reduce) {
+  .o-quang-cao, .xep-lop button, .tk-la, .tk-nut span, .bn-mau button { transition: none; }
+}

@@ -1,0 +1,195 @@
+{
+  "dau_trang": {
+    "nhan": { "vi": "ARTIO STUDIO", "en": "ARTIO STUDIO" },
+    "ten": { "vi": "Đẹp theo cách bạn.\nSáng tạo theo\nphong cách riêng.", "en": "Your beauty,\nyour style." },
+    "mo_ta": {
+      "vi": "Mỗi công cụ được minh họa bằng kết quả trực quan — từ làm đẹp AI, đổi màu tóc, tách nền HD đến thiệp, poster và menu.",
+      "en": "Every tool shown through real visual results — from AI beauty, hair color, and HD cutouts to cards, posters, and menus."
+    },
+    "anh": "assets/artio/hero/banner.webp",
+    "alt": { "vi": "Điện thoại mở Artio với ảnh chân dung đang được chỉnh", "en": "Phone running Artio with a portrait being edited" }
+  },
+
+  "chu_chung": {
+    "dang_cap_nhat": { "vi": "Ảnh đang cập nhật", "en": "Image coming soon" },
+    "truoc": { "vi": "Trước", "en": "Before" },
+    "sau": { "vi": "Sau", "en": "After" },
+    "keo_so_sanh": { "vi": "Kéo để so sánh trước và sau", "en": "Drag to compare before and after" },
+    "tong_anh": { "vi": "Tông ảnh:", "en": "Mood:" },
+    "phong_to": { "vi": "Phóng to ảnh", "en": "Enlarge image" },
+    "anh_truoc_do": { "vi": "Ảnh trước đó", "en": "Previous image" },
+    "anh_tiep": { "vi": "Ảnh tiếp theo", "en": "Next image" }
+  },
+
+  "nhom": [
+    {
+      "id": "lam-dep",
+      "ten": { "vi": "Làm đẹp", "en": "Beauty" },
+      "mo_ta": { "vi": "Tỏa sáng theo cách riêng.", "en": "Shine in your own way." }
+    },
+    {
+      "id": "chinh-anh",
+      "ten": { "vi": "Chỉnh ảnh AI", "en": "AI Photo Edit" },
+      "mo_ta": { "vi": "Biến đổi hình ảnh.", "en": "Transform every shot." }
+    },
+    {
+      "id": "thiet-ke",
+      "ten": { "vi": "Thiết kế", "en": "Design" },
+      "mo_ta": { "vi": "Ai cũng có thể sáng tạo.", "en": "Anyone can create." }
+    }
+  ],
+
+  "cong_cu": [
+    {
+      "id": "lam-dep-ai",
+      "nhom": "lam-dep",
+      "ten": { "vi": "Làm đẹp & Trang điểm AI", "en": "AI Beauty & Makeup" },
+      "mo_ta": { "vi": "Mịn da, trang điểm AI, chỉnh tông ảnh.", "en": "Skin retouch, AI makeup, and photo mood." },
+      "anh": { "truoc": "assets/artio/lam-dep-ai/truoc.webp" },
+      "tong": [
+        { "id": "tu-nhien", "ten": { "vi": "Tự nhiên", "en": "Natural" }, "mau": "#e8b4a2", "anh": "assets/artio/lam-dep-ai/tu-nhien.webp" },
+        { "id": "nang-am", "ten": { "vi": "Nắng ấm", "en": "Sunlit" }, "mau": "#d98a5b", "anh": "assets/artio/lam-dep-ai/nang-am.webp" },
+        { "id": "digicam", "ten": { "vi": "Digicam", "en": "Digicam" }, "mau": "#5b6fd9", "anh": "assets/artio/lam-dep-ai/digicam.webp" }
+      ],
+      "alt": { "vi": "Chân dung cô gái tóc dài trước giàn lá", "en": "Portrait of a long-haired woman in front of green leaves" }
+    },
+    {
+      "id": "cat-ghep",
+      "nhom": "lam-dep",
+      "kieu": "nen-sang",
+      "nen": "#f4f1e6",
+      "nhan": { "vi": "Phong cách tạp chí", "en": "Editorial Style" },
+      "ten": { "vi": "Cắt ghép & Sáng tạo", "en": "Collage & Creative Style" },
+      "mo_ta": { "vi": "Ghép nhiều ảnh thành một bố cục như trang tạp chí.", "en": "Combine photos into one magazine-style layout." },
+      "anh": { "sau": "assets/artio/cat-ghep/sau.webp" },
+      "alt": { "vi": "Ảnh cắt ghép nhóm bạn mặc áo dài và áo lanh ở phố cổ", "en": "Collage of friends in áo dài and linen shirts in an old town" }
+    },
+    {
+      "id": "doi-mau-toc",
+      "nhom": "chinh-anh",
+      "kieu": "banner",
+      "ten": { "vi": "Salon tóc AI", "en": "AI Hair Salon" },
+      "tieu_de": { "vi": ["Đổi màu tóc", "trong một chạm"], "en": ["A new hair color", "in one tap"] },
+      "mo_ta": { "vi": "Thử màu trước khi ra tiệm, khuôn mặt vẫn là bạn.", "en": "See it before the salon. Your face stays yours." },
+      "alt": { "vi": "Cô gái áo trắng, tóc", "en": "Woman in a white top, hair color" },
+      "lua_chon": [
+        { "ten": { "vi": "Đỏ nâu", "en": "Auburn" }, "mau": "#8f3f20", "anh": "assets/artio/doi-mau-toc/do-nau.webp" },
+        { "ten": { "vi": "Đen", "en": "Black" }, "mau": "#17181b", "anh": "assets/artio/doi-mau-toc/den.webp" },
+        { "ten": { "vi": "Vàng khói", "en": "Ash blonde" }, "mau": "#a8957e", "anh": "assets/artio/doi-mau-toc/vang-khoi.webp" }
+      ]
+    },
+    {
+      "id": "tach-nen-hd",
+      "nhom": "chinh-anh",
+      "kieu": "banner",
+      "dao_chieu": true,
+      "bieu_tuong": ["scissors", "image", "layers"],
+      "ten": { "vi": "Tách nền AI HD", "en": "HD Background Cutout" },
+      "tieu_de": { "vi": ["Tách nền gọn,", "đổi cảnh mới"], "en": ["Clean cutout,", "brand-new scene"] },
+      "mo_ta": { "vi": "Giữ lại người, thay phông nền theo ý bạn.", "en": "Keep the person, change the background." },
+      "alt": { "vi": "Chàng trai cầm ly cà phê, nền", "en": "Man holding an iced coffee, background:" },
+      "lua_chon": [
+        { "ten": { "vi": "Bờ biển", "en": "Seaside" }, "mau": "linear-gradient(#f0cfa4 50%, #6f93a3 50%)", "anh": "assets/artio/tach-nen-hd/bo-bien.webp" },
+        { "ten": { "vi": "Trong suốt", "en": "Transparent" }, "mau": "conic-gradient(#fff 25%, #9aa3ad 0 50%, #fff 0 75%, #9aa3ad 0)", "anh": "assets/artio/tach-nen-hd/trong-suot.webp" },
+        { "ten": { "vi": "Màu trơn", "en": "Solid color" }, "mau": "#b9d3e5", "anh": "assets/artio/tach-nen-hd/mau-tron.webp" }
+      ]
+    },
+    {
+      "id": "digicam",
+      "nhom": "chinh-anh",
+      "ten": { "vi": "Digicam", "en": "Digicam" },
+      "mo_ta": { "vi": "Biến ảnh mới chụp thành ảnh cổ điển.", "en": "Give a new photo a classic look." },
+      "nhan_truoc": { "vi": "Hiện đại", "en": "Modern" },
+      "nhan_sau": { "vi": "Cổ điển", "en": "Classic" },
+      "anh": { "truoc": "assets/artio/digicam/truoc.webp", "sau": "assets/artio/digicam/sau.webp" },
+      "alt": { "vi": "Hai cô gái cười ở phố đèn lồng Hội An", "en": "Two women laughing on a lantern street in Hội An" }
+    },
+    {
+      "id": "xoa-vat-the",
+      "nhom": "chinh-anh",
+      "ten": { "vi": "Xóa vật thể AI", "en": "AI Object Eraser" },
+      "mo_ta": { "vi": "Xóa người đi ngang, giữ lại khung cảnh trọn vẹn.", "en": "Remove passersby, keep the whole scene." },
+      "nhan_truoc": { "vi": "Chưa xóa", "en": "Original" },
+      "nhan_sau": { "vi": "Đã xóa", "en": "Erased" },
+      "anh": { "truoc": "assets/artio/xoa-vat-the/truoc.webp", "sau": "assets/artio/xoa-vat-the/sau.webp" },
+      "alt": { "vi": "Cô gái chụp ảnh bên bờ sông về đêm, đèn hoa sen", "en": "Woman taking photos by the river at night, lotus lanterns" }
+    },
+    {
+      "id": "thiep-poster-menu",
+      "nhom": "thiet-ke",
+      "kieu": "xep-lop",
+      "ten": { "vi": "Thiệp & Poster", "en": "Cards & Posters" },
+      "mo_ta": { "vi": "Chọn mẫu, sửa chữ là xong. Bấm vào từng tấm để xem lớn.", "en": "Pick a template and edit the text. Tap any piece to enlarge." },
+      "bo_anh": [
+        { "ten": { "vi": "Thiệp cưới hoa cẩm tú cầu", "en": "Hydrangea wedding card" }, "anh": "assets/artio/thiep-poster-menu/thiep-cam-tu-cau.webp" },
+        { "ten": { "vi": "Poster trà sữa", "en": "Bubble tea poster" }, "anh": "assets/artio/thiep-poster-menu/poster-tra-sua.webp" },
+        { "ten": { "vi": "Thiệp cưới đỏ truyền thống", "en": "Traditional red wedding card" }, "anh": "assets/artio/thiep-poster-menu/thiep-do.webp" },
+        { "ten": { "vi": "Poster bánh mì", "en": "Bánh mì poster" }, "anh": "assets/artio/thiep-poster-menu/poster-banh-mi.webp" }
+      ]
+    },
+    {
+      "id": "khung-anh",
+      "nhom": "thiet-ke",
+      "kieu": "bo-suu-tap",
+      "ten": { "vi": "Khung ảnh", "en": "Photo Frames" },
+      "nhan": { "vi": "Miễn phí · 42 mẫu", "en": "Free · 42 designs" },
+      "mo_ta": { "vi": "Gắn ảnh vào khung đẹp có sẵn,\nsửa chữ tiếng Việt", "en": "Add your photo to a ready-made frame,\nthen edit the Vietnamese text" },
+      "nut": { "vi": "Mở kho khung", "en": "Browse frames" },
+      "xoe": [
+        "assets/artio/khung-anh/ao-dai-xuan.webp",
+        "assets/artio/khung-anh/tet-ben-nhau.webp",
+        "assets/artio/khung-anh/lavender.webp"
+      ],
+      "bo_anh": [
+        { "ten": { "vi": "Tết bên nhau", "en": "Tết together" }, "anh": "assets/artio/khung-anh/tet-ben-nhau.webp" },
+        { "ten": { "vi": "Giáng sinh an lành", "en": "Merry Christmas" }, "anh": "assets/artio/khung-anh/noel.webp" },
+        { "ten": { "vi": "Vườn hoa của em", "en": "Flower garden" }, "anh": "assets/artio/khung-anh/lavender.webp" },
+        { "ten": { "vi": "Bản sắc", "en": "Editorial" }, "anh": "assets/artio/khung-anh/editorial.webp" },
+        { "ten": { "vi": "Cà phê chiều", "en": "Afternoon coffee" }, "anh": "assets/artio/khung-anh/cafe.webp" },
+        { "ten": { "vi": "Áo dài đón xuân", "en": "Áo dài in spring" }, "anh": "assets/artio/khung-anh/ao-dai-xuan.webp" }
+      ]
+    }
+  ],
+
+  "ket_qua": {
+    "nhan": { "vi": "Kết quả làm từ Artio", "en": "Made with Artio" },
+    "muc": [
+      {
+        "id": "khung-anh",
+        "tab": { "vi": "Khung ảnh", "en": "Frame" },
+        "ten": { "vi": "Khung ảnh đón xuân", "en": "Frames for the new year" },
+        "mo_ta": {
+          "vi": "Chọn khung, đặt ảnh của bạn vào, lưu và chia sẻ.",
+          "en": "Pick a frame, drop in your photo, then save and share."
+        },
+        "anh": "assets/artio/khung-anh/ao-dai-xuan.webp",
+        "nen": "#f5f3e8",
+        "alt": { "vi": "Khung ảnh áo dài đón xuân", "en": "Áo dài in spring photo frame" }
+      },
+      {
+        "id": "thiep",
+        "tab": { "vi": "Thiệp", "en": "Card" },
+        "ten": { "vi": "Thiệp cưới gửi ngay", "en": "Wedding cards ready to send" },
+        "mo_ta": {
+          "vi": "Đổi tên, ngày và địa điểm trên mẫu có sẵn, rồi lưu ảnh để gửi hoặc in.",
+          "en": "Change the names, date, and venue on a ready-made design, then save it to send or print."
+        },
+        "anh": "assets/artio/ket-qua/thiep.webp",
+        "nen": "#9fada3",
+        "alt": { "vi": "Thiệp cưới nền xanh lá, viền vàng kim", "en": "Green wedding card with gold geometric lines" }
+      },
+      {
+        "id": "poster",
+        "tab": { "vi": "Poster", "en": "Poster" },
+        "ten": { "vi": "Poster quán, sự kiện", "en": "Posters for shops and events" },
+        "mo_ta": {
+          "vi": "Chọn mẫu, thay chữ của bạn, lưu ảnh và đăng.",
+          "en": "Pick a design, add your text, save it, and post."
+        },
+        "anh": "assets/artio/ket-qua/poster.webp",
+        "nen": "#17103f",
+        "alt": { "vi": "Poster đêm nhạc với đèn sân khấu tím và xanh", "en": "Music night poster with purple and teal stage lights" }
+      }
+    ]
+  }
+}

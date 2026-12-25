@@ -23,8 +23,8 @@
 <style>
 :root { --accent: #c77dff; } .btn.main { color: #1d0a2b; } .tag { border-color: #5b2f7a; }
 .shots { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 0 18px; -webkit-overflow-scrolling: touch; }
-.shots img { flex: 0 0 auto; width: 200px; height: auto; aspect-ratio: 9 / 16; border-radius: 16px; border: 1px solid var(--line); scroll-snap-align: start; }
-@media (min-width: 900px) { .shots img { width: 210px; } }
+.shots img { flex: 0 0 auto; width: auto; height: 320px; border-radius: 14px; border: 1px solid var(--line); scroll-snap-align: start; }
+@media (min-width: 900px) { .shots img { height: 372px; } }
 .note { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; max-width: 680px; }
 .note p { margin: 0 0 6px; color: #d3d8e1; font-size: 15px; }
 .note p:last-child { margin: 0; }
@@ -48,15 +48,15 @@
 
   <p style="max-width:680px" data-en="Want a better-looking photo, an invitation card, a logo for your shop or a menu, without a computer? Artio does it all on your phone in a few taps. The app is in Vietnamese.">Chụp xong muốn ảnh đẹp hơn, cần tấm thiệp mời, cái logo cho quán hay tờ menu mà không rành máy tính? Artio làm được hết trên điện thoại, bằng tiếng Việt, chỉ vài chạm.</p>
 
-  <div class="shots" aria-label="Ảnh màn hình Artio" data-aria-label-en="Artio screenshots">
-    <img src="/assets/artio/man-1.webp" alt="Chỉnh ảnh đẹp chỉ vài chạm" data-alt-en="Beautiful edits in a few taps" width="540" height="960" loading="lazy">
-    <img src="/assets/artio/man-2.webp" alt="Làm đẹp, trang điểm, đổi tóc bằng AI" data-alt-en="AI beauty, makeup and hair" width="540" height="960" loading="lazy">
-    <img src="/assets/artio/man-3.webp" alt="Làm đẹp AI tự nhiên, kiểu Hàn, Douyin" data-alt-en="Natural, Korean and Douyin AI beauty styles" width="540" height="960" loading="lazy">
-    <img src="/assets/artio/man-4.webp" alt="Thử kiểu tóc và màu tóc bằng AI" data-alt-en="Try hairstyles and hair colors with AI" width="540" height="960" loading="lazy">
-    <img src="/assets/artio/man-5.webp" alt="42 khung ảnh tiếng Việt miễn phí" data-alt-en="42 free photo frames" width="540" height="960" loading="lazy">
-    <img src="/assets/artio/man-6.webp" alt="Thiết kế thiệp, logo, poster, menu" data-alt-en="Design cards, logos, posters, menus" width="540" height="960" loading="lazy">
-    <img src="/assets/artio/man-7.webp" alt="Menu quán đẹp chỉ 3 bước" data-alt-en="A shop menu in 3 steps" width="540" height="960" loading="lazy">
-    <img src="/assets/artio/man-8.webp" alt="Thiệp chúc mừng theo mọi dịp lễ" data-alt-en="Greeting cards for every occasion" width="540" height="960" loading="lazy">
+  <div class="shots" tabindex="0" role="region" aria-label="Ảnh làm từ Artio" data-aria-label-en="Made with Artio">
+    <img src="/assets/artio/khung-anh/ao-dai-xuan.webp" alt="Khung ảnh áo dài đón xuân" data-alt-en="Áo dài in spring photo frame" width="900" height="1125" loading="lazy">
+    <img src="/assets/artio/khung-anh/xuan-an-khang.webp" alt="Khung ảnh Xuân an khang" data-alt-en="Lunar New Year photo frame" width="900" height="1125" loading="lazy">
+    <img src="/assets/artio/thiep-poster-menu/thiep-cam-tu-cau.webp" alt="Thiệp cưới hoa cẩm tú cầu" data-alt-en="Hydrangea wedding card" width="800" height="1135" loading="lazy">
+    <img src="/assets/artio/thiep-poster-menu/poster-tra-sua.webp" alt="Poster trà sữa" data-alt-en="Bubble tea poster" width="800" height="1000" loading="lazy">
+    <img src="/assets/artio/khung-anh/lavender.webp" alt="Khung ảnh vườn hoa" data-alt-en="Flower garden photo frame" width="900" height="1125" loading="lazy">
+    <img src="/assets/artio/ket-qua/poster.webp" alt="Poster đêm nhạc" data-alt-en="Music night poster" width="800" height="1000" loading="lazy">
+    <img src="/assets/artio/khung-anh/editorial.webp" alt="Khung ảnh kiểu tạp chí" data-alt-en="Magazine-style photo frame" width="900" height="1125" loading="lazy">
+    <img src="/assets/artio/ket-qua/thiep.webp" alt="Thiệp cưới xanh lá viền vàng" data-alt-en="Green and gold wedding card" width="800" height="1135" loading="lazy">
   </div>
 
   <section class="features">
