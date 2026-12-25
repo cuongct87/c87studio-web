@@ -45,7 +45,7 @@ Thứ tự trên trang theo thứ tự trong file. Ô tự xếp chỗ, kể c�
 - `nen-sang`: ảnh nền sáng hiện trọn tấm, chữ phía trên. Ghi thêm `nen` là mã màu nền của ảnh. Ảnh tỷ lệ 4 × 3.
 - `banner`: dải quảng cáo rộng cả hàng. `tieu_de` gồm hai dòng ngắn, `lua_chon` gồm ba ảnh dọc cùng khổ, rộng ít nhất 470px. Xuống dòng trong tiêu đề đầu trang bằng `\n`. Tấm đầu hiện trong điện thoại. Không bắt buộc: `dao_chieu` là `true` thì điện thoại nằm bên trái, `bieu_tuong` là ba tên biểu tượng trên lucide.dev.
 - `xep-lop`: bốn tấm trong `bo_anh` xếp chồng so le, theo thứ tự thiệp, poster, thiệp, poster. Thiệp tỷ lệ A5 đứng, poster 4 × 5.
-- `bo-suu-tap`: thẻ tối, bấm thẻ hoặc nút mở cả `bo_anh` để vuốt xem, nên có 5–6 tấm. `xoe` là đường dẫn ba khung xòe trên thẻ theo thứ tự trái, giữa, phải. Khung giữa nổi nhất. Mọi tấm tỷ lệ 4 × 5.
+- `bo-suu-tap`: thẻ tối, bấm thẻ hoặc nút mở cả `bo_anh` để vuốt xem, nên có 4–6 tấm. `xoe` là đường dẫn ba khung xòe trên thẻ theo thứ tự trái, giữa, phải. Khung giữa nổi nhất. Mọi tấm tỷ lệ 4 × 5.
 
 Mỗi tấm trong `bo_anh` có `ten` (`vi`, `en`) và `anh`.
 
@@ -68,6 +68,19 @@ Chép đè ảnh mới lên ảnh cũ, giữ nguyên tên file.
 - Dùng `.webp`, cạnh dài khoảng 1200–1400px, nên dưới 150 KB.
 - Ảnh trước, ảnh sau và ảnh các tông phải cùng kích thước, cùng khung hình.
 - Chỉ dùng ảnh kết quả. Không đưa ảnh chụp giao diện app (nút, thanh trượt, menu) lên web.
+
+## Ảnh riêng cho bản tiếng Anh
+
+Chỗ nào ghi đường dẫn ảnh cũng có thể ghi hai ảnh, trang tự đổi khi khách bấm VI hoặc EN:
+
+```json
+"anh": { "vi": "assets/artio/ten-cong-cu/anh.webp", "en": "assets/artio/ten-cong-cu/en/anh.webp" }
+```
+
+- Ghi một đường dẫn như bình thường thì hai ngôn ngữ dùng chung ảnh đó.
+- `nen` trong `ket_qua` và `nen-sang` cũng ghi được kiểu này, để màu nền khớp từng ảnh.
+- `bo_anh` ghi được `{ "vi": [...], "en": [...] }` khi hai bản có số tấm khác nhau.
+- Hai ảnh VI và EN nên cùng khổ. Nhớ sửa phần `en` trong `alt` hoặc `ten` cho đúng ảnh tiếng Anh.
 
 ## Chưa có ảnh
 

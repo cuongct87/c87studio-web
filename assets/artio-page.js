@@ -18,6 +18,8 @@
   const view = { data: null, lang: 'en', openModal: null, tone: {}, slider: {}, screen: 0 };
   const $ = (id) => document.getElementById(id);
   const t = (o) => (o && (o[view.lang] || o.vi || o.en)) || '';
+  // Ảnh, màu nền hoặc cả bộ ảnh: ghi thẳng thì dùng cho cả hai ngôn ngữ, ghi { vi, en } thì lấy theo ngôn ngữ đang xem.
+  const pick = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? t(v) : v);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const label = (key) => t((view.data.chu_chung || {})[key]);
 
@@ -38,7 +40,8 @@
   }), { rootMargin: '300px 0px' });
 
   // Đổi ảnh trong khung. Không có ảnh hoặc tải lỗi thì hiện ô "Ảnh đang cập nhật".
-  function setImage(frame, src, alt, onChange) {
+  function setImage(frame, value, alt, onChange) {
+    const src = pick(value);
     const img = frame.querySelector('img');
     const mark = (ok) => {
       frame.classList.toggle('co-anh', ok);
@@ -64,10 +67,10 @@
   }
 
   const hasImage = (frame) => frame.classList.contains('co-anh');
-  const preload = (list) => list.filter(Boolean).forEach((src) => { new Image().src = src; });
+  const preload = (list) => list.map(pick).filter(Boolean).forEach((src) => { new Image().src = src; });
 
   function zoom(title, src, alt, cls) {
-    view.openModal(title, `<img src="${esc(src)}" alt="${esc(alt)}" class="${cls}" />`);
+    view.openModal(title, `<img src="${esc(pick(src))}" alt="${esc(alt)}" class="${cls}" />`);
   }
 
   /* ---------- Công cụ ---------- */
@@ -158,14 +161,15 @@
   // Thiệp và poster xếp chồng so le. Vị trí từng tấm nằm trong artio-page.css (.xep-lop).
   function scatterHtml(tool, i, total) {
     const [span] = cellLayout(tool.nhom, i, total);
-    const items = (tool.bo_anh || []).slice(0, 4).map((x, k) => `
+    const items = (pick(tool.bo_anh) || []).slice(0, 4).map((x, k) => `
       <button type="button" data-anh="${k}" aria-label="${esc(label('phong_to'))}: ${esc(t(x.ten))}">${frameHtml()}</button>`).join('');
     return `<div data-cong-cu="${esc(tool.id)}" class="${span}"><div class="xep-lop">${items}</div>${captionHtml(tool)}</div>`;
   }
 
   function bindScatter(el, tool) {
+    const items = pick(tool.bo_anh) || [];
     el.querySelectorAll('[data-anh]').forEach((b, k) => {
-      const item = tool.bo_anh[k];
+      const item = items[k];
       const frame = b.firstElementChild;
       setImage(frame, item.anh, t(item.ten));
       b.addEventListener('click', () => {
@@ -185,15 +189,16 @@
           <p>${esc(t(tool.mo_ta))}</p>
           <button type="button" class="tk-nut" aria-haspopup="dialog">${esc(t(tool.nut))} <span aria-hidden="true">›</span></button>
         </div>
-        <div class="tk-xoe">${(tool.xoe || []).slice(0, 3).map(() => `<span class="tk-la">${frameHtml()}</span>`).join('')}</div>
+        <div class="tk-xoe">${(pick(tool.xoe) || []).slice(0, 3).map(() => `<span class="tk-la">${frameHtml()}</span>`).join('')}</div>
       </div>`;
   }
 
   function bindGallery(el, tool) {
-    const items = tool.bo_anh || [];
+    const items = pick(tool.bo_anh) || [];
+    const fan = (pick(tool.xoe) || []).map(pick);
     el.querySelectorAll('.tk-la .khung').forEach((frame, k) => {
-      const item = items.find((x) => x.anh === tool.xoe[k]);
-      setImage(frame, tool.xoe[k], item ? t(item.ten) : '');
+      const item = items.find((x) => pick(x.anh) === fan[k]);
+      setImage(frame, fan[k], item ? t(item.ten) : '');
     });
     el.addEventListener('click', () => { if (items.length) openGallery(tool, items); });
   }
@@ -202,7 +207,7 @@
     const arrow = 'inline-flex h-10 w-10 items-center justify-center rounded-full bg-zinc-100 text-zinc-950 transition hover:bg-zinc-950 hover:text-white disabled:opacity-30 disabled:hover:bg-zinc-100 disabled:hover:text-zinc-950';
     view.openModal(t(tool.ten), `
       <div class="bo-anh" tabindex="0">${items.map((x) => `
-        <figure><img src="${esc(x.anh)}" alt="${esc(t(x.ten))}" draggable="false" /><figcaption>${esc(t(x.ten))}</figcaption></figure>`).join('')}
+        <figure><img src="${esc(pick(x.anh))}" alt="${esc(t(x.ten))}" draggable="false" /><figcaption>${esc(t(x.ten))}</figcaption></figure>`).join('')}
       </div>
       <div class="mt-3 flex items-center justify-center gap-4">
         <button type="button" data-lui class="${arrow}" aria-label="${esc(label('anh_truoc_do'))}"><i data-lucide="arrow-left" class="h-4 w-4"></i></button>
@@ -236,7 +241,7 @@
   function brightHtml(tool, i, total) {
     const [span] = cellLayout(tool.nhom, i, total);
     return `
-      <button type="button" data-cong-cu="${esc(tool.id)}" class="o-nen-sang text-left ${span}" style="background:${esc(tool.nen || '#f6f3ec')}">
+      <button type="button" data-cong-cu="${esc(tool.id)}" class="o-nen-sang text-left ${span}" style="background:${esc(pick(tool.nen) || '#f6f3ec')}">
         <span class="block p-5 pb-3 sm:p-6 sm:pb-3">
           <span class="block text-[11px] font-bold uppercase tracking-[0.18em] text-[#a8543f]">${esc(t(tool.nhan))}</span>
           <span class="mt-1 block font-display text-xl font-bold text-zinc-950 sm:text-2xl">${esc(t(tool.ten))}</span>
@@ -307,7 +312,7 @@
     const after = el.querySelector('.khung-sau');
     const tones = tool.tong || [];
     const buttons = [...el.querySelectorAll('[data-tong]')];
-    const images = { ...tool.anh };
+    const images = { truoc: pick((tool.anh || {}).truoc), sau: pick((tool.anh || {}).sau) };
     if (images.sau && images.sau === images.truoc) images.sau = ''; // không dùng một ảnh cho cả hai bên
     const refresh = () => stage.classList.toggle('thieu-ca-hai',
       before.classList.contains('thieu-anh') && after.classList.contains('thieu-anh'));
@@ -449,8 +454,8 @@
     const show = (k) => {
       view.screen = k;
       const cur = screens[k];
-      frame.classList.toggle('vua-khung', Boolean(cur.nen));
-      frame.style.background = cur.nen || '';
+      frame.classList.toggle('vua-khung', Boolean(pick(cur.nen)));
+      frame.style.background = pick(cur.nen) || '';
       setImage(frame, cur.anh, t(cur.alt), (ok) => {
         if (ok && !preloaded) {
           preloaded = true;

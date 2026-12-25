@@ -121,10 +121,10 @@
       "ten": { "vi": "Thiệp & Poster", "en": "Cards & Posters" },
       "mo_ta": { "vi": "Chọn mẫu, sửa chữ là xong. Bấm vào từng tấm để xem lớn.", "en": "Pick a template and edit the text. Tap any piece to enlarge." },
       "bo_anh": [
-        { "ten": { "vi": "Thiệp cưới hoa cẩm tú cầu", "en": "Hydrangea wedding card" }, "anh": "assets/artio/thiep-poster-menu/thiep-cam-tu-cau.webp" },
-        { "ten": { "vi": "Poster trà sữa", "en": "Bubble tea poster" }, "anh": "assets/artio/thiep-poster-menu/poster-tra-sua.webp" },
-        { "ten": { "vi": "Thiệp cưới đỏ truyền thống", "en": "Traditional red wedding card" }, "anh": "assets/artio/thiep-poster-menu/thiep-do.webp" },
-        { "ten": { "vi": "Poster bánh mì", "en": "Bánh mì poster" }, "anh": "assets/artio/thiep-poster-menu/poster-banh-mi.webp" }
+        { "ten": { "vi": "Thiệp cưới hoa cẩm tú cầu", "en": "Hydrangea wedding card" }, "anh": { "vi": "assets/artio/thiep-poster-menu/thiep-cam-tu-cau.webp", "en": "assets/artio/thiep-poster-menu/en/thiep-hoa.webp" } },
+        { "ten": { "vi": "Poster trà sữa", "en": "Bubble tea poster" }, "anh": { "vi": "assets/artio/thiep-poster-menu/poster-tra-sua.webp", "en": "assets/artio/thiep-poster-menu/en/poster-tra-sua.webp" } },
+        { "ten": { "vi": "Thiệp cưới đỏ truyền thống", "en": "Burgundy and gold wedding card" }, "anh": { "vi": "assets/artio/thiep-poster-menu/thiep-do.webp", "en": "assets/artio/thiep-poster-menu/en/thiep-do.webp" } },
+        { "ten": { "vi": "Poster bánh mì", "en": "Bánh mì poster" }, "anh": { "vi": "assets/artio/thiep-poster-menu/poster-banh-mi.webp", "en": "assets/artio/thiep-poster-menu/en/poster-banh-mi.webp" } }
       ]
     },
     {
@@ -136,18 +136,26 @@
       "mo_ta": { "vi": "Gắn ảnh vào khung đẹp có sẵn,\nsửa chữ tiếng Việt", "en": "Add your photo to a ready-made frame,\nthen edit the Vietnamese text" },
       "nut": { "vi": "Mở kho khung", "en": "Browse frames" },
       "xoe": [
-        "assets/artio/khung-anh/ao-dai-xuan.webp",
-        "assets/artio/khung-anh/tet-ben-nhau.webp",
-        "assets/artio/khung-anh/lavender.webp"
+        { "vi": "assets/artio/khung-anh/ao-dai-xuan.webp", "en": "assets/artio/khung-anh/noel.webp" },
+        { "vi": "assets/artio/khung-anh/tet-ben-nhau.webp", "en": "assets/artio/khung-anh/lavender.webp" },
+        { "vi": "assets/artio/khung-anh/lavender.webp", "en": "assets/artio/khung-anh/editorial.webp" }
       ],
-      "bo_anh": [
-        { "ten": { "vi": "Tết bên nhau", "en": "Tết together" }, "anh": "assets/artio/khung-anh/tet-ben-nhau.webp" },
-        { "ten": { "vi": "Giáng sinh an lành", "en": "Merry Christmas" }, "anh": "assets/artio/khung-anh/noel.webp" },
-        { "ten": { "vi": "Vườn hoa của em", "en": "Flower garden" }, "anh": "assets/artio/khung-anh/lavender.webp" },
-        { "ten": { "vi": "Bản sắc", "en": "Editorial" }, "anh": "assets/artio/khung-anh/editorial.webp" },
-        { "ten": { "vi": "Cà phê chiều", "en": "Afternoon coffee" }, "anh": "assets/artio/khung-anh/cafe.webp" },
-        { "ten": { "vi": "Áo dài đón xuân", "en": "Áo dài in spring" }, "anh": "assets/artio/khung-anh/ao-dai-xuan.webp" }
-      ]
+      "bo_anh": {
+        "vi": [
+          { "ten": { "vi": "Tết bên nhau", "en": "Tết together" }, "anh": "assets/artio/khung-anh/tet-ben-nhau.webp" },
+          { "ten": { "vi": "Giáng sinh an lành", "en": "Merry Christmas" }, "anh": "assets/artio/khung-anh/noel.webp" },
+          { "ten": { "vi": "Vườn hoa của em", "en": "Flower garden" }, "anh": "assets/artio/khung-anh/lavender.webp" },
+          { "ten": { "vi": "Bản sắc", "en": "Editorial" }, "anh": "assets/artio/khung-anh/editorial.webp" },
+          { "ten": { "vi": "Cà phê chiều", "en": "Afternoon coffee" }, "anh": "assets/artio/khung-anh/cafe.webp" },
+          { "ten": { "vi": "Áo dài đón xuân", "en": "Áo dài in spring" }, "anh": "assets/artio/khung-anh/ao-dai-xuan.webp" }
+        ],
+        "en": [
+          { "ten": { "vi": "Giáng sinh an lành", "en": "Merry Christmas" }, "anh": "assets/artio/khung-anh/noel.webp" },
+          { "ten": { "vi": "Vườn hoa của em", "en": "Flower garden" }, "anh": "assets/artio/khung-anh/lavender.webp" },
+          { "ten": { "vi": "Bản sắc", "en": "Editorial" }, "anh": "assets/artio/khung-anh/editorial.webp" },
+          { "ten": { "vi": "Cà phê chiều", "en": "Afternoon coffee" }, "anh": "assets/artio/khung-anh/cafe.webp" }
+        ]
+      }
     }
   ],
 
@@ -162,9 +170,9 @@
           "vi": "Chọn khung, đặt ảnh của bạn vào, lưu và chia sẻ.",
           "en": "Pick a frame, drop in your photo, then save and share."
         },
-        "anh": "assets/artio/khung-anh/ao-dai-xuan.webp",
-        "nen": "#f5f3e8",
-        "alt": { "vi": "Khung ảnh áo dài đón xuân", "en": "Áo dài in spring photo frame" }
+        "anh": { "vi": "assets/artio/khung-anh/ao-dai-xuan.webp", "en": "assets/artio/khung-anh/editorial.webp" },
+        "nen": { "vi": "#f5f3e8", "en": "#f6f5ee" },
+        "alt": { "vi": "Khung ảnh áo dài đón xuân", "en": "Magazine-style photo frame with two portraits of a woman" }
       },
       {
         "id": "thiep",
@@ -174,9 +182,9 @@
           "vi": "Đổi tên, ngày và địa điểm trên mẫu có sẵn, rồi lưu ảnh để gửi hoặc in.",
           "en": "Change the names, date, and venue on a ready-made design, then save it to send or print."
         },
-        "anh": "assets/artio/ket-qua/thiep.webp",
-        "nen": "#9fada3",
-        "alt": { "vi": "Thiệp cưới nền xanh lá, viền vàng kim", "en": "Green wedding card with gold geometric lines" }
+        "anh": { "vi": "assets/artio/ket-qua/thiep.webp", "en": "assets/artio/thiep-poster-menu/en/thiep-hoa.webp" },
+        "nen": { "vi": "#9fada3", "en": "#cabfb2" },
+        "alt": { "vi": "Thiệp cưới nền xanh lá, viền vàng kim", "en": "Wedding card with blue and purple hydrangeas on linen" }
       },
       {
         "id": "poster",
@@ -186,9 +194,9 @@
           "vi": "Chọn mẫu, thay chữ của bạn, lưu ảnh và đăng.",
           "en": "Pick a design, add your text, save it, and post."
         },
-        "anh": "assets/artio/ket-qua/poster.webp",
-        "nen": "#17103f",
-        "alt": { "vi": "Poster đêm nhạc với đèn sân khấu tím và xanh", "en": "Music night poster with purple and teal stage lights" }
+        "anh": { "vi": "assets/artio/ket-qua/poster.webp", "en": "assets/artio/thiep-poster-menu/en/poster-banh-mi.webp" },
+        "nen": { "vi": "#17103f", "en": "#ebd9bb" },
+        "alt": { "vi": "Poster đêm nhạc với đèn sân khấu tím và xanh", "en": "Crispy bánh mì poster with a $4.99 combo badge" }
       }
     ]
   }
