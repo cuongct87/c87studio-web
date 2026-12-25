@@ -57,7 +57,7 @@
       "id": "cat-ghep",
       "nhom": "lam-dep",
       "kieu": "nen-sang",
-      "nen": "#f4f0e5",
+      "nen": "#f4f1e6",
       "nhan": { "vi": "Phong cách tạp chí", "en": "Editorial Style" },
       "ten": { "vi": "Cắt ghép & Sáng tạo", "en": "Collage & Creative Style" },
       "mo_ta": { "vi": "Ghép nhiều ảnh thành một bố cục như trang tạp chí.", "en": "Combine photos into one magazine-style layout." },
@@ -101,7 +101,7 @@
       "mo_ta": { "vi": "Biến ảnh mới chụp thành ảnh cổ điển.", "en": "Give a new photo a classic look." },
       "nhan_truoc": { "vi": "Hiện đại", "en": "Modern" },
       "nhan_sau": { "vi": "Cổ điển", "en": "Classic" },
-      "anh": { "truoc": "assets/artio/digicam/truoc.webp", "sau": "" },
+      "anh": { "truoc": "assets/artio/digicam/truoc.webp", "sau": "assets/artio/digicam/sau.webp" },
       "alt": { "vi": "Hai cô gái cười ở phố đèn lồng Hội An", "en": "Two women laughing on a lantern street in Hội An" }
     },
     {
@@ -112,8 +112,7 @@
       "nhan_truoc": { "vi": "Chưa xóa", "en": "Original" },
       "nhan_sau": { "vi": "Đã xóa", "en": "Erased" },
       "anh": { "truoc": "assets/artio/xoa-vat-the/truoc.webp", "sau": "assets/artio/xoa-vat-the/sau.webp" },
-      "vi_tri": 75,
-      "alt": { "vi": "Cầu đi bộ Ninh Kiều về đêm", "en": "Ninh Kiều pedestrian bridge at night" }
+      "alt": { "vi": "Cô gái chụp ảnh bên bờ sông về đêm, đèn hoa sen", "en": "Woman taking photos by the river at night, lotus lanterns" }
     },
     {
       "id": "thiep-poster-menu",

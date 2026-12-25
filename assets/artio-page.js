@@ -9,8 +9,8 @@
   const LAYOUT = {
     'lam-dep': { grid: 'grid gap-6 lg:grid-cols-12', o: [['lg:col-span-7', 'aspect-[4/3]'], ['lg:col-span-5', 'aspect-[4/3] min-h-[300px]']] },
     'chinh-anh': {
-      grid: 'grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-12',
-      o: [['lg:col-span-6', 'aspect-[3/2]']]
+      grid: 'grid gap-6 luoi-ngang-doc',
+      o: [['', 'aspect-[4/3]'], ['', 'aspect-[9/16]']]
     },
     'thiet-ke': { grid: 'grid gap-6 lg:grid-cols-12', o: [['lg:col-span-12', 'aspect-[4/3]']] }
   };
@@ -86,12 +86,11 @@
     const cells = (LAYOUT[groupId] || LAYOUT['thiet-ke']).o;
     const [span, ratio] = cells[i % cells.length];
     if (total % 2 === 0) return [span, ratio];
-    if (total === 1) return ['lg:col-span-12', ratio];
+    if (total === 1) return ['col-span-full', ratio];
     if (i < total - 3) return [span, ratio];
-    // Máy tính bảng xếp 2 cột ở nhóm này: ô cuối trải hết hàng.
-    return groupId === 'chinh-anh' && i === total - 1
-      ? ['sm:col-span-2 lg:col-span-4', 'aspect-[4/3] sm:aspect-[5/2] lg:aspect-[4/3]']
-      : ['lg:col-span-4', 'aspect-[4/3]'];
+    // Nhóm này xếp cặp ảnh ngang + ảnh dọc: ô lẻ cuối trải hết hàng.
+    if (groupId === 'chinh-anh') return i === total - 1 ? ['col-span-full', 'aspect-[4/3]'] : [span, ratio];
+    return ['lg:col-span-4', 'aspect-[4/3]'];
   }
 
   function tileHtml(tool, i, total) {
@@ -251,7 +250,7 @@
   function bannerHtml(tool) {
     const icon = (name, spot) => `<span class="bn-icon ${spot}" aria-hidden="true"><i data-lucide="${name}"></i></span>`;
     return `
-      <div data-cong-cu="${esc(tool.id)}" class="bn ${tool.dao_chieu ? 'bn-dao' : ''} sm:col-span-2 lg:col-span-12">
+      <div data-cong-cu="${esc(tool.id)}" class="bn ${tool.dao_chieu ? 'bn-dao' : ''} col-span-full">
         <div class="bn-chu">
           <span class="bn-nhan">${esc(t(tool.ten))}</span>
           <h3>${t(tool.tieu_de).map((line) => `<span>${esc(line)}</span>`).join('')}</h3>

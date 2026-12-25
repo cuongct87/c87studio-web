@@ -81,8 +81,14 @@
 
 /* Ảnh nền sáng: ô cùng màu với nền ảnh, ảnh hiện trọn tấm sát đáy. */
 .o-nen-sang { display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; border-radius: 1rem; box-shadow: 0 22px 44px -20px rgba(24, 16, 32, 0.28), 0 4px 12px rgba(24, 16, 32, 0.06); }
-.o-nen-sang-anh { position: relative; display: block; width: 100%; aspect-ratio: 1800 / 1230; }
+.o-nen-sang-anh { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; }
 .o-nen-sang-anh .khung { background: none; }
+
+/* Digicam 4:3 cạnh Xóa vật thể 9:16: chia cột theo tỷ lệ ảnh (4/3 : 9/16 = 64 : 27) để hai ảnh cao bằng nhau. */
+.luoi-ngang-doc { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) {
+  .luoi-ngang-doc { grid-template-columns: minmax(0, 64fr) minmax(0, 27fr); }
+}
 
 /* Banner công cụ: Đổi màu tóc, Tách nền. */
 .bn {

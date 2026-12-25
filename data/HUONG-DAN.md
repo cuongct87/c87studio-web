@@ -42,7 +42,7 @@ Thứ tự trên trang theo thứ tự trong file. Ô tự xếp chỗ, kể c�
 
 - Không ghi `kieu`: một ảnh, chữ nằm trên nền chuyển tối.
 - `quang-cao`: ảnh để trong, chữ trên dải tối mỏng ở đáy. Dùng ảnh tỷ lệ 4 × 3, rộng ít nhất 680px.
-- `nen-sang`: ảnh nền sáng hiện trọn tấm, chữ phía trên. Ghi thêm `nen` là mã màu nền của ảnh. Ảnh tỷ lệ 1800 × 1230.
+- `nen-sang`: ảnh nền sáng hiện trọn tấm, chữ phía trên. Ghi thêm `nen` là mã màu nền của ảnh. Ảnh tỷ lệ 4 × 3.
 - `banner`: dải quảng cáo rộng cả hàng. `tieu_de` gồm hai dòng ngắn, `lua_chon` gồm ba ảnh dọc cùng khổ, rộng ít nhất 470px. Xuống dòng trong tiêu đề đầu trang bằng `\n`. Tấm đầu hiện trong điện thoại. Không bắt buộc: `dao_chieu` là `true` thì điện thoại nằm bên trái, `bieu_tuong` là ba tên biểu tượng trên lucide.dev.
 - `xep-lop`: bốn tấm trong `bo_anh` xếp chồng so le, theo thứ tự thiệp, poster, thiệp, poster. Thiệp tỷ lệ A5 đứng, poster 4 × 5.
 - `bo-suu-tap`: thẻ tối, bấm thẻ hoặc nút mở cả `bo_anh` để vuốt xem, nên có 5–6 tấm. `xoe` là đường dẫn ba khung xòe trên thẻ theo thứ tự trái, giữa, phải. Khung giữa nổi nhất. Mọi tấm tỷ lệ 4 × 5.
@@ -51,16 +51,13 @@ Mỗi tấm trong `bo_anh` có `ten` (`vi`, `en`) và `anh`.
 
 ## Xóa vật thể: đổi cặp ảnh
 
-Hai ảnh phải cùng một tấm, cùng kích thước, cắt bằng đúng một khung (tỷ lệ 3 × 2), nếu không kéo thanh sẽ lệch hình. Chép đè `assets/artio/xoa-vat-the/truoc.webp` và `sau.webp`.
+Hai ảnh phải cùng một tấm, cùng kích thước, cắt bằng đúng một khung (khổ dọc 9 × 16, đang dùng 1080 × 1920), nếu không kéo thanh sẽ lệch hình. Chép đè `assets/artio/xoa-vat-the/truoc.webp` và `sau.webp`.
 
 `vi_tri` là chỗ thanh kéo đứng lúc mở trang, từ 5 đến 95. Không ghi thì đứng giữa. Đặt gần chỗ có người bị xóa để thấy ngay khác biệt.
 
-## Digicam: thêm ảnh cổ điển khi có
+## Digicam: đổi cặp ảnh
 
-Đang có ảnh hiện đại, còn ảnh cổ điển để trống. Khi có ảnh:
-
-1. Cắt giống ảnh hiện đại: ảnh gốc 2336 × 1752 thì giữ phần trên 2336 × 1557, thu về 1800 × 1200.
-2. Lưu thành `assets/artio/digicam/sau.webp` rồi điền đường dẫn vào `anh.sau`.
+Ảnh hiện đại là `assets/artio/digicam/truoc.webp`, ảnh cổ điển là `sau.webp`. Hai ảnh cùng khung, tỷ lệ 4 × 3, đang dùng 1800 × 1350.
 
 Không dùng cùng một ảnh cho hai bên. Nếu lỡ ghi trùng, trang tự hiện "Ảnh đang cập nhật".
 
