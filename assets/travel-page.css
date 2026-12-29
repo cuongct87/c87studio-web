@@ -1,0 +1,158 @@
+/* Trang C87 Travel: phim du lịch + nhật ký hành trình.
+   Bản đồ đứng yên giữa trang như gáy sổ, ảnh dán hai bên. Chỉ áp dụng trong #view-travel. */
+.tv {
+  --giay: #f7f3ec;
+  --anh-in: #fffdf9;
+  --muc: #17212b;
+  --muc-nhat: #55606a;
+  --ke: #d9d1c3;
+  --da-den: #e06b52;
+  --sap-di: #f5ae3b;
+  --muon-di: #9061ee;
+  --le: 20px;
+  --dau: 72px;
+  overflow-x: clip;
+  background: var(--giay);
+  color: var(--muc);
+}
+.tv button { text-align: left; }
+.tv :focus-visible { outline: 3px solid var(--muon-di); outline-offset: 4px; }
+
+/* Lối đi đầu trang */
+.tv-loi-di { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 28px; padding: 14px var(--le); font-size: 13px; font-weight: 600; }
+.tv-loi-di > div { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.tv-loi-di a, .tv-loi-di button { display: inline-flex; align-items: center; gap: 7px; padding: 5px 0; color: var(--muc); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 5px; text-decoration-thickness: 2px; transition: text-decoration-color 0.2s; }
+.tv-loi-di a:hover, .tv-loi-di button:hover { text-decoration-color: var(--da-den); }
+
+/* Cảnh mở đầu */
+.tv-mo { position: relative; height: clamp(450px, 62svh, 560px); overflow: hidden; }
+.tv-mo img { position: absolute; inset: 0; width: 100%; max-width: none; height: 111%; object-fit: cover; object-position: 78% 0; animation: tv-mo-canh 1.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.tv-mo-chu { position: relative; padding: 22px var(--le) 0; }
+.tv-mo-chu > div { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; }
+.tv-mo h1 { max-width: 9.4em; margin-top: 8px; font-size: clamp(33px, 9vw, 42px); font-weight: 800; line-height: 1.12; letter-spacing: -0.035em; }
+@keyframes tv-mo-canh { from { transform: scale(1.07); } to { transform: none; } }
+
+/* Lời mở + nút tải */
+.tv-loi { position: relative; z-index: 2; padding: 26px var(--le) 34px; background: var(--giay); }
+.tv-loi p { font-size: 16px; line-height: 1.6; }
+.tv-tai { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 14px 20px; border-radius: 3px; background: var(--muc); color: #fff; font-size: 15px; font-weight: 700; transition: background-color 0.2s; }
+.tv-tai:hover { background: #2f4152; }
+
+/* Cuốn sổ và trục bản đồ */
+.tv-so { position: relative; padding-bottom: 12svh; }
+.tv-truc { position: absolute; inset: 0; z-index: 0; }
+.tv-ban-do { position: sticky; top: calc(var(--dau) + 4px); width: fit-content; margin: 0 auto; box-shadow: 0 0 0 1px rgba(23, 33, 43, 0.14); }
+.tv-ban-do img { display: block; width: auto; height: min(calc(100svh - var(--dau) - 12px), 217vw); aspect-ratio: 720 / 1560; }
+.tv-ban-do svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tv-tuyen-nen { fill: none; stroke: #fff; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+.tv-tuyen-net { fill: none; stroke: var(--muc); stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 12; }
+.tv-tuyen-mo { fill: none; stroke: #fff; stroke-width: 24; stroke-linecap: round; stroke-linejoin: round; }
+.tv-cham { fill: var(--muc); stroke: #fff; stroke-width: 5; }
+
+/* Đầu chương */
+.tv-chuong { position: relative; z-index: 1; padding: 0 var(--le); }
+.tv-ten { scroll-margin-top: calc(var(--dau) + 20px); width: fit-content; max-width: 88%; margin-left: calc(var(--le) * -1); padding: 18px 26px 18px var(--le); background: var(--giay); }
+.tv-so-chuong { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tv-so-chuong::before { content: ''; width: 34px; height: 12px; background: var(--mau); }
+.tv-ten h2 { margin-top: 8px; font-size: clamp(42px, 12vw, 54px); font-weight: 800; line-height: 1.06; letter-spacing: -0.04em; }
+.tv-ten p { margin-top: 10px; font-size: 16px; color: var(--muc-nhat); }
+.tv-kham-pha { --mau: var(--muon-di); }
+.tv-len-lich { --mau: var(--sap-di); }
+.tv-ky-niem { --mau: var(--da-den); }
+
+/* Ảnh dán: nghiêng nhẹ, viền giấy ảnh, băng dán theo màu chương */
+.tv-anh { position: relative; display: block; padding: 10px 10px 14px; background: var(--anh-in); box-shadow: 0 1px 2px rgba(23, 33, 43, 0.28); rotate: var(--nghieng, 0deg); transition: opacity 0.7s ease-out, translate 0.9s cubic-bezier(0.22, 1, 0.36, 1), rotate 0.9s cubic-bezier(0.22, 1, 0.36, 1), scale 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.tv-anh img { display: block; width: 100%; height: auto; object-fit: cover; }
+.tv-anh > span { display: block; }
+.tv-dan::before { content: ''; position: absolute; z-index: 1; top: -11px; left: var(--dan-x, 38%); width: 86px; height: 24px; background: var(--mau); opacity: 0.82; rotate: var(--dan-nghieng, -3deg); }
+.tv-nhan { font-size: 13px; font-weight: 700; color: var(--muc-nhat); }
+.tv-chu { margin-top: 10px; padding: 0 4px; font-size: 20px; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; text-wrap: balance; }
+.tv-nhan + .tv-chu { margin-top: 2px; }
+.tv-phu { margin-top: 3px; padding: 0 4px; font-size: 14px; line-height: 1.45; color: var(--muc-nhat); }
+@media (hover: hover) { button.tv-anh:hover { rotate: calc(var(--nghieng, 0deg) * 0.3); } }
+
+/* Ảnh chưa tới lượt: nhấc khỏi trang, cuộn tới thì đặt xuống */
+.tv-anh.tv-cho { opacity: 0; translate: 0 44px; rotate: calc(var(--nghieng, 0deg) + var(--lech, 5deg)); scale: 1.05; }
+
+/* ---------- Điện thoại ---------- */
+.tv-kham-pha { padding-top: 30svh; }
+.tv-hue { width: calc(88% + var(--le)); margin: 34px 0 0 calc(var(--le) * -1); --nghieng: -1.2deg; }
+.tv-hue .tv-nhan { margin-top: 12px; padding-left: var(--le); }
+.tv-hue .tv-chu { padding-left: var(--le); }
+.tv-luu-tru { width: 78%; margin: 64px -8px 0 auto; --nghieng: 2.4deg; --lech: -5deg; --dan-x: 58%; }
+.tv-luu-tru { padding-bottom: 30px; }
+.tv-am-thuc { z-index: 1; width: 66%; margin: -14px 0 0 -4px; --nghieng: -4deg; --dan-x: 14%; }
+.tv-len-lich { padding-top: 62svh; }
+.tv-chu-giai { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; font-size: 14px; font-weight: 600; }
+.tv-chu-giai > span { display: inline-flex; align-items: center; gap: 8px; }
+.tv-chu-giai i { width: 14px; height: 14px; background: var(--o); }
+.tv-ghi { width: 88%; margin: 58svh calc(var(--le) * -1) 0 auto; padding: 8px 24px 12px; background: var(--anh-in); }
+.tv-ghi li { padding: 15px 0; font-size: 16px; line-height: 1.55; }
+.tv-ghi li + li { border-top: 1px solid var(--ke); }
+.tv-ke-hoach { z-index: 1; width: 74%; margin: -14px 0 0 -6px; --nghieng: -3deg; --dan-x: 62%; }
+.tv-ky-niem { padding-top: 48px; padding-bottom: 72px; background: var(--giay); }
+.tv-duong { width: calc(100% + var(--le) * 2); margin: 26px calc(var(--le) * -1) 0; padding: 0; background: none; box-shadow: none; }
+.tv-duong img { aspect-ratio: 4 / 3; object-position: 62% 50%; }
+.tv-duong-chu { padding: 14px var(--le) 0; }
+.tv-duong .tv-chu { padding: 0; font-size: 27px; font-weight: 800; line-height: 1.16; letter-spacing: -0.03em; }
+.tv-ban-be { z-index: 1; width: 82%; margin: 34px 0 0 auto; --nghieng: 2.6deg; --lech: -6deg; --dan-x: 30%; }
+
+/* Máy tính bảng dọc: ảnh không cần to theo màn */
+@media (min-width: 600px) and (max-width: 959px) {
+  .tv { --le: 36px; }
+  .tv-mo h1 { font-size: 56px; }
+  .tv-hue { width: 66%; }
+  .tv-luu-tru, .tv-ke-hoach, .tv-ban-be { width: 52%; }
+  .tv-am-thuc { width: 42%; }
+  .tv-ghi { width: 60%; }
+}
+
+/* ---------- Máy tính: bản đồ ở giữa, nhật ký hai bên ---------- */
+@media (min-width: 960px) {
+  .tv { --le: max(40px, (100vw - 1240px) / 2); }
+  .tv-mo { height: clamp(440px, 72svh, 780px); }
+  .tv-mo img { height: 100%; object-position: 50% 12%; }
+  .tv-mo-chu { padding-top: clamp(20px, 4svh, 44px); }
+  .tv-mo h1 { font-size: clamp(54px, 6vw, 92px); margin-top: 12px; line-height: 1.08; letter-spacing: -0.045em; }
+  .tv-so { margin-top: -210px; padding-bottom: 6svh; }
+  .tv-ban-do img { height: min(calc(100svh - var(--dau) - 28px), 820px); }
+  .tv-ban-do { top: calc(var(--dau) + 14px); }
+  .tv-loi { width: calc(50vw - 215px); padding: 32px 32px 30px var(--le); top: 140px; }
+  .tv-loi p { font-size: 18px; }
+
+  .tv-chuong { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); padding-top: 0; }
+  .tv-ten { max-width: none; margin: 0; padding: 0; background: none; }
+  .tv-ten h2 { font-size: clamp(50px, 5.1vw, 76px); }
+  .tv-ten p { font-size: 18px; }
+
+  .tv-kham-pha .tv-ten { grid-column: 9 / -1; grid-row: 1; margin-top: 90px; padding-left: 14px; }
+  .tv-anh { align-self: start; }
+  .tv-hue { grid-column: 1 / 5; grid-row: 1 / 4; width: auto; margin: 250px -56px 0 calc(var(--le) * -1); padding: 0; background: none; box-shadow: none; --nghieng: 0deg; --lech: -3deg; }
+  .tv-hue .tv-nhan { margin-top: 18px; padding-left: calc(var(--le) + 4px); }
+  .tv-hue .tv-chu { max-width: 11em; margin-left: var(--le); padding-left: 0; font-size: 30px; font-weight: 800; line-height: 1.14; letter-spacing: -0.03em; }
+  .tv-luu-tru { grid-column: 9 / -1; grid-row: 2; width: 92%; margin: 170px 0 0 4px; padding-bottom: 66px; }
+  .tv-am-thuc { grid-column: 9 / -1; grid-row: 3; width: 74%; margin: -44px calc(var(--le) * -0.5) 0 auto; --nghieng: -4.5deg; }
+
+  .tv-len-lich { padding-top: 14svh; }
+  .tv-len-lich .tv-ten { grid-column: 1 / 5; padding-right: 20px; }
+  .tv-chu-giai { margin-top: 26px; font-size: 15px; }
+  .tv-ghi { grid-column: 9 / -1; width: auto; margin: 190px 0 0 24px; padding: 0; background: none; align-self: start; }
+  .tv-ghi li { padding: 20px 0; font-size: 18px; }
+  .tv-ke-hoach { grid-column: 1 / 5; width: auto; margin: -20px -36px 0 0; }
+
+  .tv-ky-niem { padding-top: 110px; padding-bottom: 160px; }
+  .tv-ky-niem .tv-ten { grid-column: 1 / 5; grid-row: 1; }
+  .tv-duong { grid-column: 5 / -1; grid-row: 1 / 3; width: auto; margin: 0 calc(var(--le) * -1) 0 12px; }
+  .tv-duong img { aspect-ratio: 16 / 9; }
+  .tv-duong-chu { position: absolute; top: 0; left: 0; padding: 30px 34px; }
+  .tv-duong .tv-nhan { color: var(--muc); }
+  .tv-duong-chu { width: 56%; }
+  .tv-duong .tv-chu { font-size: clamp(25px, 2.7vw, 40px); }
+  .tv-ban-be { grid-column: 1 / 5; grid-row: 2 / 4; align-self: end; width: auto; margin: 0 -40px -90px 0; --nghieng: -3.4deg; --lech: 6deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tv-mo img { animation: none; }
+  .tv-anh, .tv-tai, .tv-loi-di a, .tv-loi-di button { transition: none; }
+  .tv-anh.tv-cho { opacity: 1; translate: none; rotate: var(--nghieng, 0deg); scale: none; }
+}
