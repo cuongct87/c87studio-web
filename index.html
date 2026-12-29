@@ -25,6 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
   <link href="assets/artio-page.css?v=7" rel="stylesheet" />
+  <link href="assets/huy-hieu-nvidia.css?v=1" rel="stylesheet" />
   <style>
     :root {
       --ink: #0f1115;
@@ -687,8 +688,15 @@
   </main>
 
   <!-- Minimal Architectural Footer (No Awwwards/FWA, No Journal/Careers) -->
-  <footer class="border-t border-stone-200/80 bg-white py-9">
-    <div class="mx-auto flex max-w-[1220px] flex-col justify-between gap-6 px-6 text-xs text-zinc-500 sm:flex-row sm:items-end sm:px-10">
+  <footer class="border-t border-stone-200/80 bg-white text-zinc-500" style="--hh-rong:1220px;--hh-le:24px;--hh-le-rong:40px;--hh-chu:#09090b">
+    <div class="hh">
+      <span class="hh-c87"><img src="/assets/c87-logo.svg" alt="" width="52" height="52">C87 Studio</span>
+      <div class="hh-nv">
+        <a href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener"><img src="/assets/nvidia-inception-program-badge-rgb-for-screen.svg" alt="NVIDIA Inception Program member badge" width="102" height="44"></a>
+        <p data-i18n="footer_nvidia">C87 Studio là thành viên của chương trình NVIDIA Inception.</p>
+      </div>
+    </div>
+    <div class="mx-auto flex max-w-[1220px] pb-6 pt-7 flex-col justify-between gap-6 px-6 text-xs text-zinc-500 sm:flex-row sm:items-end sm:px-10">
       <div class="space-y-2.5">
         <div class="text-[11px] font-semibold tracking-[0.12em] text-zinc-700">
           <span class="font-display font-extrabold text-zinc-950">C87 STUDIO</span> © 2026 • ALL RIGHTS RESERVED
@@ -717,6 +725,7 @@
         <button type="button" id="copy-email-btn" class="font-medium text-zinc-700 hover:text-zinc-950 transition">hotro@c87studio.com</button>
       </div>
     </div>
+    <p class="hh-luat" lang="en">© 2026 NVIDIA, the NVIDIA logo, and NVIDIA Inception are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries.</p>
   </footer>
 
   <!-- Modal -->
@@ -802,7 +811,8 @@
         footer_privacy_travel: 'Privacy (C87 Travel)',
         footer_delete: 'Data deletion',
         footer_terms: 'Terms',
-        footer_support: 'Support'
+        footer_support: 'Support',
+        footer_nvidia: 'C87 Studio is a member of NVIDIA Inception.'
       },
       vi: {
         tp2_tao: 'Tạo chuyến đi của bạn với ngày đi, ngày về và các điểm dừng.',
@@ -858,7 +868,8 @@
         footer_privacy_travel: 'Bảo mật C87 Travel',
         footer_delete: 'Xóa dữ liệu',
         footer_terms: 'Điều khoản',
-        footer_support: 'Hỗ trợ'
+        footer_support: 'Hỗ trợ',
+        footer_nvidia: 'C87 Studio là thành viên của chương trình NVIDIA Inception.'
       }
     };
 

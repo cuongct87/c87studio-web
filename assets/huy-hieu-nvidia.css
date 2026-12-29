@@ -1,0 +1,11 @@
+/* Huy hiệu NVIDIA Inception ở chân trang.
+   Luật thương hiệu: không đổi màu, tỉ lệ, chữ trong huy hiệu; huy hiệu luôn nhỏ hơn logo C87. */
+.hh { max-width: var(--hh-rong, 920px); margin: 0 auto; padding: 28px var(--hh-le, 20px) 0; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 36px; }
+.hh-c87 { display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; line-height: 1; white-space: nowrap; color: var(--hh-chu, #eef1f6); }
+.hh-c87 img { display: block; width: 52px; height: 52px; }
+.hh-nv { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.hh-nv a { flex: none; display: block; }
+.hh-nv img { display: block; width: auto; height: 44px; max-width: none; }
+.hh-nv p { margin: 0; max-width: 32em; font-size: 13px; line-height: 1.5; }
+.hh-luat { max-width: var(--hh-rong, 920px); margin: 0 auto; padding: 0 var(--hh-le, 20px) 24px; font-size: 11px; line-height: 1.5; }
+@media (min-width: 640px) { .hh, .hh-luat { padding-left: var(--hh-le-rong, 20px); padding-right: var(--hh-le-rong, 20px); } }
