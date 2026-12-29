@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <script>if(location.protocol==="http:"&&/(^|\.)c87studio\.com$/.test(location.hostname))location.replace("https://"+location.host+location.pathname+location.search+location.hash)</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>C87 Studio — Ứng dụng cho người Việt</title>
-  <meta name="title-en" content="C87 Studio — Small apps, carefully made">
+  <title>C87 Studio — Sáng tạo không giới hạn, khám phá không biên giới</title>
+  <meta name="title-en" content="C87 Studio — Create without limits, explore without borders">
   <meta name="description" content="C87 Studio làm ứng dụng điện thoại: C87 Travel (bản đồ du lịch, lịch trình theo tỉnh) và Artio (chỉnh ảnh, làm đẹp bằng AI, làm thiệp và logo trên điện thoại).">
   <link rel="canonical" href="https://c87studio.com/">
   <meta property="og:site_name" content="C87 Studio">
   <meta property="og:locale" content="vi_VN">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="C87 Studio — Ứng dụng cho người Việt">
+  <meta property="og:title" content="C87 Studio — Sáng tạo không giới hạn, khám phá không biên giới">
   <meta property="og:description" content="C87 Studio làm ứng dụng điện thoại: C87 Travel (bản đồ du lịch, lịch trình theo tỉnh) và Artio (chỉnh ảnh, làm đẹp bằng AI, làm thiệp và logo trên điện thoại).">
   <meta property="og:url" content="https://c87studio.com/">
   <meta property="og:image" content="https://c87studio.com/assets/c87-chia-se.jpg">
@@ -26,6 +26,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
   <link href="assets/artio-page.css?v=7" rel="stylesheet" />
   <link href="assets/travel-page.css?v=1" rel="stylesheet" />
+  <link href="assets/huy-hieu-nvidia.css?v=1" rel="stylesheet" />
   <style>
     :root {
       --ink: #0f1115;
@@ -653,8 +654,15 @@
   </main>
 
   <!-- Minimal Architectural Footer (No Awwwards/FWA, No Journal/Careers) -->
-  <footer class="border-t border-stone-200/80 bg-white py-9">
-    <div class="mx-auto flex max-w-[1220px] flex-col justify-between gap-6 px-6 text-xs text-zinc-500 sm:flex-row sm:items-end sm:px-10">
+  <footer class="border-t border-stone-200/80 bg-white text-zinc-500" style="--hh-rong:1220px;--hh-le:24px;--hh-le-rong:40px;--hh-chu:#09090b">
+    <div class="hh">
+      <span class="hh-c87"><img src="/assets/c87-logo.svg" alt="" width="52" height="52">C87 Studio</span>
+      <div class="hh-nv">
+        <a href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener"><img src="/assets/nvidia-inception-program-badge-rgb-for-screen.svg" alt="NVIDIA Inception Program member badge" width="102" height="44"></a>
+        <p data-i18n="footer_nvidia">C87 Studio là thành viên của chương trình NVIDIA Inception.</p>
+      </div>
+    </div>
+    <div class="mx-auto flex max-w-[1220px] pb-6 pt-7 flex-col justify-between gap-6 px-6 text-xs text-zinc-500 sm:flex-row sm:items-end sm:px-10">
       <div class="space-y-2.5">
         <div class="text-[11px] font-semibold tracking-[0.12em] text-zinc-700">
           <span class="font-display font-extrabold text-zinc-950">C87 STUDIO</span> © 2026 • ALL RIGHTS RESERVED
@@ -671,10 +679,19 @@
         </div>
       </div>
       <div class="flex flex-col items-start gap-1.5 sm:items-end">
+        <div class="flex items-center gap-2.5">
+          <a href="https://www.youtube.com/channel/UCQ8HwM0geuNltPSye_Oi5yg" target="_blank" rel="noopener noreferrer" aria-label="C87 Studio trên YouTube" title="YouTube" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-zinc-100 text-zinc-700 transition hover:bg-zinc-950 hover:text-white">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@c87studio.com" target="_blank" rel="noopener noreferrer" aria-label="C87 Studio trên TikTok" title="TikTok" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-zinc-100 text-zinc-700 transition hover:bg-zinc-950 hover:text-white">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6z"/></svg>
+          </a>
+        </div>
         <span class="text-[11px] text-zinc-500">Proudly built in Vietnam. Designed for the world.</span>
         <button type="button" id="copy-email-btn" class="font-medium text-zinc-700 hover:text-zinc-950 transition">hotro@c87studio.com</button>
       </div>
     </div>
+    <p class="hh-luat" lang="en">© 2026 NVIDIA, the NVIDIA logo, and NVIDIA Inception are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries.</p>
   </footer>
 
   <!-- Modal -->
@@ -761,7 +778,8 @@
         footer_privacy_travel: 'Privacy (C87 Travel)',
         footer_delete: 'Data deletion',
         footer_terms: 'Terms',
-        footer_support: 'Support'
+        footer_support: 'Support',
+        footer_nvidia: 'C87 Studio is a member of NVIDIA Inception.'
       },
       vi: {
         tp2_tao: 'Tạo chuyến đi của bạn với ngày đi, ngày về và các điểm dừng.',
@@ -817,7 +835,8 @@
         footer_privacy_travel: 'Bảo mật C87 Travel',
         footer_delete: 'Xóa dữ liệu',
         footer_terms: 'Điều khoản',
-        footer_support: 'Hỗ trợ'
+        footer_support: 'Hỗ trợ',
+        footer_nvidia: 'C87 Studio là thành viên của chương trình NVIDIA Inception.'
       }
     };
 
@@ -884,8 +903,14 @@
       enBtn.className = `rounded-full px-2.5 py-1 transition ${state.lang === 'en' ? activeCls : idleCls}`;
     }
 
-    function setRoute(route) {
+    function setRoute(route, opts = {}) {
+      if (!ROUTES.includes(route)) route = 'home';
+      const changed = state.route !== route;
       state.route = route;
+      if (opts.push && changed) {
+        try { history.pushState({ route }, '', urlForRoute(route)); } catch (e) {}
+      }
+      updateTitle();
       document.querySelectorAll('.view-section').forEach((s) => s.classList.add('hidden'));
       document.getElementById(`view-${route}`).classList.remove('hidden');
       document.querySelectorAll('.nav-link').forEach((b) => {
@@ -982,7 +1007,25 @@
 
     // Dùng chung cách chọn và nhớ ngôn ngữ với các trang khác (assets/lang.js).
     const LANG_KEY = 'c87-lang';
-    const TITLES = { vi: document.title, en: document.querySelector('meta[name="title-en"]').content };
+    const TITLES = {
+      home: { vi: document.title, en: document.querySelector('meta[name="title-en"]').content },
+      travel: { vi: 'C87 Travel — Bản đồ du lịch, lịch trình theo tỉnh | C87 Studio', en: 'C87 Travel — Travel map and trip plans by province | C87 Studio' },
+      artio: { vi: 'C87 Artio — Chỉnh ảnh, làm đẹp AI, thiệp và logo | C87 Studio', en: 'C87 Artio — Photo editing, AI beauty, cards and logos | C87 Studio' },
+    };
+    const ROUTES = ['home', 'travel', 'artio'];
+    function updateTitle() { document.title = (TITLES[state.route] || TITLES.home)[state.lang]; }
+
+    // Địa chỉ theo trang: c87studio.com/?app=artio, ?app=travel (trang chủ không có ?app). Giữ #en/#vi.
+    function routeFromUrl() {
+      const app = new URLSearchParams(location.search).get('app');
+      return ROUTES.includes(app) && app !== 'home' ? app : 'home';
+    }
+    function urlForRoute(route) {
+      const params = new URLSearchParams(location.search);
+      if (route === 'home') params.delete('app'); else params.set('app', route);
+      const q = params.toString();
+      return location.pathname + (q ? '?' + q : '') + location.hash;
+    }
 
     function initialLanguage() {
       const hash = location.hash.toLowerCase();
@@ -996,7 +1039,7 @@
 
     function applyLanguage(lang) {
       state.lang = lang;
-      document.title = TITLES[lang];
+      updateTitle();
       document.documentElement.lang = lang;
       const d = I18N[lang];
       document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -1029,7 +1072,9 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       applyLanguage(initialLanguage());
-      setRoute('home');
+      setRoute(routeFromUrl());
+      try { history.replaceState({ route: state.route }, '', urlForRoute(state.route)); } catch (e) {}
+      window.addEventListener('popstate', () => setRoute(routeFromUrl()));
       initBanner();
       if (window.ArtioPage) ArtioPage.init({ lang: state.lang, openModal });
       initScrollReveal();
@@ -1041,7 +1086,7 @@
       document.querySelectorAll('[data-route]').forEach((b) => {
         b.addEventListener('click', (e) => {
           e.stopPropagation();
-          setRoute(b.getAttribute('data-route'));
+          setRoute(b.getAttribute('data-route'), { push: true });
           document.getElementById('mobile-menu').classList.add('hidden');
         });
       });
