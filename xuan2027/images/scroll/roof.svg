@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 136">
+  <defs>
+    <!-- Jade glaze, in the troughs and on the overlapping barrel tiles. -->
+    <linearGradient id="glaze">
+      <stop stop-color="#001d20"/>
+      <stop offset=".21" stop-color="#004b42"/>
+      <stop offset=".55" stop-color="#12826a"/>
+      <stop offset=".76" stop-color="#086755"/>
+      <stop offset="1" stop-color="#002c29"/>
+    </linearGradient>
+    <linearGradient id="lip" x2="0" y2="1">
+      <stop stop-color="#10382e"/>
+      <stop offset=".6" stop-color="#0f7760"/>
+      <stop offset="1" stop-color="#023531"/>
+    </linearGradient>
+    <linearGradient id="tube">
+      <stop stop-color="#032620"/>
+      <stop offset=".13" stop-color="#076252"/>
+      <stop offset=".35" stop-color="#32ab88"/>
+      <stop offset=".46" stop-color="#63c49c"/>
+      <stop offset=".63" stop-color="#168569"/>
+      <stop offset=".85" stop-color="#025347"/>
+      <stop offset="1" stop-color="#002929"/>
+    </linearGradient>
+    <linearGradient id="overlap" x2="0" y2="1">
+      <stop stop-color="#001714" stop-opacity=".86"/>
+      <stop offset=".6" stop-color="#002626" stop-opacity=".03"/>
+      <stop offset="1" stop-color="#bbffe6" stop-opacity=".17"/>
+    </linearGradient>
+    <radialGradient id="cap" cx=".4" cy=".23" r=".79">
+      <stop stop-color="#16876d"/>
+      <stop offset=".57" stop-color="#09574d"/>
+      <stop offset="1" stop-color="#002823"/>
+    </radialGradient>
+    <linearGradient id="bronze">
+      <stop stop-color="#954009"/>
+      <stop offset=".21" stop-color="#ffd463"/>
+      <stop offset=".42" stop-color="#ffef9b"/>
+      <stop offset=".68" stop-color="#e1830b"/>
+      <stop offset="1" stop-color="#803408"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".17" y2="1">
+      <stop stop-color="#fff9ae"/>
+      <stop offset=".22" stop-color="#ffc437"/>
+      <stop offset=".44" stop-color="#f69516"/>
+      <stop offset=".65" stop-color="#ffde6c"/>
+      <stop offset=".9" stop-color="#f08702"/>
+      <stop offset="1" stop-color="#cc5204"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".4" y2="1">
+      <stop stop-color="#fffcd7"/>
+      <stop offset=".29" stop-color="#ffe568"/>
+      <stop offset=".5" stop-color="#e48a0e"/>
+      <stop offset=".75" stop-color="#ffc934"/>
+      <stop offset="1" stop-color="#fff5a9"/>
+    </linearGradient>
+    <g id="course">
+      <path d="M0 -29Q19 -14 39 -29V-3Q20 11 0 -3Z" fill="url(#overlap)"/>
+      <path d="M0 -5Q20 9 39 -5" fill="none" stroke="#002522" stroke-width="4"/>
+      <path d="M3 -7Q20 5 36 -7Q20 9 3 -7" fill="#84d8aa"/>
+    </g>
+    <g id="channel">
+      <path d="M-3 -74H42V-1C41 22 -2 22 -3 -1Z" fill="#6a2000"/>
+      <path d="M-2 -7H41V-2C40 19 -1 19 -2 -2Z" fill="url(#bronze)"/>
+      <path d="M-2 -32H41V-4C38 15 1 15 -2 -4Z" fill="url(#lip)"/>
+      <path d="M-2 -74H41V-6Q21 17 -2 -6Z" fill="url(#glaze)"/>
+      <use href="#course" y="-40"/>
+      <use href="#course" y="-19"/>
+      <path d="M0 -22Q19 -7 39 -22V-4Q20 15 0 -4Z" fill="url(#overlap)"/>
+      <path d="M2 -5Q18 13 38 -6Q20 16 2 -5" fill="#93e4ae"/>
+      <path d="M7 8Q20 16 31 9Q21 17 7 8" fill="#ffdb61"/>
+    </g>
+    <g id="segment">
+      <path d="M-8 -24Q0 -33 8 -24L9 1Q0 -7 -9 1Z" fill="url(#tube)"/>
+      <path d="M-8 -24Q0 -33 8 -24L9 1Q0 -7 -9 1Z" fill="url(#overlap)"/>
+      <path d="M-8.6 1C-8 -10 8 -10 8.6 1" stroke="#002320" stroke-width="2.6" fill="none"/>
+      <path d="M-8 -1C-6 -11 6 -11 8 -1C4 -9 -6 -9 -8 -1" fill="#a3ebbb"/>
+    </g>
+    <g id="ridge">
+      <path d="M-12 -71H12L13 -3Q14 9 0 11Q-13 9 -12 -4Z" fill="#002321" opacity=".56"/>
+      <use href="#segment" y="-45"/>
+      <use href="#segment" y="-23"/>
+      <use href="#segment" y="-1"/>
+    </g>
+    <g id="tip">
+      <ellipse cy="1.4" rx="9.5" ry="8" fill="#012922"/>
+      <ellipse rx="8.65" ry="7.45" fill="url(#cap)" stroke="url(#rim)" stroke-width="1.22"/>
+      <path d="M-6 2Q-2 -2 -6 -2Q-1 -4 0 3Q1 -4 6 -2Q1 -1 6 2Q3 1 0 5Q-3 1 -6 2M0 1Q-3 -2 0 -5Q3 -2 0 1" fill="#8fc98c" opacity=".75"/>
+    </g>
+
+    <!-- Both wings end on the same central ridge. -->
+    <path id="profile" d="M8 70C38 94 60 64 155 78C235 90 293 90 325 37H350Q356 54 388 54H601"/>
+    <clipPath id="slope">
+      <path d="M8 70C38 94 60 64 155 78C235 90 293 90 325 37H350Q356 54 388 54H600V136H8Z"/>
+    </clipPath>
+    <g id="wing">
+      <g clip-path="url(#slope)">
+        <path d="M10 65H601V115H210Q89 108 12 97Z" fill="#00302d"/>
+        <use href="#channel" transform="translate(15 97) skewX(-37)"/>
+        <use href="#channel" transform="translate(54 101) skewX(-40)"/>
+        <use href="#channel" transform="translate(93 104) skewX(-41)"/>
+        <use href="#channel" transform="translate(132 108) skewX(-43)"/>
+        <use href="#channel" transform="translate(171 111) skewX(-44)"/>
+        <use href="#channel" transform="translate(210 113) skewX(-44)"/>
+        <use href="#channel" transform="translate(249 114) skewX(-43)"/>
+        <use href="#channel" transform="translate(288 114) skewX(-38)"/>
+        <use href="#channel" transform="translate(327 114) skewX(-29)"/>
+        <use href="#channel" transform="translate(366 114) skewX(-24)"/>
+        <use href="#channel" transform="translate(405 114) skewX(-20)"/>
+        <use href="#channel" transform="translate(444 114) skewX(-16)"/>
+        <use href="#channel" transform="translate(483 114) skewX(-11)"/>
+        <use href="#channel" transform="translate(522 114) skewX(-7)"/>
+        <use href="#channel" transform="translate(561 114) skewX(-2.5)"/>
+        <use href="#ridge" transform="translate(15 97) skewX(-37)"/>
+        <use href="#ridge" transform="translate(54 101) skewX(-39)"/>
+        <use href="#ridge" transform="translate(93 104) skewX(-41)"/>
+        <use href="#ridge" transform="translate(132 108) skewX(-42)"/>
+        <use href="#ridge" transform="translate(171 111) skewX(-43)"/>
+        <use href="#ridge" transform="translate(210 113) skewX(-44)"/>
+        <use href="#ridge" transform="translate(249 114) skewX(-44)"/>
+        <use href="#ridge" transform="translate(288 114) skewX(-41)"/>
+        <use href="#ridge" transform="translate(327 114) skewX(-32)"/>
+        <use href="#ridge" transform="translate(366 114) skewX(-26.5)"/>
+        <use href="#ridge" transform="translate(405 114) skewX(-22)"/>
+        <use href="#ridge" transform="translate(444 114) skewX(-18)"/>
+        <use href="#ridge" transform="translate(483 114) skewX(-13.5)"/>
+        <use href="#ridge" transform="translate(522 114) skewX(-9)"/>
+        <use href="#ridge" transform="translate(561 114) skewX(-4.5)"/>
+        <use href="#ridge" x="600" y="114"/>
+        <use href="#profile" transform="translate(0 7)" fill="none" stroke="#031811" stroke-width="16" opacity=".39"/>
+      </g>
+      <use href="#tip" x="15" y="97"/><use href="#tip" x="54" y="101"/>
+      <use href="#tip" x="93" y="104"/><use href="#tip" x="132" y="108"/>
+      <use href="#tip" x="171" y="111"/><use href="#tip" x="210" y="113"/>
+      <use href="#tip" x="249" y="114"/><use href="#tip" x="288" y="114"/>
+      <use href="#tip" x="327" y="114"/><use href="#tip" x="366" y="114"/>
+      <use href="#tip" x="405" y="114"/><use href="#tip" x="444" y="114"/>
+      <use href="#tip" x="483" y="114"/><use href="#tip" x="522" y="114"/>
+      <use href="#tip" x="561" y="114"/>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <use href="#profile" stroke="#6c2402" stroke-width="14" y="3"/>
+        <use href="#profile" stroke="#c46502" stroke-width="13" y="1"/>
+        <use href="#profile" stroke="url(#gold)" stroke-width="10"/>
+        <use href="#profile" stroke="#ffed91" stroke-width="3.6" y="-3"/>
+        <use href="#profile" stroke="#ffbe36" stroke-width="1.4" y="4.1"/>
+      </g>
+      <path d="M317 34Q334 37 348 34Q355 32 355 38Q352 47 337 45Q323 45 317 34" fill="url(#gold)" stroke="#b95306"/>
+      <path d="M319 34Q337 37 351 34" fill="none" stroke="#fff5a9" stroke-width="2.5"/>
+      <path d="M4 67Q6 64 10 67Q21 76 40 74Q38 86 25 89Q10 85 4 67Z" fill="url(#gold)" stroke="#be5e03" stroke-width="1.4"/>
+      <path d="M6 67Q18 77 37 75" stroke="#fff8ae" stroke-width="2.6" fill="none"/>
+    </g>
+    <radialGradient id="lacquer" cx=".5" cy=".36" r=".69">
+      <stop stop-color="#ff4a0b"/>
+      <stop offset=".48" stop-color="#ce1003"/>
+      <stop offset=".9" stop-color="#840003"/>
+      <stop offset="1" stop-color="#5a0001"/>
+    </radialGradient>
+    <linearGradient id="leafGold" x1=".2" x2=".83" y2="1">
+      <stop stop-color="#ffffbf"/>
+      <stop offset=".32" stop-color="#ffdf4d"/>
+      <stop offset=".64" stop-color="#fc9711"/>
+      <stop offset="1" stop-color="#b54000"/>
+    </linearGradient>
+    <linearGradient id="heartGold" x2=".2" y2="1">
+      <stop stop-color="#fffab8"/>
+      <stop offset=".41" stop-color="#ffdf52"/>
+      <stop offset=".8" stop-color="#ff9310"/>
+      <stop offset="1" stop-color="#c34b02"/>
+    </linearGradient>
+    <linearGradient id="curlGold" x2="0" y2="1">
+      <stop stop-color="#fff398"/>
+      <stop offset=".31" stop-color="#ffc13b"/>
+      <stop offset=".55" stop-color="#ec7607"/>
+      <stop offset=".85" stop-color="#ffce3e"/>
+      <stop offset="1" stop-color="#954008"/>
+    </linearGradient>
+    <path id="ruyi" d="M0 6C-15 6 -28 14 -34 27C-46 21 -60 26 -63 39C-80 38 -90 49 -90 63C-90 85 -66 93 -48 83Q-28 98 0 92Q28 98 48 83C66 93 90 85 90 63C90 49 80 38 63 39C60 26 46 21 34 27C28 14 15 6 0 6Z"/>
+    <g id="curl" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-92 48C-100 46 -106 37 -103 27C-100 17 -111 11 -120 16C-133 3 -155 12 -156 25C-171 20 -170 40 -190 37Q-179 48 -160 41Q-151 37 -146 41C-130 54 -112 41 -92 48Z" fill="url(#curlGold)" stroke="#9d3a02" stroke-width="3"/>
+      <path d="M-93 46C-107 40 -96 26 -105 18Q-110 13 -120 16C-133 3 -155 12 -156 25C-171 20 -170 40 -190 37" fill="none" stroke="#fff489" stroke-width="2.6"/>
+      <path d="M-94 49Q-110 46 -123 47C-151 49 -156 21 -139 16C-119 10 -112 39 -130 38C-140 37 -141 25 -133 24Q-127 23 -127 29Q-132 25 -133 30C-131 37 -119 30 -127 22C-138 13 -151 32 -134 40C-126 44 -110 38 -94 49Z" fill="#a94400"/>
+      <path d="M-95 46C-110 32 -110 49 -134 38C-144 32 -139 22 -132 23Q-127 23 -127 28Q-129 24 -133 26C-139 32 -127 38 -123 30C-117 18 -133 12 -141 19" fill="url(#rim)"/>
+      <path d="M-185 38Q-176 41 -166 34Q-158 29 -150 35Q-158 31 -168 38Q-177 42 -185 38M-115 21C-106 17 -102 25 -108 30Q-112 34 -107 39Q-116 35 -113 28Q-110 24 -115 21" fill="#ffe26b"/>
+    </g>
+    <g id="petals" stroke-linejoin="round">
+      <!-- The folded sides are lit separately from the fronts. -->
+      <path d="M0 74Q-7 91 -38 82Q-44 80 -49 75Q-33 74 -21 67Z" fill="url(#gold)" stroke="#912503" stroke-width="2"/>
+      <path d="M0 76Q-21 82 -42 77Q-19 90 0 76" fill="#ffdf50"/>
+      <path d="M0 75C-22 79 -42 76 -55 54C-32 49 -13 50 0 75Z" fill="url(#leafGold)" stroke="#962904" stroke-width="2"/>
+      <path d="M0 75Q-10 59 -54 54Q-29 69 0 75Z" fill="#ffd854"/>
+      <path d="M-54 54C-39 74 -17 78 -2 75Q-27 76 -54 54M-54 54Q-29 48 -10 66Q-31 52 -54 54" fill="#fff5a0"/>
+      <path d="M0 74C-24 74 -37 54 -38 31C-12 35 2 50 0 74Z" fill="url(#leafGold)" stroke="#962903" stroke-width="2.4"/>
+      <path d="M0 73Q-29 48 -37 32Q-32 65 0 73Z" fill="url(#gold)"/>
+      <path d="M-38 31Q-34 66 -2 74Q-37 69 -38 31M-37 32Q-17 35 -6 53Q-17 41 -37 32M-37 32Q-23 53 -4 68Q-27 54 -37 32" fill="#fff09a"/>
+    </g>
+    <g id="crest">
+      <use href="#curl" transform="translate(5 6)"/>
+      <use href="#curl" transform="translate(-5 6) scale(-1 1)"/>
+      <use href="#ruyi" y="5" fill="#833000" stroke="#5a1900" stroke-width="10"/>
+      <use href="#ruyi" y="2.5" fill="#c75900" stroke="url(#bronze)" stroke-width="10"/>
+      <use href="#ruyi" fill="url(#lacquer)" stroke="url(#rim)" stroke-width="9"/>
+      <use href="#ruyi" fill="none" stroke="#a94202" stroke-width="2"/>
+      <use href="#ruyi" transform="translate(0 3.5) scale(.96 .926)" fill="none" stroke="#ffcc51" stroke-width="1.4"/>
+      <ellipse cy="79" rx="32" ry="6" fill="#660003" opacity=".67"/>
+      <use href="#petals"/>
+      <use href="#petals" transform="scale(-1 1)"/>
+      <path d="M0 76C-20 66 -20 45 0 19C20 45 20 66 0 76Z" fill="url(#heartGold)" stroke="#a33000" stroke-width="2.5"/>
+      <path d="M0 74C-17 61 -19 48 0 21Q-4 45 0 74" fill="#ffe664"/>
+      <path d="M0 73Q-23 48 0 21C-19 46 -20 62 0 73M0 73Q22 50 0 21C17 42 24 64 0 73" fill="#fff9b1"/>
+      <path d="M0 70Q-10 60 0 42Q10 60 0 70Z" fill="url(#heartGold)"/>
+      <path d="M0 24L1 54L0 70L-1 54Z" fill="#fffbbe"/>
+      <path d="M-27 77Q0 82 27 77Q0 88 -27 77Z" fill="url(#rim)"/>
+    </g>
+  </defs>
+  <use href="#wing"/>
+  <use href="#wing" transform="translate(1200 0) scale(-1 1)"/>
+  <use href="#tip" x="600" y="114"/>
+  <use href="#crest" transform="translate(600 0)"/>
+</svg>

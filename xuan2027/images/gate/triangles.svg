@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 -200 400 400" fill="none" stroke="#811906" stroke-width="1.55" stroke-linejoin="round">
+  <title>Mặt trống đồng · người đội mũ lông chim, nhà sàn và ngôi sao mười cánh</title>
+  <defs>
+    <g id="house" transform="translate(0 -118)">
+      <path d="M-31 -10Q-17 -5 0 -6Q17 -5 31 -10L27 -3Q23 5 13 6L12 14H-12L-13 6Q-23 5 -27 -3Z"/>
+      <path d="M-31 -10Q-19 -1 0 -3Q19 -1 31 -10M-18 -5Q-16 0 -18 4M18 -5Q16 0 18 4M-13 -3V6H13V-3M-12 10H12M0 -2V6M-5 6V14M5 6V14"/>
+      <g stroke-width="1.25">
+        <path d="M-25 -5l1.5 5m2.5 -4 1 6M25 -5l-1.5 5m-2.5 -4 -1 6M-9 6V1M9 6V1M-13 8H-17M13 8H17"/>
+        <circle cx="-5.5" cy="1" r="1.7"/><circle cx="5.5" cy="1" r="1.7"/>
+        <circle cx="-8.6" cy="12" r="1.4"/><circle cx="8.6" cy="12" r="1.4"/>
+      </g>
+    </g>
+    <g id="dancer" transform="translate(0 -119)">
+      <path d="M-4 -4 -11 -13 -6 -11 -6 -15 -1 -11 1 -15 3 -6 0 -2 1 1 6 4 6 8 1 5 5 14 0 11 -4 14 -3 9 -7 8 -5 4 -8 2 -7 -2 -3 -1Z"/>
+      <path d="M-6 -10L0 -4 -1 -10M-1 0 -4 5 1 6M-3 9 0 6M-8 -6l-2 10 3 2M2 0 6 -5 7 4M6 -5 5 -10 7 -13 8 -9Z"/>
+      <circle cx="-3" cy="-3" r="1"/>
+    </g>
+    <g id="leader" transform="translate(0 -119)">
+      <path d="M-2 -5 -6 -15 -1 -12 3 -15 3 -10 6 -14 3 -4 -1 -2 5 5 3 8 1 4 4 15 0 12 -3 14 -3 7 -7 12 -6 4 -2 2 -5 -2Z"/>
+      <path d="M-2 -12 1 -6 2 -10M-5 -2l-4 -4v10l7 -2M-2 2l3 3 -2 6M2 -2 6 -6 7 5"/>
+    </g>
+    <g id="procession">
+      <use href="#dancer" transform="rotate(-50)"/>
+      <use href="#dancer" transform="rotate(-36)"/>
+      <use href="#dancer" transform="rotate(-22)"/>
+      <use href="#leader" transform="rotate(-8)"/>
+      <use href="#house" transform="rotate(18)"/>
+    </g>
+
+    <g id="tangent">
+      <circle cy="-91" r="3.1"/>
+      <path d="M2 -93.4 12.3 -87.5"/>
+    </g>
+    <g id="chain">
+      <use href="#tangent"/><use href="#tangent" transform="rotate(9)"/>
+      <use href="#tangent" transform="rotate(18)"/><use href="#tangent" transform="rotate(27)"/>
+      <path d="M-7 -82.7 -10 -77.4M6 -82.8 3 -77.9M19 -80.6 16 -76.4M31 -76.6 28 -72.8"/>
+    </g>
+    <g id="sun">
+      <path d="M-9.58 -29.48 0 -66.7 9.58 -29.48" stroke-width="2.05"/>
+      <path d="M-7.72 -23.78 0 -55.4 7.72 -23.78" stroke-width="1.6"/>
+      <g transform="rotate(18)" stroke-linejoin="round">
+        <path d="M0 -43C-4 -44 -10 -54 -6 -59Q-3 -62 0 -58Q4 -62 7 -58C9 -53 4 -46 0 -43Z"/>
+        <path d="M0 -47C-3 -49 -6 -59 0 -54C6 -59 3 -49 0 -47Z" stroke-width="1.4"/>
+      </g>
+    </g>
+    <g id="sector">
+      <use href="#chain"/><use href="#sun"/>
+    </g>
+    <g id="half">
+      <use href="#sector"/><use href="#sector" transform="rotate(36)"/>
+      <use href="#sector" transform="rotate(72)"/><use href="#sector" transform="rotate(108)"/>
+      <use href="#sector" transform="rotate(144)"/>
+    </g>
+  </defs>
+  <circle r="135.5" stroke-width="1.4"/>
+  <use href="#procession"/><use href="#procession" transform="rotate(90)"/>
+  <use href="#procession" transform="rotate(180)"/><use href="#procession" transform="rotate(270)"/>
+  <circle r="101.5" stroke-width="1.9"/>
+  <circle r="97"/><circle r="85.4"/>
+  <circle r="82.8"/><circle r="78"/>
+  <circle r="72.4" stroke-width="1.35"/><circle r="69" stroke-width="2"/>
+  <use href="#half"/><use href="#half" transform="rotate(180)"/>
+</svg>

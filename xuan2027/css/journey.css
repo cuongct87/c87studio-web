@@ -1,0 +1,382 @@
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.inside {
+  --ground-origin: 50%;
+  --stage-feet: 73%;
+  --dais-rise: min(4svh, 5vw);
+  --terrace-width: min(86vw, 111svh, 1080px);
+  --dais-height: calc(var(--terrace-width) * 408 / 2126);
+  --paper-feet: calc(var(--stage-feet) - var(--dais-rise) + var(--dais-height));
+  --path-width: calc(var(--terrace-width) * 0.55);
+  --aisle-side: calc(var(--path-width) * 0.5 + var(--zodiac-size) * 0.49);
+  --zodiac-size: min(48svh, 39vw, 550px);
+  --animal-size: calc(var(--terrace-width) * 0.395);
+  --animal-separation: calc(var(--terrace-width) * 0.331);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.scene-plane,
+.zodiac-pair,
+.tet-stop,
+.stage {
+  position: absolute;
+  inset: 0;
+}
+.scene-plane {
+  transform-style: preserve-3d;
+  transform-origin: 50% var(--ground-origin);
+}
+.scene-plane.flat {
+  transform-style: flat;
+}
+.scene-plane.flat > [data-depth] {
+  transform-origin: 50% var(--ground-origin);
+}
+.inside:not(.is-ready) .scene-plane {
+  visibility: hidden;
+}
+
+.zodiac {
+  --direction: 1;
+  position: absolute;
+  top: var(--paper-feet);
+  height: var(--zodiac-size);
+  aspect-ratio: var(--art-ratio);
+  transform: translate(-50%, -100%);
+}
+.zodiac-left {
+  left: calc(50% - var(--aisle-side));
+}
+.zodiac-right {
+  --direction: -1;
+  left: calc(50% + var(--aisle-side));
+}
+.zodiac::before,
+.ceremony-animal::before {
+  position: absolute;
+  bottom: -4%;
+  left: -12%;
+  width: 114%;
+  height: 11%;
+  background: radial-gradient(ellipse, #46170c8f, #4f201c47 40%, transparent 71%);
+  content: "";
+}
+.zodiac::after,
+.ceremony-animal::after {
+  position: absolute;
+  bottom: -2.1%;
+  left: 0;
+  width: 100%;
+  height: 6%;
+  background:
+    radial-gradient(ellipse 20% 43% at var(--foot-left, 28%) 50%, #2b0b08bc, transparent),
+    radial-gradient(ellipse 20% 43% at var(--foot-right, 72%) 50%, #2b0b08bc, transparent);
+  content: "";
+}
+.zodiac-art {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(1px 2px 2px #4614145e);
+  transform-origin: center bottom;
+}
+.zodiac-art::before,
+.zodiac-art::after {
+  position: absolute;
+  inset: 0;
+  background: var(--portrait) center / 100% 100% no-repeat;
+  content: "";
+}
+.zodiac-art::before {
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--cut));
+}
+.zodiac-art::after {
+  clip-path: polygon(var(--cut));
+  transform-origin: var(--joint);
+}
+.is-greeting .zodiac-art::after {
+  animation: wave-paw calc(0.92s / var(--travel-speed)) ease-in-out 2 both;
+}
+.is-greeting .zodiac-right .zodiac-art::after {
+  animation-delay: calc(0.14s / var(--travel-speed));
+}
+
+/* Coordinates follow the wrist, wing base, or lifted tail in each illustration. */
+.mouse {
+  --portrait: url("../images/paper/mouse.webp");
+  --art-ratio: 341 / 476;
+  --joint: 83% 35.3%;
+  --cut: 79.2% 19.5%, 101.2% 19.5%, 101.2% 38.7%, 85% 39.9%, 78.6% 34.2%, 79.2% 19.5%;
+}
+.buffalo {
+  --portrait: url("../images/paper/buffalo.webp");
+  --art-ratio: 418 / 480;
+  --joint: 12.4% 37.7%;
+  --cut: -1.2% 22.5%, 14.6% 22.5%, 19.6% 33.3%, 12.4% 44.8%, -1.2% 44.8%, -1.2% 22.5%;
+}
+.tiger {
+  --portrait: url("../images/paper/tiger.webp");
+  --art-ratio: 387 / 486;
+  --joint: 86.8% 35.4%;
+  --cut: 79.3% 18.3%, 103.4% 18.3%, 103.4% 43.8%, 90.2% 45.5%, 80.4% 37%, 79.3% 18.3%;
+}
+.cat {
+  --portrait: url("../images/paper/cat.webp");
+  --art-ratio: 335 / 491;
+  --joint: 17.6% 35%;
+  --cut: -1.8% 22.6%, 16.1% 22.6%, 24.8% 34.4%, 17.3% 44.2%, -1.8% 44.2%, -1.8% 22.6%;
+}
+.dragon {
+  --portrait: url("../images/paper/dragon.webp");
+  --art-ratio: 437 / 520;
+  --joint: 83.8% 35.8%;
+  --cut: 81.7% 20.4%, 100% 20.4%, 100% 44.8%, 86% 48.5%, 77.1% 38.1%, 81.7% 20.4%;
+}
+.snake {
+  --foot-left: 34%;
+  --foot-right: 56%;
+  --portrait: url("../images/paper/snake.webp");
+  --art-ratio: 405 / 503;
+  --joint: 80.2% 51.3%;
+  --cut: 76.5% 19.9%, 103% 19.9%, 103% 55.7%, 79.3% 55.7%, 69.9% 46.9%, 70.4% 36.2%, 76.5% 19.9%;
+}
+.monkey {
+  --foot-left: 34%;
+  --foot-right: 39%;
+  --portrait: url("../images/paper/monkey.webp");
+  --art-ratio: 392 / 456;
+  --joint: 84.2% 30.7%;
+  --cut: 81.4% 9.6%, 100.8% 9.6%, 100.8% 33.1%, 87.2% 37.7%, 78.3% 31.8%, 81.4% 9.6%;
+}
+.rooster {
+  --portrait: url("../images/paper/rooster.webp");
+  --art-ratio: 473 / 458;
+  --joint: 76.3% 48.9%;
+  --cut: 78.4% 13.8%, 101.5% 13.8%, 101.5% 60.7%, 81.4% 68.3%, 71.7% 58.1%, 72.9% 40.6%, 78.4% 13.8%;
+}
+.dog {
+  --portrait: url("../images/paper/dog.webp");
+  --art-ratio: 390 / 449;
+  --joint: 17.7% 44.3%;
+  --cut: -1.8% 26.7%, 17.2% 26.7%, 25.9% 42.1%, 19.7% 57%, -1.8% 57%, -1.8% 26.7%;
+}
+.pig {
+  --foot-left: 20%;
+  --foot-right: 62%;
+  --portrait: url("../images/paper/pig.webp");
+  --art-ratio: 367 / 506;
+  --joint: 85.6% 38.5%;
+  --cut: 83.4% 20.9%, 100.5% 20.9%, 100.5% 42.5%, 87.2% 47.6%, 77.7% 40.9%, 83.4% 20.9%;
+}
+
+.dais {
+  position: absolute;
+  top: calc(var(--stage-feet) - var(--dais-rise));
+  left: 50%;
+  display: block;
+  width: var(--terrace-width);
+  height: var(--dais-height);
+  filter: drop-shadow(1px 7px 7px #4e29286b);
+  transform: translateX(-50%);
+}
+@keyframes wave-paw {
+  0%,
+  100% {
+    transform: none;
+  }
+  34% {
+    transform: rotate(calc(10deg * var(--direction)));
+  }
+  70% {
+    transform: rotate(calc(-6deg * var(--direction)));
+  }
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .inside {
+    --ground-origin: 45%;
+    --terrace-width: 97vw;
+    --path-width: 44vw;
+    --zodiac-size: min(54vw, 36svh);
+    --aisle-side: 42vw;
+    --animal-size: min(44vw, 37svh);
+    --animal-separation: 35vw;
+    --stage-feet: calc(51% + min(27vw, 16svh));
+  }
+}
+
+/* Keep the animals on the back edge with a single row of envelopes
+   in front of them. The path still meets the bottom of the steps. */
+@media (max-width: 700px), (max-width: 1024px) and (max-height: 540px) {
+  .inside {
+    --stage-feet: 64%;
+    --dais-height: calc(var(--terrace-width) * 0.296);
+    --dais-rise: calc(var(--terrace-width) * 0.02);
+  }
+}
+@media (max-width: 700px) and (max-aspect-ratio: 4/5) {
+  .inside {
+    --stage-feet: calc(51% + min(27vw, 15svh, 40svh - 31vw - env(safe-area-inset-bottom)));
+    --terrace-width: 117vw;
+    --animal-size: min(46.5vw, 37svh);
+    --animal-separation: 37.5vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage *,
+  .zodiac-art,
+  .zodiac-art::after {
+    animation: none !important;
+    transition: none;
+  }
+}
+
+.ceremony {
+  position: absolute;
+  top: var(--stage-feet);
+  left: 50%;
+  width: calc(2 * var(--animal-separation));
+  height: var(--animal-size);
+  transform: translate(-50%, -100%);
+}
+.ceremony-animal {
+  position: absolute;
+  height: 100%;
+  aspect-ratio: 3 / 4;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 1px 1px #ffcf70) drop-shadow(0 3px 4px #250719b5);
+}
+.horse {
+  left: 0;
+  --foot-left: 31%;
+  --foot-right: 56%;
+  --sprite: left;
+}
+.goat {
+  left: 100%;
+  --foot-left: 43%;
+  --foot-right: 68%;
+  --sprite: right;
+}
+.ceremony-animal span {
+  position: absolute;
+  inset: 0;
+  background: url("../images/paper/trao-an.webp") var(--sprite) center / 200% 100% no-repeat;
+}
+.ceremony-animal .head canvas {
+  position: absolute;
+  pointer-events: none;
+}
+.gold-trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+}
+.year-orb {
+  --diameter: calc(var(--animal-size) * 0.259);
+  --core: #ae1012;
+  --shade: #60051a;
+  --fire: #ff5019;
+  --light: #ffbc54;
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: var(--diameter);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  pointer-events: none;
+  background: linear-gradient(135deg, #f8b438, #fff3b3 26%, #da7919 51%, #ffe486 72%, #f6a025);
+  box-shadow:
+    inset 0 0 0 0.04em #ffefa8,
+    inset 0 0 0.09em 0.06em #b4530c,
+    0 0.06em 0.08em #611501,
+    0 0 0.42em #ffc863,
+    0 0 0.85em #ff8f2866;
+  font: 600 calc(var(--diameter) * 0.329) / 1 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.year-orb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orb-birds {
+    animation: orb-turn 14s linear infinite;
+  }
+  .orb-teeth {
+    animation: orb-turn 9s linear infinite reverse;
+  }
+}
+@keyframes orb-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.year-orb span {
+  position: absolute;
+  inset: 13.5%;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  letter-spacing: -0.035em;
+  padding-right: 0.035em;
+  color: #fff6c6;
+  text-shadow:
+    0 0.04em 0.08em #371002,
+    0 0 0.16em #62200d;
+  background:
+    radial-gradient(ellipse 40% 19% at 57% 88%, #fffac9, var(--light) 28%, transparent 92%),
+    radial-gradient(ellipse 45% 55% at 32% 28%, #ffffff42, transparent 80%),
+    radial-gradient(circle at 49% 46%, var(--core) 20%, var(--shade) 51%, var(--fire) 65%, var(--light) 72%);
+  box-shadow:
+    inset 0 0 0 0.037em #fff0a5,
+    inset 0 0 0.22em 0.04em var(--light);
+}
+.year-orb.is-jade {
+  --core: #006251;
+  --shade: #002f35;
+  --fire: #05a488;
+  --light: #99ffce;
+}
+.year-orb span::before,
+.year-orb::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+}
+.year-orb span::before {
+  background:
+    radial-gradient(circle at 23% 22%, #fff 1%, transparent 5%),
+    radial-gradient(ellipse 28% 12% at 45% 18%, #fff9d8ba, #ffffff12 94%, transparent),
+    radial-gradient(ellipse 4% 15% at 92% 52%, #fff9bd9e, transparent);
+  transform: rotate(-12deg);
+}
+.year-orb::after {
+  background: radial-gradient(circle, #fff, #fffcd1 48%, #ffcf52);
+  box-shadow:
+    0 0 0.35em #fff8bd,
+    0 0 0.8em #ffbf31;
+  opacity: var(--flash, 0);
+}
+@media (max-aspect-ratio: 4/5) {
+  .year-orb {
+    --diameter: calc(var(--animal-size) * 0.264);
+  }
+}

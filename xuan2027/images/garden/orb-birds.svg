@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200">
+  <title>Vành chim Lạc và mặt trời</title>
+  <defs>
+    <g id="bird" fill="#6c2106">
+      <path d="M-30-83Q-19-89-9-90L-7-94Q-5-97-2-94L3-96L0-92
+        Q2-89 5-92L8-96L16-94.8L14-91L30-86L27-82.5L12-87L9-85L3-86
+        L5-89Q0-86-5-91L-9-88Q-19-87-30-83Z"/>
+      <path d="M8-90L10-94M12-90L14-93.5M15-89L27-85" stroke="#ffdc77" stroke-width="1.35"/>
+      <circle cx="-5" cy="-93" r="1.25" fill="#ffec97"/>
+      <g transform="rotate(22.5)">
+        <circle cy="-91.5" r="4.7"/>
+        <circle cy="-91.5" r="2.2" fill="#ffdf7f"/>
+      </g>
+    </g>
+    <g id="pair"><use href="#bird"/><use href="#bird" transform="rotate(45)"/></g>
+  </defs>
+  <use href="#pair"/><use href="#pair" transform="rotate(90)"/>
+  <use href="#pair" transform="rotate(180)"/><use href="#pair" transform="rotate(270)"/>
+</svg>

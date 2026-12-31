@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 971 145" fill-rule="evenodd">
+  <title>Happy New Year</title>
+  <defs>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="18" x2="6" y2="119">
+      <stop stop-color="#ffda71"/>
+      <stop offset=".27" stop-color="#fff09e"/>
+      <stop offset=".59" stop-color="#ffd566"/>
+      <stop offset=".87" stop-color="#e7a73c"/>
+      <stop offset="1" stop-color="#ffe785"/>
+    </linearGradient>
+    <filter id="leaf" x="-3%" y="-5%" width="106%" height="110%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".23 .42" numOctaves="3" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.3" xChannelSelector="G" yChannelSelector="B" result="ink"/>
+      <feColorMatrix in="grain" values="2 0 0 0 -0.5  2 0 0 0 -0.5  2 0 0 0 -0.5  0 0 0 0 1"/>
+      <feComposite in2="ink" operator="in"/>
+      <feBlend in2="ink" mode="overlay"/>
+    </filter>
+    <path id="a" d="M0 75C4 62 29 40 40 53L44 50Q53 49 49 57Q23 91 63 60Q63 67 43 81Q26 92 27 74Q-2 101 0 75ZM11 76Q21 73 35 57Q23 56 11 76Z"/>
+    <path id="p" d="M-4 68Q12 56 17 46Q23 42 26 52L21 62Q45 41 49 55C55 68 23 94 12 83Q8 93 -5 111Q-16 122 -13 108L10 64Q-2 74 -4 68ZM16 78Q36 74 40 56Q21 66 16 78Z"/>
+    <path id="e" d="M10 72Q4 91 46 59Q46 66 22 81C-23 103 9 39 29 51Q45 60 10 72ZM13 67Q23 63 25 56Q18 59 13 67Z"/>
+  </defs>
+  <g fill="url(#gold)" filter="url(#leaf)">
+    <!-- Happy -->
+    <path d="M92 65C94 39 159 5 171 20C183 35 114 95 119 119Q114 131 104 118Q99 107 120 79L157 31Q119 46 104 65Q93 76 92 65Z"/>
+    <path d="M110 69C143 60 173 50 223 49Q244 51 207 55Q160 60 122 76Q110 78 110 69Z"/>
+    <path d="M165 92C169 74 219 10 230 17Q239 22 226 33Q204 54 179 93C173 106 159 104 165 92Z"/>
+    <use href="#a" x="194" y="2"/>
+    <use href="#p" x="242"/>
+    <use href="#p" x="290" y="-2"/>
+    <path d="M337 68Q344 46 357 47Q365 48 357 59Q335 92 376 54Q392 39 391 55Q383 77 365 99
+      C344 126 300 130 312 112C322 97 358 92 400 98C472 111 519 79 585 96Q609 102 621 119
+      C568 67 461 130 396 103C361 97 329 103 318 114Q336 121 355 98L372 72Q333 102 337 68Z"/>
+    <!-- New -->
+    <path d="M414 52Q419 39 454 23Q465 19 464 31Q432 77 425 93Q408 106 414 86L444 36Q434 39 414 52Z"/>
+    <path d="M452 28Q463 10 465 42L464 75C475 54 499 8 517 16Q524 22 510 30C488 51 477 65 463 93Q450 108 450 80Z"/>
+    <use href="#e" x="489" y="-2"/>
+    <path d="M532 56Q540 44 548 50Q551 54 541 74L566 52Q576 44 577 56L573 74Q592 61 594 48Q600 34 607 47
+      Q612 57 624 49Q618 65 602 57Q561 103 562 74L564 64Q518 110 532 56Z"/>
+    <!-- Year -->
+    <path d="M628 46C638 26 659 9 662 29Q658 61 670 62Q679 66 691 43C670 78 644 86 646 39Q634 50 628 46Z"/>
+    <path d="M705 22Q717 8 723 23C710 40 690 55 675 77Q644 113 657 115Q683 120 723 89
+      Q684 129 652 127C616 122 660 77 688 46Z"/>
+    <use href="#e" x="695" y="2"/>
+    <use href="#a" x="736" y="1"/>
+    <path d="M784 66Q796 57 801 47Q808 43 811 54L806 64Q835 39 839 54Q830 79 845 76Q861 75 886 51
+      Q852 99 829 85Q816 77 825 61Q797 79 795 87Q787 91 784 81L791 65Z"/>
+    <path d="M102 119Q100 101 139 57Q106 100 102 119ZM114 126Q118 108 147 74Q125 102 114 126ZM636 118Q631 102 664 70Q635 103 636 118ZM653 130Q685 129 712 101Q684 132 653 130ZM849 85Q865 82 883 61Q868 84 849 85Z"/>
+  </g>
+</svg>

@@ -1,0 +1,522 @@
+.inside {
+  background: #b97862;
+}
+
+.paper-landscape,
+.paper-clouds,
+.paper-wing {
+  position: absolute;
+  inset: 0;
+}
+.paper-landscape {
+  overflow: hidden;
+  background: linear-gradient(#e5ad9c, #f2c8a9 43%, #ab7771 67%, #845148);
+}
+.paper-sky {
+  position: absolute;
+  inset: -5% -3% calc(100% - var(--ground-origin) - 7svh);
+  background: url("../images/garden/day-sky.webp") center 78% / cover no-repeat;
+}
+.paper-cloud {
+  --cloud-facing: 1;
+  position: absolute;
+  display: block;
+  width: min(43vw, 720px);
+  height: auto;
+  /* Fade the small images individually, without a full-screen opacity layer. */
+  opacity: calc(0.88 * var(--cloud-light, 1));
+  transform: scaleX(var(--cloud-facing));
+  animation: cloud-drift var(--cloud-time, 26s) ease-in-out var(--cloud-phase, 0s) infinite alternate;
+}
+.paper-cloud--left {
+  top: -1%;
+  left: -10%;
+  --cloud-phase: -11s;
+}
+.paper-cloud--middle {
+  top: 18%;
+  left: 36%;
+  width: min(23vw, 390px);
+  opacity: calc(0.61 * var(--cloud-light, 1));
+  --cloud-time: 39s;
+  --cloud-phase: -27s;
+}
+.paper-cloud--right {
+  top: -5%;
+  right: -11%;
+  width: min(48vw, 770px);
+  --cloud-facing: -1;
+  --cloud-time: 32s;
+  --cloud-phase: -19s;
+}
+@keyframes cloud-drift {
+  from {
+    transform: translate3d(-2vw, 0, 0) scaleX(var(--cloud-facing));
+  }
+  to {
+    transform: translate3d(4vw, -0.9svh, 0) scaleX(var(--cloud-facing));
+  }
+}
+
+.paper-floor {
+  position: absolute;
+  inset: var(--ground-origin) 0 0;
+  overflow: hidden;
+  background: #958443;
+}
+.garden-ground {
+  position: absolute;
+  inset: 0;
+}
+.paper-floor > img {
+  width: var(--path-width);
+}
+.garden-surface > div {
+  position: absolute;
+  left: 50%;
+  overflow: hidden;
+  transform-origin: 0 0;
+}
+.garden-surface canvas {
+  display: block;
+}
+.garden-surface > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.paper-floor::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#958443 4%, #af83443d 10%, transparent 25%),
+    radial-gradient(ellipse 82% 94% at 54% 13%, transparent 38%, #3b190b57);
+  content: "";
+}
+.paper-orchard {
+  position: absolute;
+  bottom: calc(100% - var(--ground-origin));
+  width: 100%;
+  height: min(13svh, 23vw);
+  background:
+    url("../images/garden/orchard.webp") center bottom / auto 100% repeat-x,
+    url("../images/garden/orchard.webp") 6% bottom / auto 77% repeat-x;
+  mask-image: linear-gradient(#000 92%, transparent);
+  transform-origin: center bottom;
+}
+.paper-wing {
+  --wing-height: min(96svh, 87vw, 1150px);
+  --wing-edge: calc(var(--aisle-side) + 0.75 * var(--zodiac-size));
+}
+.paper-wing:nth-child(even) {
+  --tree-cycle: 7.1s;
+  --wing-delay: -1.9s;
+}
+.paper-wing:not(.paper-wing--flowerbed)::before,
+.paper-wing:not(.paper-wing--flowerbed)::after {
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--paper-feet) - 0.008 * var(--wing-height));
+  width: calc(0.34 * var(--wing-height));
+  height: calc(0.06 * var(--wing-height));
+  background: radial-gradient(ellipse, #36150eb5, #44202e49 42%, transparent 70%);
+  transform: translate(-50%, -50%);
+  content: "";
+}
+.paper-wing:not(.paper-wing--flowerbed)::before {
+  left: calc(50% - var(--wing-edge) - var(--wing-height) * var(--left-shadow-offset, 0.08));
+}
+.paper-wing:not(.paper-wing--flowerbed)::after {
+  left: calc(50% + var(--wing-edge) + var(--wing-height) * var(--right-shadow-offset, 0.08));
+}
+.paper-wing:has(> .paper-prop--pole.paper-prop--left) {
+  --left-shadow-offset: 0.16;
+}
+.paper-wing:has(> .paper-prop--pole.paper-prop--right) {
+  --right-shadow-offset: 0.16;
+}
+.paper-prop {
+  --facing: 1;
+  --plant-scale: 1;
+  position: absolute;
+  top: var(--paper-feet);
+  display: block;
+  width: auto;
+  height: var(--wing-height);
+  max-width: none;
+  transform: translate(-50%, -100%) scaleX(var(--facing)) scale(var(--plant-scale));
+  transform-origin: center bottom;
+}
+.paper-prop--left {
+  left: calc(50% - var(--wing-edge));
+}
+.paper-prop--right {
+  left: calc(50% + var(--wing-edge));
+  --facing: -1;
+  --prop-delay: -4.3s;
+}
+.paper-prop--plant {
+  --breeze: 0.82deg;
+  animation: garden-breeze var(--plant-cycle, var(--tree-cycle, 8.6s)) ease-in-out
+    calc(var(--wing-delay, 0s) + var(--prop-delay, -1.2s)) infinite alternate;
+}
+.paper-wing--foreground {
+  --wing-height: min(111svh, 99vw);
+}
+.paper-wing--foreground .paper-prop--right {
+  --plant-scale: 0.94;
+}
+.paper-wing--orchard .paper-prop--right {
+  --plant-scale: 1.12;
+}
+.paper-wing--lantern {
+  --wing-height: min(88svh, 81vw);
+}
+.paper-wing--stage {
+  --wing-height: min(90svh, 85vw);
+}
+.paper-wing--pavilion-grove {
+  --wing-height: min(85svh, 74vw);
+}
+.paper-prop--pole {
+  height: calc(var(--wing-height) * 0.76);
+}
+.paper-prop--low.paper-prop--plant {
+  --breeze: 3.1deg;
+  --plant-cycle: 5.4s;
+  height: calc(var(--wing-height) * 0.29);
+}
+.paper-prop--low.paper-prop--left {
+  left: calc(50% - var(--wing-edge) + 6vw);
+}
+.paper-prop--low.paper-prop--right {
+  left: calc(50% + var(--wing-edge) - 6vw);
+}
+
+.paper-wing--flowerbed {
+  --bed-height: min(20svh, 18vw, 225px);
+  --wing-edge: calc(var(--path-width) * 0.55 + var(--bed-height) * 1.54);
+}
+.paper-wing--flowerbed-outer {
+  --bed-height: min(24svh, 22vw, 282px);
+  --wing-edge: calc(var(--path-width) * 0.72 + var(--bed-height) * 1.5);
+}
+.paper-wing--flowerbed-inner {
+  --bed-height: min(14svh, 15vw, 161px);
+}
+.paper-wing--flowerbed-stage {
+  --wing-edge: calc(0.68 * var(--terrace-width));
+}
+.paper-wing--flowerbed::before,
+.paper-wing--flowerbed::after {
+  --breeze: 1.65deg;
+  --facing: 1;
+  --plant-scale: 1;
+  position: absolute;
+  top: var(--paper-feet);
+  left: calc(50% - var(--wing-edge));
+  height: var(--bed-height);
+  aspect-ratio: 3 / 1;
+  background: url("../images/garden/flower-bed.webp") center bottom / contain no-repeat;
+  transform: translate(-50%, -100%) scaleX(var(--facing)) scale(var(--plant-scale));
+  transform-origin: center bottom;
+  animation: garden-breeze 6.4s ease-in-out var(--wing-delay, -0.8s) infinite alternate;
+  content: "";
+}
+.paper-wing--flowerbed::after {
+  --facing: -1;
+  --plant-scale: 0.86;
+  left: calc(50% + var(--wing-edge));
+  animation-delay: calc(var(--wing-delay, 0s) - 3.8s);
+  animation-duration: 7.3s;
+}
+
+.paper-wing--grass {
+  --bed-height: min(11svh, 14vw);
+  --wing-edge: calc(0.48 * var(--path-width) + 0.94 * var(--bed-height));
+}
+.paper-wing--grass::before,
+.paper-wing--grass::after {
+  aspect-ratio: 2;
+  background-image: url("../images/garden/spring-grass.webp");
+}
+.paper-wing--grass:nth-child(odd)::before {
+  --plant-scale: 0.72;
+}
+.paper-wing--grass:nth-child(even)::after {
+  --plant-scale: 0.66;
+}
+
+@keyframes garden-breeze {
+  from {
+    transform: translate(-50%, -100%) skewX(calc(-1 * var(--breeze))) scaleX(var(--facing)) scale(var(--plant-scale));
+  }
+  to {
+    transform: translate(-50%, -100%) skewX(var(--breeze)) scaleX(var(--facing)) scale(var(--plant-scale));
+  }
+}
+
+.garden-petals {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.garden-petals span {
+  position: absolute;
+  top: -5svh;
+  left: var(--petal-x);
+  width: var(--petal-size, 9px);
+  height: calc(var(--petal-size, 9px) * 1.28);
+  border-radius: 68% 45% 63% 35% / 60% 44% 74% 41%;
+  background: linear-gradient(145deg, #ffe8d4, #f7abc1 55%, #b95078);
+  box-shadow: 0 1px 3px #692d4138;
+  animation: petal-fall var(--petal-time, 16s) linear var(--petal-delay) infinite;
+}
+.garden-petals span:nth-child(1) {
+  --petal-x: 13%;
+  --petal-delay: -6s;
+  --petal-time: 17s;
+}
+.garden-petals span:nth-child(2) {
+  --petal-x: 24%;
+  --petal-delay: -15s;
+  --petal-time: 23s;
+  --petal-size: 13px;
+}
+.garden-petals span:nth-child(3) {
+  --petal-x: 36%;
+  --petal-delay: -9s;
+  --petal-time: 18s;
+  --petal-size: 6px;
+}
+.garden-petals span:nth-child(4) {
+  --petal-x: 45%;
+  --petal-delay: -4s;
+  --petal-time: 20s;
+  --petal-size: 7px;
+}
+.garden-petals span:nth-child(5) {
+  --petal-x: 59%;
+  --petal-delay: -12s;
+  --petal-time: 24s;
+}
+.garden-petals span:nth-child(6) {
+  --petal-x: 73%;
+  --petal-delay: -8s;
+  --petal-time: 19s;
+  --petal-size: 12px;
+}
+.garden-petals span:nth-child(7) {
+  --petal-x: 85%;
+  --petal-delay: -18s;
+  --petal-time: 23s;
+  --petal-size: 8px;
+}
+.garden-petals span:nth-child(8) {
+  --petal-x: 94%;
+  --petal-delay: -5s;
+  --petal-time: 14s;
+  --petal-size: 15px;
+}
+.garden-petals span:nth-child(9) {
+  --petal-x: 6%;
+  --petal-delay: -18s;
+  --petal-time: 26s;
+  --petal-size: 6px;
+}
+.garden-petals span:nth-child(10) {
+  --petal-x: 33%;
+  --petal-delay: -7s;
+  --petal-time: 19s;
+  --petal-size: 8px;
+}
+.garden-petals span:nth-child(11) {
+  --petal-x: 53%;
+  --petal-delay: -16s;
+  --petal-time: 21s;
+  --petal-size: 7px;
+}
+.garden-petals span:nth-child(12) {
+  --petal-x: 79%;
+  --petal-delay: -10s;
+  --petal-time: 25s;
+  --petal-size: 10px;
+}
+.garden-petals span:nth-child(3n) {
+  background: linear-gradient(145deg, #fff1c7, #f7c776 58%, #ce8542);
+}
+.garden-petals span:nth-child(n + 9) {
+  opacity: 0.85;
+}
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-18deg) scaleX(0.8);
+  }
+  32% {
+    transform: translate3d(4vw, 35svh, 0) rotate(77deg) scaleX(0.4);
+  }
+  65% {
+    transform: translate3d(-2vw, 73svh, 0) rotate(175deg) scaleX(0.82);
+  }
+  100% {
+    transform: translate3d(7vw, 115svh, 0) rotate(251deg) scaleX(0.57);
+  }
+}
+
+.stage-pavilion {
+  position: absolute;
+  top: calc(var(--stage-feet) + 1.8svh);
+  left: 50%;
+  width: calc(var(--terrace-width) * 1.025);
+  isolation: isolate;
+  transform: translate(-50%, -100%);
+}
+.stage-pavilion > img:first-child {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(3px 8px 5px #48112785);
+}
+.ceremony-greeting {
+  position: absolute;
+  top: 69%;
+  left: 50.6%;
+  width: 45%;
+  height: auto;
+  mix-blend-mode: lighten;
+  pointer-events: none;
+  transform: translate3d(-50%, -50%, 0);
+}
+/* Keep the wall blend and envelope preview separate from the one-time reveal. */
+.greeting-content {
+  opacity: 0;
+}
+.is-new-year .greeting-content,
+.is-celebrating .greeting-content {
+  opacity: 1;
+}
+.is-celebrating .greeting-content {
+  mask-image: radial-gradient(ellipse, black 48%, transparent 70%);
+  mask-position: center;
+  mask-size: 170% 170%;
+  mask-repeat: no-repeat;
+  animation: reveal-greeting 0.85s cubic-bezier(0.19, 0.75, 0.25, 1) both;
+}
+@keyframes reveal-greeting {
+  from {
+    opacity: 0;
+    mask-size: 4% 80%;
+  }
+  to {
+    opacity: 1;
+    mask-size: 170% 170%;
+  }
+}
+.is-celebrating .pavilion-lights::after {
+  position: absolute;
+  inset: 52% 18% 10%;
+  background: radial-gradient(ellipse, #ffbc4c91, transparent 70%);
+  animation: wall-light 0.88s ease-out both;
+  content: "";
+}
+@keyframes wall-light {
+  from {
+    opacity: 0;
+    transform: translateX(33%) scale(0.3);
+  }
+  32% {
+    opacity: 0.88;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-6%) scale(1.15);
+  }
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .paper-sky {
+    background-position: 65% bottom;
+  }
+  .paper-cloud--left {
+    top: 4%;
+    left: -29%;
+    width: 70%;
+  }
+  .paper-cloud--middle {
+    top: 19%;
+    left: 30%;
+    width: 45%;
+  }
+  .paper-cloud--right {
+    top: -1%;
+    right: -32%;
+    width: 76%;
+  }
+  .paper-wing {
+    --wing-height: min(62svh, 120vw);
+    --wing-edge: 92vw;
+  }
+  .paper-wing--foreground {
+    --wing-height: min(72svh, 135vw);
+    --wing-edge: 101vw;
+  }
+  .paper-wing--pavilion-grove {
+    --wing-height: min(59svh, 114vw);
+    --wing-edge: 81vw;
+  }
+  .paper-wing--flowerbed {
+    --wing-edge: 56vw;
+    --bed-height: min(15svh, 21vw);
+  }
+  .paper-wing--flowerbed-outer {
+    --wing-edge: 67vw;
+    --bed-height: 25vw;
+  }
+  .paper-wing--flowerbed-inner {
+    --wing-edge: 49vw;
+    --bed-height: 16vw;
+  }
+  .paper-wing--flowerbed-stage {
+    --wing-edge: 72vw;
+  }
+  .paper-wing--grass {
+    --wing-edge: 33vw;
+    --bed-height: 12vw;
+  }
+  .garden-petals span:nth-child(n + 10) {
+    display: none;
+  }
+  .stage-pavilion {
+    width: min(100vw, 84svh);
+  }
+  .ceremony-greeting {
+    top: 71%;
+    width: 46%;
+    left: 50%;
+  }
+}
+
+@media (max-width: 700px) and (max-aspect-ratio: 4/5) {
+  .stage-pavilion {
+    width: 110vw;
+    top: calc(var(--stage-feet) + 3.5vw);
+  }
+  .ceremony-greeting {
+    top: 69%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-cloud,
+  .paper-prop--plant,
+  .paper-wing--flowerbed::before,
+  .paper-wing--flowerbed::after {
+    animation: none;
+  }
+  .garden-petals {
+    display: none;
+  }
+}

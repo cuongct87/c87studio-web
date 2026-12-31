@@ -1,0 +1,122 @@
+.sunset,
+.night-sky,
+.fireworks {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: calc(var(--ground-origin) + 12%);
+}
+.sunset,
+.night-sky,
+.garden-shade,
+.moon,
+.pavilion-lights {
+  opacity: 0;
+}
+/* Retire the daylight layers once the night sky is opaque. */
+.inside.arrived :is(.paper-sky, .sunset, .sun) {
+  display: none;
+}
+.sunset {
+  background:
+    radial-gradient(ellipse at 28% 72%, #ffbe4b, transparent 48%), linear-gradient(#552063, #e53a29 54%, #ff9731);
+}
+.night-sky {
+  background: #151440 url("../images/garden/night-sky.webp") center bottom / cover;
+}
+.sun,
+.moon {
+  position: absolute;
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+.sun {
+  top: 21%;
+  left: 35%;
+  width: min(11svh, 14vw);
+  background: linear-gradient(#fffde6, #ffdc78);
+  box-shadow:
+    0 0 2vmin #ffed90,
+    0 0 7vmin 4vmin #ffda729c,
+    0 0 20vmin 8vmin #ff9e5840;
+  transform: translate3d(-50%, -50%, 0);
+}
+.moon {
+  top: 12%;
+  left: 50%;
+  width: min(9svh, 14vw);
+  background:
+    radial-gradient(ellipse at 32% 43%, #fffef6 12%, #fffbdd96 64%, #ffe3a0),
+    url("../images/garden/day-sky.webp") 45% bottom / auto 120%;
+  box-shadow:
+    inset -1px -2px 3px #ffeab5,
+    0 0 1.4vmin #fff9df9c,
+    0 0 6vmin 2vmin #ffdc9f54,
+    0 0 14vmin 6vmin #ffdc9f20;
+  transform: translate3d(calc(-50% + 8vw), calc(-50% + 40svh), 0);
+}
+.garden-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(transparent 20%, #13133780 38%, #0a0928cc 53%, transparent 76%),
+    radial-gradient(ellipse 43% 26% at 50% var(--pool, 78%), #f5905624, #2913409e 65%, #040929c7 100%) center bottom /
+      100% 100% no-repeat;
+  mask-image: linear-gradient(transparent 20%, #000 48%);
+}
+.paper-prop,
+.paper-wing--flowerbed::before,
+.paper-wing--flowerbed::after {
+  filter: var(--foliage-tint, brightness(1)) drop-shadow(1px 4px 3px #39172b70);
+}
+.paper-prop--pole {
+  filter: drop-shadow(1px 4px 2px #47132665);
+}
+.pavilion-lights {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 7% 51%, #fff6af 0%, #ff8f23b3 3%, transparent 6.6%),
+    radial-gradient(circle at 93% 51%, #fff6af 0%, #ff8f23b3 3%, transparent 6.6%),
+    radial-gradient(ellipse 30% 34% at 50% 70%, #ee580d44, transparent);
+  mix-blend-mode: screen;
+}
+@media (max-aspect-ratio: 4/5) {
+  .garden-ground {
+    --pool: var(--paper-feet);
+  }
+}
+@media (max-width: 700px), (max-width: 1024px) and (max-height: 540px) {
+  /* The camera already moves every row. Reserve individual swaying
+     layers for the trees and flowers that frame the final scene. */
+  .paper-wing:not(.paper-wing--pavilion-grove, .paper-wing--stage) .paper-prop--plant,
+  .paper-wing--flowerbed:not(.paper-wing--flowerbed-stage)::before,
+  .paper-wing--flowerbed:not(.paper-wing--flowerbed-stage)::after {
+    animation: none;
+  }
+  .paper-prop,
+  .paper-wing--flowerbed::before,
+  .paper-wing--flowerbed::after {
+    filter: var(--foliage-tint, none);
+  }
+  .zodiac-art {
+    filter: none;
+  }
+  .garden-petals span:nth-child(n + 9) {
+    display: none;
+  }
+}
+
+/* Keep the garden ready behind the doors and freeze its ambient motion
+   under a dialog. The fireworks and the dialog have independent clocks. */
+.waiting-for-gate,
+body:has(> .envelope-dialog[open]) .inside {
+  --garden-play: paused;
+}
+.inside :is(.paper-cloud, .garden-petals span, .paper-prop--plant, .orb-birds, .orb-teeth, .hearth, .glint),
+.inside .paper-wing--flowerbed::before,
+.inside .paper-wing--flowerbed::after,
+.inside .hearth::before,
+.inside .hearth::after {
+  animation-play-state: var(--garden-play, running);
+}

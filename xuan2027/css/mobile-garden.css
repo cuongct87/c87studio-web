@@ -1,0 +1,103 @@
+/* A pair of sliding panels is enough for the transition. Enlarging their
+   parent to 185% also enlarged all of its backing layers on Retina screens. */
+.gate.mobile-opening.is-opening {
+  animation: conceal var(--slide-time) step-end var(--turn-time) both;
+}
+.mobile-opening :is(.gate-petals, .gate-cloud) {
+  display: none;
+}
+.mobile-scene .paper-sky {
+  background-image: url("../images/mobile/day-sky.webp");
+}
+.mobile-scene .night-sky {
+  background-image: url("../images/mobile/night-sky.webp");
+}
+.mobile-scene .moon {
+  background-image: radial-gradient(circle at 32% 43%, #fffef6, #ffe3a0);
+}
+.mobile-scene .paper-orchard {
+  background-image: url("../images/mobile/orchard.webp"), url("../images/mobile/orchard.webp");
+  mask-image: none;
+}
+.mobile-scene .ceremony-animal span {
+  background-image: url("../images/mobile/trao-an.webp");
+}
+.mobile-scene .greeting-en::before {
+  background-image: url("../images/mobile/loi-chuc-2027.webp");
+}
+.mobile-scene :is(.packet-body, .packet-lid) {
+  background-image: url("../images/mobile/li-xi.webp");
+}
+.mobile-scene .stage-pavilion > img:first-child,
+.mobile-scene :is(.dais, .ceremony-animal) {
+  filter: none;
+}
+.mobile-scene .pavilion-lights,
+.mobile-scene .gold-trail {
+  mix-blend-mode: normal;
+}
+.mobile-scene .garden-shade {
+  inset: calc(var(--ground-origin) - 25%) 0 0;
+  mask-image: linear-gradient(transparent, black 32%);
+  background:
+    linear-gradient(transparent, #08092596 30%, transparent 57%),
+    radial-gradient(ellipse 45% 41% at 50% 71%, #f5905624, #1d113899 65%, #040929da);
+}
+.mobile-scene .garden-petals span:nth-child(n + 5) {
+  display: none;
+}
+.mobile-verges {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* Don't ask WebKit to composite a second moving scene behind opaque doors. */
+.mobile-scene.unlocking {
+  display: none;
+}
+.mobile-scene.waiting-for-gate {
+  visibility: hidden;
+}
+.mobile-scene:not(.at-dusk) :is(.night-sky, .moon, .sunset, .garden-shade, .fireworks) {
+  display: none;
+}
+
+/* Recovery after a terminated navigation. Keep the actual interactive
+   stage, with a still path in place of the camera and particle effects. */
+.direct-entry .scene-plane {
+  transform: translateY(8.5%);
+}
+.direct-entry .stage {
+  transform: scale(0.805);
+  transform-origin: 50% var(--ground-origin);
+}
+.direct-entry :is(.night-sky, .moon, .garden-shade, .pavilion-lights) {
+  opacity: 1;
+}
+.direct-entry .moon {
+  transform: translate(-50%, -50%);
+}
+.direct-entry .paper-floor,
+.paper-floor.static-floor {
+  background: #754932 url("../images/mobile/garden-floor.webp") center / 220px;
+}
+.direct-entry .garden-surface,
+.static-floor .garden-surface {
+  position: absolute;
+  inset: 0;
+  background: url("../images/mobile/sandstone-pavers.webp") center / 170px;
+  clip-path: polygon(49% 0, 51% 0, 86% 100%, 14% 100%);
+}
+.direct-entry .paper-orchard {
+  transform: translateY(38%);
+}
+.direct-entry :is(.orb-teeth, .orb-birds, .packet, .paper-cloud) {
+  animation: none;
+}
+@media (max-aspect-ratio: 4/5) {
+  .direct-entry .scene-plane {
+    transform: translateY(5%);
+  }
+}

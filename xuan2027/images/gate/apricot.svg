@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-54 -54 108 108">
+  <defs>
+    <linearGradient id="silk" x2=".7" y2=".8">
+      <stop stop-color="#ffb01b"/><stop offset=".32" stop-color="#fff891"/>
+      <stop offset=".56" stop-color="#ffdc2a"/><stop offset=".76" stop-color="#ffbd0d"/><stop offset="1" stop-color="#e65e00"/>
+    </linearGradient>
+    <radialGradient id="center">
+      <stop stop-color="#af2602"/><stop offset=".65" stop-color="#fa8b00"/><stop offset="1" stop-color="#ffbd0500"/>
+    </radialGradient>
+    <g id="petal">
+      <path d="M0 0C-38 -22 -18 -59 0 -49 21 -57 29 -21 0 0Z" fill="url(#silk)" stroke="#fff580" stroke-width="1.2"/>
+      <path d="M-14 -37Q-16 -26 -4 -9Q-19 -23 -14 -37M6 -47Q17 -43 15 -33Q16 -44 6 -47Z" fill="#fffdb7"/>
+    </g>
+    <g id="pollen" stroke="#b83805" stroke-width=".9">
+      <path fill="none" d="M0 -2Q-2 -13 0 -25M0 0Q-3 -13 -6 -18M1 0Q1 -10 6 -21"/>
+      <g fill="#ac3004"><circle cy="-25" r="1.8"/><circle cx="-6" cy="-18" r="1.6"/><circle cx="6" cy="-21" r="1.45"/></g>
+    </g>
+    <g id="bloom">
+      <use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/>
+      <use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/>
+      <circle r="32" fill="url(#center)"/>
+      <use href="#pollen"/><use href="#pollen" transform="rotate(45)"/><use href="#pollen" transform="rotate(90)"/>
+      <use href="#pollen" transform="rotate(135)"/><use href="#pollen" transform="rotate(180)"/><use href="#pollen" transform="rotate(225)"/>
+      <use href="#pollen" transform="rotate(270)"/><use href="#pollen" transform="rotate(315)"/>
+      <circle r="5" fill="url(#silk)"/>
+    </g>
+  </defs>
+  <use href="#bloom"/>
+</svg>

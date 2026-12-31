@@ -1,0 +1,233 @@
+.festival-controls {
+  position: fixed;
+  z-index: 4;
+  top: max(env(safe-area-inset-top, 0px) + 6px, clamp(14px, 3.2vmin, 42px));
+  right: max(env(safe-area-inset-right, 0px) + 6px, clamp(14px, 3.2vmin, 42px));
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  font-size: clamp(15px, 1.66vmin, 20px);
+  filter: drop-shadow(0 0.22em 0.28em #0e0009ab) drop-shadow(0 0 0.06em #460c05);
+  transition: opacity 0.32s ease;
+}
+.festival-controls[hidden] {
+  display: none;
+}
+body:has(.gate:not([hidden])) .festival-controls {
+  visibility: hidden;
+  opacity: 0;
+}
+.language-switch {
+  position: relative;
+  display: flex;
+  width: clamp(108px, 12vmin, 144px);
+  aspect-ratio: 224 / 58;
+  background: url("../images/language.svg") top / 100% 200% no-repeat;
+}
+.sound-switch {
+  position: relative;
+  width: 2.12em;
+  aspect-ratio: 1;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  font-size: inherit;
+  background: url("../images/sound.svg") center top / 100% 200% no-repeat;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    filter 0.18s,
+    transform 0.18s;
+}
+.sound-switch::before {
+  content: "";
+  position: absolute;
+  inset: -7px -5px;
+}
+.sound-switch[aria-pressed="false"] {
+  background-position: center bottom;
+}
+.sound-switch:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.sound-switch:active {
+  transform: scale(0.94);
+}
+.language-switch::before {
+  content: "";
+  position: absolute;
+  inset: 0 50% 0 0;
+  background: url("../images/language.svg") left bottom / 200% 200% no-repeat;
+  filter: drop-shadow(0 0 0.14em #ffb02a88);
+  transition: transform 0.26s cubic-bezier(0.25, 0.75, 0.24, 1);
+}
+html:lang(vi) .language-switch::before {
+  transform: translateX(100%);
+}
+.language-switch button {
+  position: relative;
+  flex: 1;
+  padding: 0;
+  border: none;
+  border-radius: 0.45em;
+  color: #ffe293;
+  background: transparent;
+  font:
+    bold 1em/1 "Times New Roman",
+    serif;
+  text-shadow: 0 1px 1px #550408;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.22s,
+    text-shadow 0.22s;
+}
+.language-switch button::before {
+  content: "";
+  position: absolute;
+  inset: -8px 0;
+}
+.language-switch button[aria-pressed="true"] {
+  color: #821609;
+  text-shadow: 0 1px #fff3d1;
+}
+.language-switch button:focus-visible,
+.sound-switch:focus-visible {
+  outline: 2px solid #ffea94;
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .sound-switch:enabled:hover {
+    filter: brightness(1.16);
+  }
+  .language-switch button[aria-pressed="false"]:hover {
+    color: #fff9d7;
+    text-shadow: 0 0 0.45em #ffb537;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .festival-controls,
+  .sound-switch,
+  .language-switch::before,
+  .language-switch button {
+    transition: none;
+  }
+}
+
+html:lang(en) .seal-greeting {
+  --tracking: 0.19em;
+}
+html:lang(en) .gate-right .seal-greeting {
+  --tracking: 0.49em;
+}
+html:lang(en) .seal-title {
+  aspect-ratio: 360 / 122;
+}
+@media (aspect-ratio > 16/25) {
+  html:lang(en) .seal-title {
+    width: 114%;
+  }
+}
+@media (max-width: 400px), (max-height: 480px) and (orientation: landscape) {
+  html:lang(en) .seal-greeting {
+    --tracking: 0.12em;
+  }
+  html:lang(en) .gate-right .seal-greeting {
+    --tracking: 0.39em;
+  }
+}
+@media (1/2 < aspect-ratio <= 16/25) and (max-width: 400px) {
+  html:lang(en) .seal-greeting {
+    font-size: max(9px, 2.5vw);
+  }
+}
+.ceremony-greeting {
+  container-type: inline-size;
+}
+.ceremony-greeting img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+html:lang(en) .ceremony-greeting img,
+html:lang(vi) .greeting-en {
+  display: none;
+}
+.greeting-en {
+  position: relative;
+  aspect-ratio: 971 / 321;
+  text-align: center;
+}
+.greeting-en::after {
+  content: "";
+  position: absolute;
+  inset: 0 2.3% auto;
+  aspect-ratio: 971 / 145;
+  background: url("../images/garden/happy-new-year.svg") center / contain no-repeat;
+}
+/* The year and the two gold side strokes come from the same artwork in both languages. */
+.greeting-en::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../images/garden/loi-chuc-2027.webp?v=2") center / contain no-repeat;
+  clip-path: polygon(
+    12% 85%,
+    24% 85%,
+    24% 36%,
+    40% 36%,
+    40% 43%,
+    51% 43%,
+    51% 38%,
+    74% 38%,
+    74% 85%,
+    88% 85%,
+    88% 94%,
+    73% 94%,
+    73% 83%,
+    64% 83%,
+    62% 85%,
+    62% 82%,
+    40% 82%,
+    40% 80%,
+    34% 80%,
+    27% 84%,
+    27% 94%,
+    12% 94%
+  );
+}
+.greeting-en span {
+  position: absolute;
+  inset: 83% 0 auto;
+  color: #ffe590;
+  font: 600 3.62cqw/1 var(--serif);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+html:lang(vi) .packet-name {
+  font-size: 0.88em;
+  white-space: nowrap;
+}
+html:lang(en) .seal-title img[lang="vi"],
+html:lang(vi) .seal-title img[lang="en"] {
+  display: none;
+}
+@media (max-aspect-ratio: 4/5), (max-height: 560px) {
+  html:lang(vi) .packet-name {
+    font-size: 0.8em;
+  }
+}
+@media (max-height: 539px) and (aspect-ratio > 1/1) {
+  .envelope-dialog .festival-controls {
+    top: max(8px, env(safe-area-inset-top, 0px));
+    font-size: 14px;
+  }
+  .envelope-dialog .language-switch {
+    width: 96px;
+  }
+}
