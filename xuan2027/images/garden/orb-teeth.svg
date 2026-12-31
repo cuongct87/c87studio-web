@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200" fill="none">
+  <title>Vành răng cưa trống đồng</title>
+  <defs>
+    <path id="tooth" d="M-6.65-76L0-82.6L6.65-76" stroke="#ffe594" stroke-width="3.3"/>
+    <g id="sector">
+      <use href="#tooth" transform="rotate(-10)"/><use href="#tooth"/>
+      <use href="#tooth" transform="rotate(10)"/>
+    </g>
+    <g id="quarter">
+      <use href="#sector"/><use href="#sector" transform="rotate(30)"/>
+      <use href="#sector" transform="rotate(60)"/>
+    </g>
+  </defs>
+  <circle r="79.5" stroke="#842408" stroke-width="10"/>
+  <use href="#quarter"/><use href="#quarter" transform="rotate(90)"/>
+  <use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+</svg>

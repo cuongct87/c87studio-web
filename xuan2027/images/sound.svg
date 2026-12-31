@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 128">
+  <defs>
+    <linearGradient id="rim" x2=".28" y2="1">
+      <stop stop-color="#fff5ac"/><stop offset=".3" stop-color="#e89d3c"/>
+      <stop offset=".55" stop-color="#ad5319"/><stop offset=".82" stop-color="#ffdb72"/><stop offset="1" stop-color="#ad5819"/>
+    </linearGradient>
+    <radialGradient id="gold" cy=".32" r=".77">
+      <stop stop-color="#fffae3"/><stop offset=".64" stop-color="#ffe2ac"/><stop offset="1" stop-color="#e4a250"/>
+    </radialGradient>
+    <linearGradient id="silk" x2="0" y2="1">
+      <stop stop-color="#c02914"/><stop offset=".25" stop-color="#980d08"/>
+      <stop offset=".85" stop-color="#710204"/><stop offset="1" stop-color="#9f1904"/>
+    </linearGradient>
+    <path id="speaker" d="M15 25h7l9-8q2-1 2 1v28q0 2-2 1l-9-8h-7q-2 0-2-2V27q0-2 2-2Z"/>
+  </defs>
+  <circle cx="32" cy="32" r="29.5" stroke="url(#rim)" stroke-width="4" fill="url(#gold)"/>
+  <circle cx="32" cy="32" r="26.5" stroke="#b76724" stroke-width="1.4" fill="none"/>
+  <use href="#speaker" fill="#841509"/>
+  <path d="M39 25q6 7 0 14m6-20q11 13 0 26" stroke="#841509" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+  <g transform="translate(0 64)">
+    <circle cx="32" cy="32" r="29.5" stroke="url(#rim)" stroke-width="4" fill="url(#silk)"/>
+    <circle cx="32" cy="32" r="26.5" stroke="#ffe59c" stroke-width="1.2" fill="none"/>
+    <use href="#speaker" fill="#ffe193"/>
+    <path d="M39 26l11 12m0-12L39 38" stroke="#ffe193" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

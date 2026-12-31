@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 1200">
+  <defs>
+    <linearGradient id="peach" x2="1" y2="1">
+      <stop stop-color="#ffead4"/>
+      <stop offset=".64" stop-color="#f59e9c"/>
+      <stop offset="1" stop-color="#c44a60"/>
+    </linearGradient>
+    <linearGradient id="mai" x1="1" x2="0" y2="1">
+      <stop stop-color="#fff3a4"/>
+      <stop offset=".62" stop-color="#ffcc3a"/>
+      <stop offset="1" stop-color="#dc8013"/>
+    </linearGradient>
+    <g id="petal">
+      <path fill="#53240e" opacity=".26" d="M-9 3Q-6-7 7 3Q5 10-9 3"/>
+      <path d="M-7 2Q-6-6 0-5Q6-5 6-2L4-1Q10 0 5 4Q1 6-7 2"/>
+    </g>
+    <g id="sprinkle">
+      <use xlink:href="#petal" fill="url(#peach)" transform="rotate(18)"/>
+      <use xlink:href="#petal" fill="url(#mai)" transform="translate(17 12) rotate(-65) scale(.85)"/>
+      <use xlink:href="#petal" fill="url(#peach)" transform="translate(-33 -11) rotate(126) scale(.75)"/>
+      <use xlink:href="#petal" fill="url(#peach)" transform="translate(32 -31) rotate(-70) scale(.53)"/>
+    </g>
+  </defs>
+  <g fill="url(#mai)">
+    <use xlink:href="#sprinkle" transform="translate(360 81)"/>
+    <use xlink:href="#petal" transform="translate(499 125) rotate(116) scale(.85)"/>
+    <use xlink:href="#petal" transform="translate(767 263) rotate(-64)"/>
+    <use xlink:href="#sprinkle" transform="translate(837 157) rotate(-61)"/>
+    <use xlink:href="#petal" transform="translate(339 369) rotate(84)"/>
+    <use xlink:href="#petal" transform="translate(824 527) rotate(58) scale(.8)"/>
+    <use xlink:href="#sprinkle" transform="translate(306 587) rotate(160)"/>
+    <use xlink:href="#petal" transform="translate(718 711) rotate(15) scale(.65)"/>
+    <use xlink:href="#petal" transform="translate(411 917) rotate(-122)"/>
+    <use xlink:href="#sprinkle" transform="translate(897 869) rotate(-32) scale(.73)"/>
+    <use xlink:href="#petal" transform="translate(358 1133) rotate(50)"/>
+  </g>
+  <g fill="url(#peach)">
+    <use xlink:href="#petal" transform="translate(701 62) rotate(-50)"/>
+    <use xlink:href="#petal" transform="translate(395 242) rotate(17)"/>
+    <use xlink:href="#sprinkle" transform="translate(789 360) rotate(55) scale(.78)"/>
+    <use xlink:href="#petal" transform="translate(473 496) rotate(-40)"/>
+    <use xlink:href="#petal" transform="translate(432 524) rotate(-19) scale(.56)"/>
+    <use xlink:href="#petal" transform="translate(870 579) rotate(-104)"/>
+    <use xlink:href="#petal" transform="translate(815 639) rotate(31)"/>
+    <use xlink:href="#sprinkle" transform="translate(381 778) rotate(-160) scale(.78)"/>
+    <use xlink:href="#petal" transform="translate(638 921) rotate(35) scale(.72)"/>
+    <use xlink:href="#petal" transform="translate(310 1017) rotate(156)"/>
+    <use xlink:href="#sprinkle" transform="translate(808 1104) rotate(120) scale(.87)"/>
+    <use xlink:href="#petal" transform="translate(751 1166) rotate(72) scale(.67)"/>
+  </g>
+</svg>

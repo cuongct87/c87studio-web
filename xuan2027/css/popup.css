@@ -1,0 +1,480 @@
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../fonts/BeVietnamPro-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../fonts/BeVietnamPro-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../fonts/BeVietnamPro-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+.envelope-dialog {
+  --popup-font: "Be Vietnam Pro", system-ui, sans-serif;
+  font-family: var(--popup-font);
+  line-height: 1.35;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  --headroom: max(54px, 7svh, env(safe-area-inset-top) + 44px);
+  --footroom: max(8svh, env(safe-area-inset-bottom));
+  padding: var(--headroom) 0 var(--footroom);
+  overscroll-behavior: contain;
+  border: 0;
+  overflow: auto;
+  color: #750b02;
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.envelope-dialog[open] {
+  display: grid;
+  place-items: center;
+}
+.envelope-dialog::backdrop {
+  background: transparent;
+}
+.popup-shade {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: rgba(9, 3, 22, 0.59);
+}
+.envelope-dialog.is-closing .popup-panel {
+  pointer-events: none;
+}
+@keyframes reveal-garden {
+  to {
+    opacity: 0;
+  }
+}
+.envelopes button.has-popup-open .packet::before {
+  content: "";
+  position: absolute;
+  inset: 5% 8% 4%;
+  border-radius: 0.36em;
+  box-shadow:
+    0 0 0.14em 0.06em #ffdf72,
+    0 0 0.36em 0.09em #ff921b;
+}
+
+.popup-panel {
+  --ratio: 0.67;
+  --paper-top: 20.6cqw;
+  --paper-bottom: 4.4cqw;
+  --paper-side: 10.2cqw;
+  --rod-size: 2.45cqw;
+  --roof-height: 8.8cqw;
+  --heading-size: 6.15cqw;
+  --control-size: max(34px, 5.45cqw);
+  position: relative;
+  width: min(96vw, (100svh - var(--headroom) - var(--footroom)) / var(--ratio), 1260px);
+  aspect-ratio: 1 / var(--ratio);
+  margin: auto;
+  container-type: inline-size;
+  isolation: isolate;
+}
+/* Leave room for the stage and envelopes below the desktop popups. */
+@media (min-width: 720px) and (min-height: 540px) and (aspect-ratio > 1/1) {
+  .envelope-dialog {
+    --footroom: max(20svh, env(safe-area-inset-bottom));
+  }
+  #games {
+    --footroom: 12svh;
+  }
+  .games-panel {
+    width: min(91vw, 108svh, 1150px);
+  }
+}
+.popup-frame {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.scroll-silk {
+  position: absolute;
+  inset: calc(var(--roof-height) - 0.6cqw) 0 0;
+  border-radius: 7.5cqw;
+  background:
+    url("../images/garden/grain.webp") center / 240px,
+    radial-gradient(ellipse at center, #ab160d, #8b0204 68%, #600002);
+  background-blend-mode: soft-light, normal;
+  box-shadow:
+    inset 0 0 0 0.2cqw #ffb72b,
+    inset 0 0 0 0.56cqw #8c1303,
+    inset 0 0 0 0.7cqw #ffdd6d,
+    inset 0 0 2.5cqw 0.8cqw #450003,
+    0 0.45cqw 0.4cqw #24020a80,
+    0 2cqw 4cqw #10010abe;
+}
+/* Red and gold braiding on the curved edge. */
+.scroll-silk::before {
+  content: "";
+  position: absolute;
+  inset: 0.05cqw;
+  border-radius: inherit;
+  padding: 0.53cqw;
+  background: repeating-linear-gradient(
+    133deg,
+    #ad1300 0,
+    #ff3512 0.26cqw,
+    #ffd34a 0.29cqw,
+    #fff9b6 0.46cqw,
+    #f69e10 0.57cqw,
+    #931401 0.64cqw
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.scroll-silk::after {
+  content: "";
+  position: absolute;
+  inset: -0.9cqw 6cqw auto;
+  height: 1.7cqw;
+  background: linear-gradient(#580000, #930400 75%, #ffcc43 80%, #ffe989 88%, #a64302 94%, #6d0301);
+  box-shadow: 0 0.38cqw 0.32cqw #39000066;
+}
+.scroll-roof {
+  position: absolute;
+  inset: auto 6% calc(100% - var(--roof-height) - 0.45cqw);
+  aspect-ratio: 1200 / 136;
+  background: url("../images/scroll/roof.svg?v=2") center / contain no-repeat;
+  filter: drop-shadow(0 0.45cqw 0.27cqw #380003bf);
+}
+.scroll-side {
+  position: absolute;
+  inset: calc(var(--roof-height) - 1.1cqw) auto -4.4cqw 0;
+  width: 9cqw;
+  pointer-events: none;
+  background:
+    url("../images/scroll/lantern.svg") 100% 0 / 6.6cqw auto no-repeat,
+    url("../images/scroll/knot.svg") 95% 0 / 4.25cqw auto no-repeat,
+    url("../images/scroll/knot.svg") 62% calc(100% - 4.25cqw) / 4.3cqw auto no-repeat;
+  filter: drop-shadow(0.07cqw 0.35cqw 0.32cqw #4d0107);
+}
+.scroll-side::before {
+  content: "";
+  position: absolute;
+  bottom: 7.6cqw;
+  max-width: 7.4cqw;
+  height: min(34.6cqw, 100% - 27cqw);
+  aspect-ratio: 90 / 420;
+  left: 0.96cqw;
+  background: url("../images/scroll/blossoms.svg") left bottom / 200% auto no-repeat;
+}
+.scroll-side::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 3.8cqw;
+  width: 2.25cqw;
+  height: 5.4cqw;
+  clip-path: polygon(43% 0, 57% 0, 58% 12%, 75% 16%, 75% 32%, 99% 96%, 50% 100%, 1% 96%, 25% 32%, 25% 16%, 42% 12%);
+  background:
+    linear-gradient(#ffdc56, #e67700 16%, #fffca8 20%, #ffaf00 31%, transparent 32%),
+    repeating-linear-gradient(92deg, #920006, #ff1e06 0.24cqw, #d20409 0.39cqw);
+}
+.scroll-right {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+}
+.scroll-right::before {
+  transform: scaleX(-1);
+  background-position: right bottom;
+}
+.popup-panel > h2 {
+  position: absolute;
+  inset: calc(var(--roof-height) + 0.7cqw) 9% auto;
+  height: calc(var(--paper-top) - var(--roof-height) - 0.7cqw);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42em;
+  font: italic 600 var(--heading-size) / 1.25 var(--serif);
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+  color: #ffe78d;
+  text-shadow:
+    0 0.045em 0 #6c1001,
+    0 0.085em 0.1em #4e0201;
+  outline: none;
+}
+.popup-panel > h2::before,
+.popup-panel > h2::after {
+  content: "";
+  width: 1.14em;
+  height: 0.48em;
+  margin-top: 0.15em;
+  background: url("../images/scroll/cloud.svg") center / contain no-repeat;
+}
+.popup-panel > h2::after {
+  transform: scaleX(-1);
+}
+.popup-panel > .popup-control {
+  top: calc(var(--roof-height) - 1.8cqw);
+  left: 95.3%;
+  width: var(--control-size);
+  font-size: var(--control-size);
+}
+.popup-panel > .games-back {
+  left: 4.7%;
+}
+
+.scroll-window,
+.scroll-rollers {
+  position: absolute;
+  inset: var(--paper-top) var(--paper-side) var(--paper-bottom);
+}
+.scroll-window {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+.paper-mask {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+/* Allow for the shadow under the paper without clipping it on the way out. */
+.scroll-window > .paper-mask {
+  bottom: -2cqw;
+}
+.paper-mask > .scroll-page {
+  bottom: 2cqw;
+}
+.scroll-page {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  isolation: isolate;
+  background:
+    linear-gradient(90deg, #a04c1496, transparent 6% 94%, #a04c1496),
+    url("../images/garden/grain.webp") center / 510px,
+    radial-gradient(ellipse, #fff8e5 6%, #ffe3b8 79%, #f6c487);
+  background-blend-mode: normal, soft-light, normal;
+  box-shadow:
+    0 0.65cqw 1cqw #420101aa,
+    inset 0 0 1cqw #a55e1729;
+}
+.scroll-page::before {
+  content: "";
+  position: absolute;
+  inset: 1.1cqw 0;
+  border-block: max(3px, 0.38cqw) double #c04928;
+  pointer-events: none;
+}
+.scroll-rollers {
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 2;
+}
+.scroll-spindle {
+  position: relative;
+  width: calc(50% - var(--rod-size) / 2);
+}
+.scroll-rod {
+  position: absolute;
+  top: -0.42cqw;
+  bottom: -0.42cqw;
+  width: var(--rod-size);
+  left: 0;
+  translate: -50% 0;
+  border-radius: 0.24cqw;
+  background:
+    url("../images/scroll/cloud.svg") center 10% / 137% auto no-repeat,
+    url("../images/scroll/cloud.svg") center 90% / 137% auto no-repeat,
+    url("../images/garden/grain.webp") center / 154px,
+    linear-gradient(90deg, #640104, #a90c04 19%, #eb3521 41%, #a60503 77%, #580002);
+  background-blend-mode: soft-light, soft-light, soft-light, normal;
+  box-shadow:
+    inset 0 0 0.35cqw #600001,
+    0 0.6cqw 1.15cqw #3d01018c,
+    0 0 0.28cqw #640300a8;
+}
+.scroll-spindle:last-child .scroll-rod {
+  left: 100%;
+}
+.scroll-rod::before,
+.scroll-rod::after {
+  content: "";
+  position: absolute;
+  inset: auto -3% calc(100% - 0.5cqw);
+  height: calc(var(--rod-size) * 0.8);
+  background:
+    linear-gradient(90deg, #8e3902, #fab525 21%, #fffb95 45%, #ffc026 64%, #a64900 95%) center bottom / 100% 38%
+      no-repeat,
+    radial-gradient(circle closest-side, #fff8c4, #ffbd2f 52%, #be6104 86%, #742501 95%, transparent) center top / 63%
+      83% no-repeat;
+  filter: drop-shadow(0 0.1cqw 0.13cqw #560703b0);
+}
+.scroll-rod::after {
+  inset-block: calc(100% - 0.5cqw) auto;
+  transform: scaleY(-1);
+}
+@media (max-height: 539px) and (aspect-ratio > 1/1) {
+  .envelope-dialog {
+    --headroom: 38px;
+    --footroom: 12svh;
+  }
+  .popup-panel {
+    --ratio: 0.58;
+    --roof-height: 7cqw;
+    --paper-top: 16.8cqw;
+    --paper-bottom: 3.5cqw;
+    --heading-size: 5.35cqw;
+  }
+}
+@media (max-width: 719px) and (min-height: 540px), (max-aspect-ratio: 1/1) {
+  .envelope-dialog {
+    --footroom: max(30px, env(safe-area-inset-bottom));
+  }
+  .popup-panel {
+    --ratio: 1.5;
+    --roof-height: 10.6cqw;
+    --paper-top: 26cqw;
+    --paper-bottom: 7.3cqw;
+    --paper-side: 5.6cqw;
+    --rod-size: 3.35cqw;
+    --control-size: 10.4cqw;
+    --heading-size: 8.05cqw;
+    width: min(94vw, max(305px, (100svh - var(--headroom) - var(--footroom)) / var(--ratio)), 505px);
+  }
+  .popup-panel > h2 {
+    gap: 0.2em;
+  }
+  .popup-panel > h2::before,
+  .popup-panel > h2::after {
+    width: 0.7em;
+  }
+  .popup-panel > .popup-control {
+    left: 93.35%;
+  }
+  .popup-panel > .games-back {
+    left: 6.65%;
+  }
+  .scroll-side {
+    background-position:
+      83% 0.8cqw,
+      91% 0.8cqw,
+      62% calc(100% - 4.25cqw);
+    background-size:
+      4.8cqw auto,
+      3.7cqw auto,
+      4.3cqw auto;
+  }
+  .scroll-side::before {
+    width: 3cqw;
+    height: 14cqw;
+    bottom: 8cqw;
+    left: 0.9cqw;
+  }
+  .scroll-page::before {
+    inset-block: 1.65cqw;
+  }
+}
+.envelope-dialog :where(button) {
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.envelope-dialog button:focus-visible,
+.envelope-dialog input:focus-visible {
+  outline: max(2px, 0.21cqw) solid #ffeb84;
+  outline-offset: 0.25cqw;
+}
+.popup-action,
+.popup-control {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  color: #fff4c5;
+  background:
+    linear-gradient(#dd2b15, #af0708 53%, #84030a) padding-box,
+    linear-gradient(145deg, #fffbab, #ffbf51 24%, #ad550f 54%, #ffe283 78%, #c77e33) border-box;
+  box-shadow:
+    inset 0 0.09em 0.18em #fe8b425e,
+    inset 0 0 0 0.05em #fff0aa99,
+    inset 0 0 0 3em var(--button-light, transparent),
+    0 0.15em 0.18em #5e080667,
+    0 0.025em 0.04em #6f1b01;
+  transition:
+    filter 0.16s,
+    scale 0.2s;
+}
+.popup-control {
+  aspect-ratio: 1;
+  border: max(2px, 0.06em) solid transparent;
+  border-radius: 50%;
+  translate: -50% -50%;
+  color: #ffdf89;
+  box-shadow:
+    inset 0 0.06em 0.09em #fa884480,
+    inset 0 0 0 0.025em #fff6b7e6,
+    inset 0 0 0 3em var(--button-light, transparent),
+    0 0.1em 0.15em #500001e6;
+  z-index: 3;
+}
+.popup-close::before,
+.popup-close::after {
+  content: "";
+  position: absolute;
+  width: 0.49em;
+  height: 0.09em;
+  border-radius: 0.025em;
+  background: currentColor;
+  transform: rotate(45deg);
+  filter: drop-shadow(0 0.02em 0.012em #620202);
+}
+.popup-close::after {
+  transform: rotate(-45deg);
+  filter: none;
+}
+/* Hover paints only the button, without promoting the paper or its text
+   to a different compositing layer. Keep the original outer controls. */
+.scroll-page :is(.popup-control, .popup-action) {
+  transition: box-shadow 0.16s;
+}
+@media (hover: hover) {
+  :is(.popup-control, .popup-action):hover:not(:where(.scroll-page *)) {
+    scale: 1.045;
+    filter: brightness(1.15);
+  }
+  .scroll-page :is(.popup-control, .popup-action):hover {
+    --button-light: #ffac3929;
+  }
+}
+.popup-control:active,
+.popup-action:active {
+  scale: 0.96;
+}
+@media (prefers-reduced-motion: reduce) {
+  .envelope-dialog *,
+  .envelope-dialog *::before,
+  .envelope-dialog *::after,
+  .envelope-dialog::backdrop {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 420">
+  <defs>
+    <linearGradient id="wood"><stop stop-color="#4c0703"/><stop offset=".4" stop-color="#ab4510"/><stop offset=".65" stop-color="#e69631"/><stop offset="1" stop-color="#6c1706"/></linearGradient>
+    <linearGradient id="yellow" x2="0" y2="1">
+      <stop stop-color="#fffc8b"/><stop offset=".45" stop-color="#ffcf0e"/><stop offset="1" stop-color="#eb6202"/>
+    </linearGradient>
+    <linearGradient id="pink" x2="0" y2="1">
+      <stop stop-color="#ffe2db"/><stop offset=".5" stop-color="#ff869d"/><stop offset="1" stop-color="#d40337"/>
+    </linearGradient>
+    <path id="petal" d="M0 0C-20 -11 -15 -36 0 -29C16 -35 19 -8 0 0" stroke="#fff6bb" stroke-opacity=".35" stroke-width="1.3"/>
+    <g id="flower">
+      <use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/>
+      <use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/>
+      <circle r="4" fill="#ac3009"/><circle r="9" fill="none" stroke="#a12004" stroke-width="6" stroke-dasharray="1 4.65"/>
+      <circle r="12" fill="none" stroke="#fff17c" stroke-width="2.6" stroke-linecap="round" stroke-dasharray=".1 6.19"/>
+      <circle r="3" fill="#ffbf07"/>
+    </g>
+    <path id="leaf" d="M0 0Q-23 -14 -19 -35Q2 -27 0 0" fill="#c68c13"/>
+    <g id="branch">
+      <path fill="none" stroke="url(#wood)" stroke-linecap="round" stroke-width="6" d="M61 413C-3 363 44 287 37 247C29 187 66 188 42 127Q20 60 59 19"/>
+      <path fill="none" stroke="#dfa335" stroke-width="2.3" d="M29 315Q54 296 55 272M40 392Q57 379 71 360M29 352Q12 340 13 317M38 269Q16 225 16 201M47 203Q62 195 72 176M46 139Q23 123 13 102M35 78Q56 73 71 53M40 49Q31 41 29 23"/>
+      <use href="#leaf" transform="translate(39 58) scale(.75)"/><use href="#leaf" transform="translate(49 135) rotate(69) scale(.8)"/>
+      <use href="#leaf" transform="translate(29 347) scale(.8)"/><use href="#leaf" transform="translate(40 393) rotate(90)"/>
+      <use href="#leaf" transform="translate(35 267) rotate(10) scale(.7)"/>
+      <use href="#petal" transform="translate(56 26) rotate(21) scale(.52 .8)"/>
+      <use href="#petal" transform="translate(65 60) rotate(48) scale(.5 .76)"/>
+      <use href="#petal" transform="translate(20 111) rotate(-34) scale(.5 .71)"/>
+      <use href="#petal" transform="translate(68 184) rotate(26) scale(.45 .71)"/>
+      <use href="#petal" transform="translate(16 202) rotate(-26) scale(.45 .63)"/>
+      <use href="#petal" transform="translate(50 285) rotate(27) scale(.57 .87)"/>
+      <use href="#petal" transform="translate(61 374) rotate(45) scale(.45 .82)"/>
+      <use href="#flower" transform="translate(36 83) rotate(-13) scale(.93 .84)"/>
+      <use href="#flower" transform="translate(52 175) rotate(23) scale(.96)"/>
+      <use href="#flower" transform="translate(37 243) rotate(-12) scale(1.08)"/>
+      <use href="#flower" transform="translate(31 342) rotate(-23) scale(.88 .72)"/>
+    </g>
+  </defs>
+  <use href="#branch" fill="url(#yellow)"/>
+  <use href="#branch" fill="url(#pink)" transform="translate(180 0) scale(-1 1)"/>
+</svg>

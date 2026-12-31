@@ -1,0 +1,1154 @@
+.games-launch {
+  position: absolute;
+  top: calc(100% + 11px);
+  width: 100%;
+  min-height: 36px;
+  aspect-ratio: 4.2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 0.72em;
+  background:
+    linear-gradient(#c5230e, #970808 58%, #750203) padding-box,
+    linear-gradient(155deg, #fff5a4, #e19c37 29%, #fff5a4 56%, #ad571a 90%) border-box;
+  box-shadow:
+    inset 0 0 0 1px #640401,
+    inset 0 0 0 2px #ffcc6fba,
+    0 2px 0 #661900;
+  color: #ffeca6;
+  font:
+    700 0.78em/1 "Be Vietnam Pro",
+    sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-shadow: 0 1px 2px #500001;
+  transition:
+    transform 0.18s,
+    filter 0.18s;
+}
+.games-launch svg {
+  width: 1.7em;
+}
+.games-launch:focus-visible {
+  outline: 2px solid #ffecac;
+  outline-offset: 3px;
+}
+.games-launch:active {
+  transform: translateY(2px);
+}
+.envelope-dialog .games-launch {
+  visibility: hidden;
+}
+
+#games [hidden] {
+  display: none;
+}
+.games-panel > .games-back {
+  width: max-content;
+  height: 1em;
+  aspect-ratio: auto;
+  translate: -0.5em -50%;
+  border-radius: 1em;
+  padding: 0 0.33em;
+  gap: 0.16em;
+  touch-action: manipulation;
+}
+.games-back span {
+  font: 600 clamp(11px, min(3.35cqw, 0.39em), 16px) / 1.2 var(--popup-font);
+  white-space: nowrap;
+  text-shadow: 0 1px 2px #670300;
+}
+.games-back::before {
+  content: "";
+  width: 0.22em;
+  aspect-ratio: 1;
+  border: solid;
+  border-width: 0.065em 0.065em 0 0;
+  transform: rotate(-135deg);
+}
+.games-back::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 44px;
+  translate: 0 -50%;
+}
+@container (max-width: 340px) {
+  .games-panel > .games-back {
+    padding-inline: 0.24em;
+    gap: 0.12em;
+    letter-spacing: -0.2px;
+  }
+}
+.game-view {
+  position: absolute;
+  inset: 0;
+  font-size: 1.63cqw;
+}
+.game-picker {
+  display: grid;
+  inset: 2.4cqw 1.85cqw;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: 1.5cqw;
+}
+.game-choice + .game-choice {
+  position: relative;
+}
+.game-choice + .game-choice::before {
+  content: "";
+  position: absolute;
+  inset: 1% auto 1% -0.75cqw;
+  width: 1px;
+  background: linear-gradient(transparent, #c0642d94 25% 75%, transparent);
+}
+.game-picker .game-choice {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto auto;
+  gap: 1cqw;
+  align-items: center;
+  justify-items: center;
+  padding: 0.6cqw 0.8cqw 1cqw;
+  background: none;
+  color: #5d2213;
+  text-align: center;
+  font-size: 1.48cqw;
+  text-wrap: balance;
+}
+.game-choice img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  min-height: 0;
+  filter: drop-shadow(0 0.25cqw 0.25cqw #8d3a183d);
+}
+.game-choice strong {
+  color: #901109;
+  font: 600 3cqw/1.06 var(--serif);
+  -webkit-text-stroke: 0.012em;
+  text-shadow: 0 0.03em #fff9ca;
+  font-variant-numeric: lining-nums;
+}
+#games .game-choice:focus {
+  outline: none;
+}
+.game-choice:focus-visible .popup-action {
+  outline: max(2px, 0.2cqw) solid #8b2009;
+  outline-offset: 0.12em;
+}
+.game-choice > strong + span {
+  min-height: 4.05em;
+}
+.games-panel .popup-action {
+  position: relative;
+  border: max(1.5px, 0.24cqw) solid transparent;
+  border-radius: 99px;
+  font-size: inherit;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 0.08em 0.08em #760105;
+  height: 4.65cqw;
+  padding: 0 1.15em;
+}
+.game-choice .popup-action {
+  margin-top: 0.6cqw;
+  min-width: 19cqw;
+  gap: 0.65em;
+}
+.game-choice .popup-action::after {
+  content: "";
+  width: 0.46em;
+  aspect-ratio: 1;
+  border: solid;
+  border-width: 0.13em 0.13em 0 0;
+  transform: rotate(45deg);
+}
+.game-sheet {
+  padding: 2.95cqw 4.1cqw 3.1cqw;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  row-gap: 1.4cqw;
+  text-align: center;
+}
+.game-sheet p {
+  margin: 0;
+}
+#games .game-sheet :focus-visible {
+  outline-color: #963000;
+}
+.ink-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  font-variant-numeric: tabular-nums;
+}
+.ink-level {
+  flex-shrink: 0;
+  color: #94220d;
+}
+.ink-status {
+  text-align: right;
+  font-size: 0.96em;
+}
+.ink-status,
+.cake-hint {
+  font-weight: 600;
+  color: #74361e;
+  text-wrap: balance;
+}
+.ink-status.is-passed {
+  color: #05624a;
+}
+.ink-status.is-retry {
+  color: #ac120e;
+}
+.ink-boards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2cqw;
+}
+.ink-boards > div {
+  position: relative;
+  background:
+    linear-gradient(90deg, transparent 49.8%, #bf6a4d26 50%, transparent 50.2%),
+    linear-gradient(transparent 49.8%, #bf6a4d26 50%, transparent 50.2%),
+    url("../images/garden/grain.webp") center / cover,
+    #fff6db;
+  background-blend-mode: normal, normal, soft-light, normal;
+  box-shadow:
+    inset 0 0 1.5cqw #cc8b3c47,
+    0 0.16cqw #fffcdb;
+  border: 1px solid #ce8a4a;
+  border-radius: 0.65em;
+  overflow: hidden;
+}
+.ink-boards canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ink-copy canvas {
+  touch-action: none;
+  cursor: crosshair;
+}
+.ink-copy span,
+.ink-word {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  pointer-events: none;
+  color: #946348;
+}
+.ink-word {
+  top: 6%;
+  left: 4%;
+  translate: none;
+  padding: 0.22em 0.58em;
+  font-size: 0.84em;
+  color: #fff2cd;
+  font-weight: 600;
+  background: #b32616;
+  border-radius: 0.28em;
+  box-shadow:
+    inset 0 0 0 1px #a1130a,
+    inset 0 0 0 2px #ffca7d;
+  transform: rotate(-4deg);
+}
+.ink-tools {
+  display: flex;
+  align-items: stretch;
+  gap: 0.7em;
+}
+.ink-tools button {
+  flex: 1;
+}
+.ink-tools .ink-undo {
+  flex: none;
+  width: 3.25em;
+  padding: 0;
+}
+.ink-undo svg {
+  width: 1.3em;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+}
+.games-panel .game-tool {
+  display: grid;
+  place-items: center;
+  font: 600 1em/1 var(--popup-font);
+  border: 1px solid #c67b36;
+  border-radius: 99px;
+  color: #852312;
+  background: linear-gradient(#fffbdc, #ffda95);
+  box-shadow: 0 0.09em 0.12em #94250d22;
+}
+.game-sheet button:disabled {
+  opacity: 0.5;
+  cursor: default;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .games-launch:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.12);
+  }
+  /* Keep the hit area and the divider still, even at the bottom edge. */
+  .game-choice:hover .popup-action {
+    --button-light: #ffac3929;
+  }
+  .game-tool:hover {
+    background: #fff1ba;
+  }
+}
+
+.cake-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.cake-clock,
+.cake-step {
+  width: 20%;
+  white-space: nowrap;
+}
+.cake-task {
+  font-size: 1.22em;
+  line-height: 1.3;
+}
+.cake-clock {
+  color: #116044;
+}
+.cake-play {
+  display: grid;
+  align-items: stretch;
+  grid-template-columns: 48% 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 1.4cqw;
+}
+.cake-board {
+  position: relative;
+  container-type: size;
+  display: grid;
+  grid-template-columns: 25% 75%;
+  place-items: center;
+}
+.cake-scene {
+  position: relative;
+  width: min(100%, 100cqh);
+  aspect-ratio: 1;
+  background: radial-gradient(ellipse closest-side, #d17e3140, transparent);
+}
+.cake-board canvas {
+  display: block;
+  width: 100%;
+}
+.cake-stock {
+  z-index: 1;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 0.52em;
+  color: #87360d;
+  font: 700 0.82em/1.15 var(--popup-font);
+}
+.cake-places {
+  width: min(93%, calc(80cqh / var(--cake-count)));
+  padding: min(2cqw, 1.9cqh);
+  display: grid;
+  gap: 1.7cqh;
+  border-radius: 0.95em;
+  border: 1px solid #8c3809;
+  background:
+    repeating-linear-gradient(94deg, #93340812 0 1px, transparent 1px 4px),
+    linear-gradient(110deg, #ffd677, #ce7029 52%, #f1aa53);
+  box-shadow:
+    inset 0 0 0 1px #ffeb94,
+    inset 0 0 0.35em 0.14em #c5530e,
+    0 0.23em 0 #88320b,
+    0 0.45em 0.6em #7e2b0640;
+}
+.cake-places > div {
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 21%;
+  background: linear-gradient(145deg, #803209, #ba5e23);
+  box-shadow:
+    inset 0 0.13em 0.28em #5b210b94,
+    0 0.09em 0.06em #ffe799;
+}
+.cake-places > div:empty::before {
+  content: attr(data-number);
+  font: 600 1.6em/1 var(--serif);
+  color: #ffe3a585;
+  text-shadow: 0 -1px #60210b82;
+}
+.cake-places > .is-loaded:empty::before {
+  content: "";
+  width: 39%;
+  height: 20%;
+  margin-top: -10%;
+  border: solid #ffde82;
+  border-width: 0 0 0.12em 0.12em;
+  transform: rotate(-45deg);
+}
+.cake-places button {
+  width: 100%;
+  background: none;
+  border-radius: inherit;
+  touch-action: none;
+  cursor: grab;
+}
+.cake-places button:disabled {
+  opacity: 1;
+}
+.cake-places button:enabled {
+  box-shadow:
+    0 0 0 2px #fff3a9,
+    0 0 0.75em #ffba0a;
+}
+.cake-places canvas {
+  filter: drop-shadow(0 0.17em 0.12em #38140069);
+}
+.cake-target {
+  position: absolute;
+  left: 50%;
+  translate: -50% -50%;
+  border: max(2px, 0.96cqmin) dashed #fff6b7;
+  border-radius: 12%;
+  box-shadow:
+    0 0 0 1px #79310bba,
+    inset 0 0 0 1px #79310b99,
+    inset 0 0 3cqmin #75320c70;
+  pointer-events: none;
+}
+.cake-game[data-phase="fill"] .cake-target {
+  border-radius: 50%;
+}
+.cake-target.is-target {
+  border-color: #e7ffb4;
+  border-style: solid;
+  background: #71da5557;
+  box-shadow:
+    0 0 0 2px #2d7a29,
+    0 0 6cqmin #3cba15;
+}
+.cake-steam {
+  position: absolute;
+  inset: 1% 23% auto;
+  height: 24%;
+  pointer-events: none;
+}
+.cake-steam i {
+  position: absolute;
+  bottom: 0;
+  left: 5%;
+  width: 24%;
+  height: 80%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #fffef2 2%, #fff9d588 46%, transparent 70%);
+  animation: rising-steam 1.45s ease-out infinite;
+}
+.cake-steam i:nth-child(2) {
+  left: 39%;
+  height: 100%;
+  animation-delay: -0.48s;
+}
+.cake-steam i:nth-child(3) {
+  left: 71%;
+  animation-delay: -0.96s;
+}
+@keyframes rising-steam {
+  0% {
+    transform: translate(0, 22%) scale(0.6);
+    opacity: 0;
+  }
+  33% {
+    opacity: 0.93;
+  }
+  100% {
+    transform: translate(32%, -64%) scale(1.3);
+    opacity: 0;
+  }
+}
+.cake-game:is([data-phase="ready"], [data-phase="cook"], [data-phase="done"]) .cake-scene::after {
+  position: absolute;
+  inset: 52% 24% 10%;
+  content: "";
+  background: radial-gradient(ellipse, #fff29a, #ffae1c70 32%, transparent 65%);
+  animation: stove-glow 0.4s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes stove-glow {
+  from {
+    transform: scale(0.78, 0.85);
+    opacity: 0.35;
+  }
+  to {
+    transform: scale(1, 1.2);
+    opacity: 0.75;
+  }
+}
+.cake-tray,
+.cake-stove {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 1.15cqw;
+}
+.stove-tools {
+  display: contents;
+}
+.cake-game :where(.cake-tray, .stove-tools) [data-item] {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding: 0.3em 0.1em 0.52em;
+  font: 600 0.9em/1.15 var(--popup-font);
+  color: #6b2411;
+  background: linear-gradient(#fffbe5, #ffdda3);
+  border-radius: 0.8em;
+  border: 1px solid #d38b42;
+  box-shadow:
+    inset 0 0.12em 0 #fffdda,
+    0 0.15em 0 #b65317,
+    0 0.31em 0.35em #7e250526;
+  touch-action: none;
+  cursor: grab;
+  transition:
+    background-color 0.18s,
+    transform 0.15s;
+}
+.cake-game [data-item] canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  pointer-events: none;
+}
+.cake-game [data-item] span {
+  pointer-events: none;
+}
+.cake-game [data-item]:active {
+  cursor: grabbing;
+}
+.cake-game .in-hand canvas {
+  opacity: 0.23;
+}
+.cake-game [data-used]::after {
+  content: "";
+  position: absolute;
+  left: 28%;
+  top: 20%;
+  width: 43%;
+  height: 25%;
+  border: solid #066035;
+  border-width: 0 0 0.34em 0.34em;
+  transform: rotate(-45deg);
+  filter: drop-shadow(0 1px #fff);
+}
+.cake-stove .cake-cook {
+  align-self: center;
+  padding-inline: 0.3em;
+}
+.cake-game[data-phase="cook"] .cake-cook {
+  opacity: 1;
+}
+.cake-drag {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  translate: -50% -50%;
+  width: clamp(52px, 13vmin, 116px);
+  filter: drop-shadow(0 7px 5px #44090570);
+  z-index: 5;
+}
+.cake-hint {
+  font-size: 0.92em;
+}
+.cake-hint.is-error {
+  color: #ac120e;
+}
+.cake-game[data-phase="serve"] .cake-board {
+  grid-template-columns: 1fr;
+}
+.cake-serving {
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+.cake-platter {
+  position: relative;
+  width: min(100cqw, 100cqh);
+  aspect-ratio: 1;
+  filter: drop-shadow(0 0.42em 0.36em #5a1a0542);
+}
+.cake-platter > canvas,
+[data-item="cooked"] canvas {
+  display: block;
+  width: 100%;
+}
+.cake-platter .cake-target {
+  border-radius: 50%;
+}
+[data-item="cooked"] {
+  position: absolute;
+  width: calc(var(--piece-size) * var(--spread, 1));
+  left: calc(50% + var(--piece-x) * var(--spread, 1));
+  top: calc(50% + var(--piece-y) * var(--spread, 1));
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 12%;
+  touch-action: none;
+  cursor: grab;
+  background: none;
+  filter: drop-shadow(0 0.2em 0.16em #021c0bb0);
+}
+.cake-scene [data-item="cooked"] {
+  --spread: 0.82;
+}
+.cake-platter [data-item="cooked"]:disabled {
+  opacity: 1;
+  cursor: default;
+  pointer-events: none;
+  filter: drop-shadow(0 0.32em 0.2em #420401bd);
+}
+.cake-game[data-phase="serve"] .cake-steam {
+  inset: 4% 24% auto;
+}
+.cake-game[data-phase="serve"] .cake-steam i {
+  opacity: 0.7;
+}
+
+/* The platter leaves the game panel and settles at the centre of the viewport. */
+#games:has(.cake-finale:not([hidden])) {
+  overflow: hidden;
+}
+#games:has(.cake-finale:not([hidden])) :is(.games-panel, .festival-controls) {
+  visibility: hidden;
+}
+.cake-finale {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: min(2.8svh, 32px);
+  text-align: center;
+  background:
+    url("../images/garden/grain.webp") center / 560px,
+    radial-gradient(ellipse at center, #ce3612, #8e0509 57%, #4b0309);
+  background-blend-mode: soft-light;
+  outline: none;
+  isolation: isolate;
+}
+.cake-finale::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../images/gate/waves.svg") center / 100px;
+  opacity: 0.11;
+  pointer-events: none;
+}
+.is-closing .cake-finale {
+  animation: reveal-garden 0.25s ease both;
+}
+.cake-finale .cake-platter {
+  flex: none;
+  width: min(88vw, 57svh, 700px);
+  font-size: min(4vw, 2.6svh);
+  filter: drop-shadow(0 0.8em 1em #3d0002aa) drop-shadow(0 0 2em #ffbc454d);
+}
+.cake-finale:has(.cake-result[hidden]) .cake-platter {
+  width: min(91vw, 75svh, 800px);
+}
+.cake-result {
+  color: #ffefc5;
+  font-size: clamp(14px, 2svh, 21px);
+  font-variant-numeric: tabular-nums;
+}
+.cake-result > div {
+  animation: show-cake-score 0.36s ease-out 0.08s backwards;
+}
+@keyframes show-cake-score {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.cake-result strong {
+  display: flex;
+  gap: 0.3em;
+  justify-content: center;
+  align-items: center;
+  font: 600 clamp(44px, 9svh, 102px) / 1 var(--serif);
+  font-variant-numeric: lining-nums;
+  color: #ffdf7e;
+  background: linear-gradient(#fffbd1 10%, #ffde76 48%, #ffb63c 84%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0.04em 0.02em #580401);
+}
+.cake-result strong::before,
+.cake-result strong::after {
+  content: "";
+  width: 0.94em;
+  aspect-ratio: 22 / 9;
+  background: url("../images/gate/cloud.svg") center / contain no-repeat;
+}
+.cake-result strong::after {
+  transform: scaleX(-1);
+}
+.cake-result p {
+  margin: 0.72em 0 0;
+}
+.cake-actions {
+  display: flex;
+  gap: 0.8em;
+  justify-content: center;
+  margin-top: 1.5em;
+}
+.cake-actions .popup-action {
+  position: relative;
+  width: min(42vw, 10.6em);
+  height: 3em;
+  font: 700 1em var(--popup-font);
+  border: 2px solid transparent;
+  border-radius: 2em;
+}
+.cake-actions .cake-again {
+  color: #831606;
+  background:
+    linear-gradient(#fff3ac, #ffbc4d) padding-box,
+    linear-gradient(#fff6ad, #eb942e) border-box;
+  text-shadow: 0 1px #ffeaa1;
+}
+.cake-result .popup-close {
+  position: absolute;
+  top: max(36px, env(safe-area-inset-top) + 24px);
+  left: calc(100% - 38px);
+  font-size: clamp(42px, 6svh, 60px);
+  width: 1em;
+}
+@media (max-height: 500px) {
+  .cake-finale .cake-platter {
+    width: min(76vw, 46svh);
+  }
+  .cake-result strong {
+    font-size: 10svh;
+  }
+  .cake-result p {
+    margin-top: 0.4em;
+  }
+  .cake-actions {
+    margin-top: 0.8em;
+  }
+}
+@media (hover: hover) {
+  .cake-places button:enabled:hover,
+  .cake-scene [data-item="cooked"]:hover {
+    box-shadow:
+      0 0 0 2px #fff6bf,
+      0 0 0.85em #ffb614;
+  }
+  .cake-game :is(.cake-tray, .stove-tools) [data-item]:hover {
+    background: #fff4c2;
+    border-color: #ac4c00;
+  }
+}
+
+.choice-animals {
+  position: relative;
+  height: 100%;
+  width: 100%;
+}
+.choice-animals img {
+  position: absolute;
+  height: 75%;
+  width: 56%;
+  bottom: 5%;
+  left: 0;
+  transform: rotate(-12deg);
+}
+.choice-animals img:nth-child(2) {
+  z-index: 1;
+  height: 99%;
+  left: 22%;
+  bottom: 0;
+  transform: none;
+}
+.choice-animals img:last-child {
+  left: 44%;
+  transform: rotate(12deg) scaleX(-1);
+}
+.zodiac-game {
+  display: grid;
+  grid-template-columns: 36cqw 1fr;
+  gap: 3cqw;
+  text-align: center;
+  inset: 3cqw 4.2cqw;
+}
+.pairs-board {
+  display: grid;
+  grid-template: repeat(var(--size), 1fr) / repeat(var(--size), 1fr);
+  gap: calc(3.7cqw / var(--size));
+}
+.pairs-board button {
+  position: relative;
+  background: none;
+  min-width: 0;
+  border-radius: 14%;
+  box-shadow: 0 0.23cqw 0.38cqw #460200a6;
+}
+.pairs-board button::before,
+.pair-image {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  backface-visibility: hidden;
+  transition:
+    transform 0.29s cubic-bezier(0.35, 0.05, 0.2, 1),
+    visibility 0.29s;
+}
+.pairs-board button::before {
+  content: "";
+  background:
+    url("../images/gate/apricot.svg?v=2") center / 68% 68% no-repeat,
+    radial-gradient(ellipse at 45% 30%, #f5391b, #ad0303 65%, #820004) padding-box,
+    linear-gradient(135deg, #fff9ad, #ea9427 47%, #ffec96 83%, #c4701c) border-box;
+  border: max(1px, 0.21cqw) solid transparent;
+  box-shadow:
+    inset 0 0 0 1px #7f1804,
+    inset 0 0 0 2px #ffd16380;
+}
+.pair-image {
+  display: block;
+  background: radial-gradient(ellipse at 48% 32%, #fffce2, var(--suit) 92%);
+  box-shadow: inset 0 0 0 max(1px, 0.18cqw) #ffe597;
+  overflow: hidden;
+}
+.pair-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.pair-image[data-suit="0"] {
+  --suit: #ffbf48;
+}
+.pair-image[data-suit="1"] {
+  --suit: #09a069;
+}
+.pair-image[data-suit="2"] {
+  --suit: #ff798c;
+}
+.pair-image[data-suit="3"] {
+  --suit: #5586e6;
+}
+.pair-image:is([data-suit="0"], [data-suit="3"]) img {
+  transform-origin: 50% 0;
+  transform: scale(1.68);
+}
+.pair-image:is([data-suit="1"], [data-suit="3"]) img {
+  scale: -1 1;
+}
+/* Apply perspective only while flipping. Hide the reverse side after
+   the transition so the 9 by 9 board doesn't keep painting both faces. */
+.pairs-board button:not(.revealed) .pair-image {
+  transform: perspective(400px) rotateY(180deg);
+  visibility: hidden;
+}
+.pairs-board .revealed::before {
+  transform: perspective(400px) rotateY(-180deg);
+  visibility: hidden;
+}
+.pairs-board button:disabled {
+  cursor: default;
+  opacity: 0.86;
+  animation: match-pair 0.52s ease-out;
+}
+@keyframes match-pair {
+  48% {
+    box-shadow: 0 0 1cqw 0.4cqw #ffe060;
+  }
+}
+.pairs-board .picked {
+  outline: max(2px, 0.28cqw) solid #fff8b2;
+  box-shadow: 0 0 1.1cqw #ffdd18;
+  z-index: 1;
+}
+@media (hover: hover) {
+  .pairs-board button:enabled:hover::before {
+    box-shadow: inset 0 0 0.65em #ffd163;
+  }
+}
+.pair-drum {
+  background:
+    url("../images/gate/triangles.svg?v=3") center / 129% no-repeat,
+    linear-gradient(135deg, #d68621, #fff3b2 38%, #ffbe4a 76%, #ad510a);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 0.17cqw #ffeda1,
+    0 0.3cqw 0.45cqw #640107;
+}
+.pairs-info {
+  padding: 1.4cqw 2cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.pairs-info p {
+  margin: 0;
+  min-height: 4.05em;
+  display: grid;
+  align-content: center;
+  text-wrap: balance;
+}
+.pairs-count span + span::before {
+  content: " · ";
+}
+.pairs-summary {
+  display: grid;
+  gap: 0.18em;
+  white-space: nowrap;
+}
+.pairs-level {
+  color: #94220d;
+  font: 700 1.2em var(--popup-font);
+}
+.pairs-score {
+  color: #05624a;
+  font-weight: 700;
+}
+.pairs-info .popup-action {
+  width: 90%;
+}
+.pairs-preview {
+  position: relative;
+  width: 13cqw;
+  aspect-ratio: 1;
+  border-radius: 21%;
+}
+.pairs-preview:empty {
+  background: url("../images/paper/dragon.webp") center / contain no-repeat;
+}
+.pairs-preview .pair-image {
+  animation: show-pair 0.23s ease-out;
+}
+@keyframes show-pair {
+  from {
+    opacity: 0;
+    transform: translateY(6%) scale(0.93);
+  }
+}
+#games .pairs-info button:focus-visible {
+  outline-color: #943806;
+}
+
+@media (max-height: 539px) and (aspect-ratio > 1/1) {
+  .game-view {
+    font-size: 1.9cqw;
+  }
+  .game-picker .game-choice {
+    font-size: 1.68cqw;
+    padding-block: 1.2cqw 1.6cqw;
+    gap: 0.5cqw;
+  }
+  .game-sheet {
+    row-gap: 1cqw;
+    padding-block: 2.2cqw 2.3cqw;
+  }
+  .cake-head {
+    font-size: 0.86em;
+  }
+  .cake-game :where(.cake-tray, .stove-tools) [data-item] {
+    font-size: 1.62cqw;
+    padding-block: 0.1em 0.26em;
+  }
+  .zodiac-game {
+    grid-template-columns: 32cqw 1fr;
+  }
+  .pairs-info {
+    padding: 1.7cqw;
+  }
+  .pairs-preview {
+    width: 10cqw;
+  }
+  .pairs-info p {
+    min-height: 2.7em;
+  }
+}
+@media (aspect-ratio <= 1/1), (max-width: 719px) and (min-height: 540px) {
+  .game-view {
+    font-size: 3.65cqw;
+  }
+  .game-choice + .game-choice::before {
+    inset: -1.35cqw 0 auto;
+    width: auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c0642d94 25% 75%, transparent);
+  }
+  .game-picker {
+    gap: 2.7cqw;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, 1fr);
+  }
+  .game-picker .game-choice {
+    grid-template-columns: 35% 1fr;
+    grid-template-rows: auto 1fr auto;
+    gap: 0.6cqw 2cqw;
+    padding: 2.7cqw 4.4cqw 2.7cqw 3cqw;
+    font-size: 3.2cqw;
+  }
+  .game-choice > :first-child {
+    grid-row: 1 / 4;
+  }
+  .game-choice strong {
+    font-size: 5.85cqw;
+  }
+  .game-choice > strong + span {
+    min-height: 0;
+  }
+  .games-panel .popup-action {
+    height: 10.7cqw;
+    border-width: 0.5cqw;
+  }
+  .game-choice .popup-action {
+    height: 9.4cqw;
+    width: 37cqw;
+    margin-top: 0;
+  }
+  .game-sheet {
+    padding: 5cqw 4cqw;
+    row-gap: 2cqw;
+  }
+  .ink-head,
+  .cake-head {
+    padding-inline: 2.5cqw;
+  }
+  .ink-status {
+    font-size: 0.9em;
+  }
+  .ink-boards {
+    grid-template-columns: 1fr;
+    grid-template-rows: 40% 1fr;
+    gap: 2.4cqw;
+  }
+  .ink-model {
+    width: 69%;
+    justify-self: center;
+  }
+  .ink-boards .ink-word {
+    font-size: 0.72em;
+  }
+  .ink-tools {
+    gap: 1.25cqw;
+    font-size: 3.28cqw;
+  }
+  .ink-tools .ink-undo {
+    width: 10cqw;
+  }
+  .ink-tools .popup-action {
+    flex: 1.2;
+    padding: 0 0.35em;
+  }
+  .cake-play {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) 42cqw;
+    gap: 2.6cqw;
+  }
+  .cake-tray,
+  .cake-stove {
+    gap: 2.2cqw;
+  }
+  .cake-game [data-item] {
+    font-size: 3.05cqw;
+  }
+  .cake-head {
+    font-size: 3.15cqw;
+  }
+  .cake-task {
+    font-size: 3.55cqw;
+    text-align: center;
+  }
+  .cake-clock,
+  .cake-step {
+    width: 21%;
+  }
+  .cake-game[data-phase="serve"] .cake-play {
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+  .cake-result strong {
+    font-size: min(14vw, 8svh);
+  }
+  .cake-hint {
+    min-height: 2.7em;
+    display: grid;
+    align-content: center;
+  }
+  .zodiac-game {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 84cqw;
+    gap: 2.3cqw;
+    inset: 3cqw 2cqw 4cqw;
+  }
+  .pairs-board {
+    grid-row: 2;
+    margin-inline: auto;
+    width: 84cqw;
+    gap: calc(5cqw / var(--size));
+  }
+  .pairs-info {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1cqw;
+    padding: 2cqw 3.5cqw;
+    font-size: 3.2cqw;
+  }
+  .pairs-level {
+    font-size: 1.05em;
+  }
+  .pairs-score {
+    font-size: 0.93em;
+  }
+  .pairs-count span {
+    display: block;
+  }
+  .pairs-count span + span::before {
+    content: none;
+  }
+  .pairs-preview {
+    display: none;
+  }
+  .pairs-info p {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    min-height: 2.7em;
+  }
+  .pairs-info .popup-action {
+    padding: 0.2em;
+    width: 27cqw;
+    height: 9cqw;
+  }
+}

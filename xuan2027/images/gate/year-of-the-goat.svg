@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 122" fill-rule="evenodd">
+  <title>Year of the Goat</title>
+  <view id="year-of" viewBox="0 0 360 122"/>
+  <view id="the-goat" viewBox="360 0 360 122"/>
+  <defs>
+    <linearGradient id="leaf" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="6" y2="120">
+      <stop stop-color="#b15a0f"/>
+      <stop offset=".12" stop-color="#ffca47"/>
+      <stop offset=".3" stop-color="#fff5b3"/>
+      <stop offset=".5" stop-color="#ffdf74"/>
+      <stop offset=".7" stop-color="#ef9c23"/>
+      <stop offset=".88" stop-color="#ffdc5c"/>
+      <stop offset="1" stop-color="#fff0a3"/>
+    </linearGradient>
+    <path id="e" d="M96 69C79 101 111 81 124 67C117 79 101 92 89 90C69 87 91 48 111 48C129 48 115 67 96 69ZM97 66C111 61 119 50 112 51C108 51 100 59 97 66Z"/>
+    <path id="a" d="M147 55C137 44 112 96 130 81C141 72 149 55 155 51Q159 49 166 50C142 88 143 98 173 65L175 66C151 98 129 96 141 74C118 104 101 89 124 60C135 47 149 44 150 54L147 59Z"/>
+    <path id="o" d="M225 53C233 44 247 49 241 63C247 65 251 62 257 57C252 66 246 67 239 66C228 88 212 96 205 86C196 75 214 54 225 53ZM225 57C214 68 208 90 220 84Q230 78 236 65C231 65 227 62 225 57ZM237 62C244 47 228 51 237 62Z"/>
+    <path id="t" d="M286 53L297 52L310 33Q316 31 321 33L308 52L330 53L306 56C281 96 296 89 316 66C299 96 264 103 294 56L283 57Z"/>
+    <g id="script">
+      <g transform="translate(2 0) scale(1.096 1)">
+        <path d="M17 45C-8 53 6 14 45 12C80 11 34 58 49 59C62 60 86 22 93 19Q101 16 105 18C84 47 84 79 58 102C31 125 -4 116 4 96C9 84 32 80 58 74L68 54C66 56 44 75 38 61C32 48 70 9 44 16C25 20 7 39 17 45ZM56 77C35 83 8 87 7 100C7 111 32 118 56 77Z"/>
+        <use href="#e"/><use href="#a"/>
+        <path d="M160 89C165 76 176 67 175 57C163 61 171 45 180 44C186 44 179 52 180 53C189 54 201 42 201 51C201 55 183 74 194 73C200 72 207 65 211 61C197 81 177 82 183 67L190 55L179 57C179 66 163 85 160 89Z"/>
+        <g transform="translate(18)">
+          <use href="#o"/>
+          <path d="M255 53C262 33 281 7 299 8C315 11 285 40 266 51Q260 64 254 78Q266 71 279 69Q265 73 253 83C243 114 222 124 225 107C227 99 236 91 244 85L254 56L242 57L244 54ZM269 45C284 35 305 11 297 12Q288 13 269 45ZM242 91C227 102 224 120 235 105Z"/>
+        </g>
+      </g>
+      <g transform="translate(365 0) scale(.99 1) translate(-317 0)">
+        <g transform="translate(34)">
+          <use href="#t"/>
+          <path d="M307 88C315 68 350 5 369 9C383 15 343 44 336 49L323 70C350 39 368 43 352 65C329 101 360 74 368 66C349 96 321 99 338 71C362 34 327 64 316 89Z M340 43C357 30 376 9 366 13C359 16 347 33 340 43Z"/>
+          <use href="#e" transform="translate(278)"/>
+        </g>
+        <g transform="translate(48)">
+          <path d="M467 50C495 32 488 10 469 18C432 34 394 115 449 78C465 67 465 56 484 57C469 71 454 106 458 112C441 116 449 90 459 77C425 103 390 91 423 45C456 -2 520 1 491 39Q480 50 467 50Z"/>
+          <use href="#o" transform="translate(275)"/>
+          <use href="#a" transform="translate(399)"/>
+          <use href="#t" transform="translate(280)"/>
+          <path d="M570 80Q578 89 592 71C578 90 602 77 622 58Q593 92 573 88Z"/>
+        </g>
+      </g>
+    </g>
+  </defs>
+  <g stroke-linejoin="round">
+    <use href="#script" y="1.8" fill="#eb7d24" stroke="#ff9436" stroke-width="4"/>
+    <use href="#script" y="-.9" fill="#700800" stroke="#680500" stroke-width="4.4"/>
+    <use href="#script" y="1" fill="#ad510b" stroke="#a64104" stroke-width="1.8"/>
+    <use href="#script" fill="url(#leaf)" stroke="#ffde72" stroke-width="1"/>
+  </g>
+</svg>

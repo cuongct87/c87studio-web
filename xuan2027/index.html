@@ -1,0 +1,536 @@
+<!doctype html>
+<!-- Cổng xuân 12 con giáp · thiết kế và mã nguồn gốc: Drake Le (chia sẻ miễn phí). C87 Studio gỡ phần bán hàng, giữ nguyên phần còn lại. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#98100e">
+  <title data-vi="Cổng xuân · Đinh Mùi 2027">Spring Gate · Year of the Goat 2027</title>
+  <link rel="preload" href="images/gate/door.webp?v=2" as="image" media="(min-aspect-ratio: 4/3)">
+  <link rel="preload" href="images/gate/door-portrait.webp?v=2" as="image" media="(max-aspect-ratio: 16/25)">
+  <link rel="stylesheet" href="css/gate.css?v=17">
+  <link rel="stylesheet" href="css/journey.css?v=10">
+  <link rel="stylesheet" href="css/roadside.css?v=1">
+  <link rel="stylesheet" href="css/garden.css?v=6">
+  <link rel="stylesheet" href="css/evening.css?v=6">
+  <link rel="stylesheet" href="css/envelopes.css?v=4">
+  <link rel="stylesheet" href="css/popup.css?v=12">
+  <link rel="stylesheet" href="css/language.css?v=13">
+  <link rel="stylesheet" href="css/games.css?v=13">
+  <link rel="stylesheet" href="css/mobile-garden.css?v=5">
+  <link rel="stylesheet" href="css/c87.css?v=1">
+  <link rel="preload" href="images/gate/birds.svg?v=3" as="image">
+  <script src="config.js" defer></script>
+  <script src="js/language.js?v=5" defer></script>
+  <script src="js/ground.js?v=8" defer></script>
+  <script src="js/sound.js?v=8" defer></script>
+  <script src="js/firework-shapes.js?v=1" defer></script>
+  <script src="js/fireworks.js?v=10" defer></script>
+  <script src="js/expressions.js?v=3" defer></script>
+  <script src="js/ceremony.js?v=8" defer></script>
+  <script src="js/popup.js?v=9" defer></script>
+  <script src="js/games.js?v=7" defer></script>
+  <script src="js/envelopes.js?v=6" defer></script>
+  <script src="js/mobile-garden.js?v=6" defer></script>
+  <script src="js/journey.js?v=20" defer></script>
+</head>
+<body>
+  <div class="festival-controls" hidden>
+    <button
+      type="button"
+      class="sound-switch"
+      data-src="audio/fireworks.js?v=4"
+      aria-label="Fireworks sound"
+      data-vi-label="Âm thanh pháo bông"
+      aria-pressed="true"
+    ></button>
+    <div class="language-switch" role="group" aria-label="Language" data-vi-label="Ngôn ngữ">
+      <button type="button" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      <button type="button" lang="vi" aria-label="Tiếng Việt" aria-pressed="false">VI</button>
+    </div>
+    <button type="button" class="games-launch" aria-haspopup="dialog" aria-controls="games">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 28 22"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+      >
+        <path d="M9 3H19Q24 3 25 10L26 16Q26 21 22 19L17 15H11L6 19Q2 21 2 16L3 10Q4 3 9 3Z"/>
+        <path d="M7 9H11M9 7V11M18 10h.1M21 8h.1"/>
+      </svg>
+      <span data-vi="MINI GAME TẾT">TẾT MINI GAMES</span>
+    </button>
+  </div>
+  <!-- The closed gate must not load or paint the garden. -->
+  <template id="garden-template">
+    <main class="inside" aria-hidden="true">
+      <h1
+        class="visually-hidden"
+        data-vi="Chúc mừng năm mới 2027 · Xuân Đinh Mùi"
+      >Happy New Year 2027 · Year of the Goat</h1>
+      <p
+        class="visually-hidden"
+        data-vi="Dọc đường đến đình, mười hai con giáp đón bạn qua những cảnh Tết. Bên trái, hai mẹ con gói bánh chưng. Bên phải, ông đồ viết chữ Phúc. Đi tiếp, bạn gặp đoàn múa lân và bà đang mừng tuổi cháu. Ngọ nâng viên ngọc đỏ ghi năm 2026. Ngọc lóe sáng, chuyển sang màu xanh và hiện số 2027. Khi Mùi đón lấy viên ngọc, lời chúc năm mới hiện trên vách đình."
+      >Along the lane, the zodiac animals welcome you to Tết. A mother and son wrap bánh chưng on the left. On the right, a calligrapher writes Phúc, a wish for good fortune. Further along, a lion dances and a grandmother gives her granddaughter a lucky red envelope. The Horse raises a red gem marked 2026. With a flash, it turns jade green and reads 2027. As the Goat catches it, a New Year greeting appears on the pavilion wall.</p>
+      <div class="paper-landscape" aria-hidden="true">
+        <div class="paper-sky"></div>
+        <div class="sunset"></div>
+        <div class="night-sky"></div>
+        <div class="sun"></div>
+        <div class="moon"></div>
+        <div class="paper-clouds">
+          <img class="paper-cloud paper-cloud--left" src="images/garden/drifting-cloud.webp" alt="">
+          <img class="paper-cloud paper-cloud--middle" src="images/garden/drifting-cloud.webp" alt="">
+          <img class="paper-cloud paper-cloud--right" src="images/garden/drifting-cloud.webp" alt="">
+        </div>
+        <canvas class="fireworks"></canvas>
+        <div class="garden-ground">
+          <div class="paper-floor">
+            <div class="garden-surface"></div>
+            <img hidden src="images/garden/garden-floor.webp" alt="">
+            <img hidden src="images/garden/sandstone-pavers.webp" alt="">
+            <img hidden src="images/garden/fallen-petals.svg" alt="">
+          </div>
+          <div class="paper-orchard"></div>
+          <div class="garden-shade"></div>
+        </div>
+      </div>
+      <div class="scene-plane">
+        <div class="paper-wing paper-wing--foreground" data-depth="0.22">
+          <img class="paper-prop paper-prop--plant paper-prop--left" src="images/garden/golden-mai.webp" alt="">
+          <img class="paper-prop paper-prop--plant paper-prop--right" src="images/garden/peach-branches.webp" alt="">
+          <img
+            class="paper-prop paper-prop--plant paper-prop--low paper-prop--left"
+            src="images/garden/spring-grass.webp"
+            alt=""
+          >
+          <img
+            class="paper-prop paper-prop--plant paper-prop--low paper-prop--right"
+            src="images/garden/spring-grass.webp"
+            alt=""
+          >
+        </div>
+        <div class="paper-wing" data-depth="1.37">
+          <img class="paper-prop paper-prop--plant paper-prop--left" src="images/garden/peach-branches.webp" alt="">
+          <img class="paper-prop paper-prop--plant paper-prop--right" src="images/garden/golden-mai.webp" alt="">
+        </div>
+        <div class="paper-wing" data-depth="2.50">
+          <img class="paper-prop paper-prop--plant paper-prop--left" src="images/garden/golden-mai.webp" alt="">
+          <img class="paper-prop paper-prop--plant paper-prop--right" src="images/garden/peach-branches.webp" alt="">
+        </div>
+        <div class="paper-wing paper-wing--lantern" data-depth="4.14">
+          <img class="paper-prop paper-prop--plant paper-prop--left" src="images/garden/golden-mai.webp" alt="">
+          <img class="paper-prop paper-prop--pole paper-prop--right" src="images/garden/lantern.webp" alt="">
+          <img
+            class="paper-prop paper-prop--plant paper-prop--low paper-prop--right"
+            src="images/garden/spring-grass.webp"
+            alt=""
+          >
+        </div>
+        <div class="paper-wing paper-wing--orchard" data-depth="5.11">
+          <img class="paper-prop paper-prop--plant paper-prop--left" src="images/garden/peach-branches.webp" alt="">
+          <img class="paper-prop paper-prop--plant paper-prop--right" src="images/garden/golden-mai.webp" alt="">
+          <img
+            class="paper-prop paper-prop--plant paper-prop--low paper-prop--left"
+            src="images/garden/spring-grass.webp"
+            alt=""
+          >
+        </div>
+        <div class="paper-wing" data-depth="6.17">
+          <img class="paper-prop paper-prop--plant paper-prop--left" src="images/garden/golden-mai.webp" alt="">
+          <img class="paper-prop paper-prop--plant paper-prop--right" src="images/garden/peach-branches.webp" alt="">
+        </div>
+        <div class="paper-wing paper-wing--lantern" data-depth="7.70">
+          <img class="paper-prop paper-prop--pole paper-prop--left" src="images/garden/lantern.webp" alt="">
+          <img class="paper-prop paper-prop--plant paper-prop--right" src="images/garden/peach-branches.webp" alt="">
+        </div>
+        <div class="paper-wing paper-wing--stage" data-depth="8.88">
+          <img class="paper-prop paper-prop--plant paper-prop--left" src="images/garden/peach-branches.webp" alt="">
+          <img class="paper-prop paper-prop--plant paper-prop--right" src="images/garden/golden-mai.webp" alt="">
+        </div>
+        <div class="paper-wing paper-wing--pavilion-grove" data-depth="9.95">
+          <img class="paper-prop paper-prop--plant paper-prop--left" src="images/garden/golden-mai.webp" alt="">
+          <img class="paper-prop paper-prop--plant paper-prop--right" src="images/garden/peach-branches.webp" alt="">
+          <img
+            class="paper-prop paper-prop--plant paper-prop--low paper-prop--left"
+            src="images/garden/spring-grass.webp"
+            alt=""
+          >
+          <img
+            class="paper-prop paper-prop--plant paper-prop--low paper-prop--right"
+            src="images/garden/spring-grass.webp"
+            alt=""
+          >
+        </div>
+        <div class="paper-wing paper-wing--flowerbed paper-wing--flowerbed-outer" data-depth="-0.12"></div>
+        <div class="paper-wing paper-wing--flowerbed" data-depth="0.18"></div>
+        <div class="paper-wing paper-wing--flowerbed paper-wing--flowerbed-inner" data-depth="0.43"></div>
+        <div class="paper-wing paper-wing--flowerbed" data-depth="1.08"></div>
+        <div class="paper-wing paper-wing--flowerbed paper-wing--flowerbed-outer" data-depth="1.79"></div>
+        <div class="paper-wing paper-wing--flowerbed" data-depth="2.42"></div>
+        <div class="paper-wing paper-wing--flowerbed paper-wing--flowerbed-outer" data-depth="3.38"></div>
+        <div class="paper-wing paper-wing--flowerbed paper-wing--flowerbed-inner" data-depth="3.98"></div>
+        <div class="paper-wing paper-wing--flowerbed" data-depth="4.69"></div>
+        <div class="paper-wing paper-wing--flowerbed paper-wing--flowerbed-outer" data-depth="5.34"></div>
+        <div class="paper-wing paper-wing--flowerbed" data-depth="6.12"></div>
+        <div class="paper-wing paper-wing--flowerbed paper-wing--flowerbed-outer" data-depth="7.08"></div>
+        <div class="paper-wing paper-wing--flowerbed paper-wing--flowerbed-inner" data-depth="7.78"></div>
+        <div class="paper-wing paper-wing--flowerbed" data-depth="8.42"></div>
+        <div class="paper-wing paper-wing--flowerbed paper-wing--flowerbed-stage" data-depth="9.27"></div>
+        <div class="paper-wing paper-wing--flowerbed paper-wing--flowerbed-outer" data-depth="9.66"></div>
+        <div class="paper-wing paper-wing--flowerbed paper-wing--grass" data-depth="-0.41"></div>
+        <div class="paper-wing paper-wing--flowerbed paper-wing--grass" data-depth="0.66"></div>
+        <div class="paper-wing paper-wing--flowerbed paper-wing--grass" data-depth="1.55"></div>
+        <div class="paper-wing paper-wing--flowerbed paper-wing--grass" data-depth="2.68"></div>
+        <div class="paper-wing paper-wing--flowerbed paper-wing--grass" data-depth="4.14"></div>
+        <div class="paper-wing paper-wing--flowerbed paper-wing--grass" data-depth="5.27"></div>
+        <div class="paper-wing paper-wing--flowerbed paper-wing--grass" data-depth="6.38"></div>
+        <div class="paper-wing paper-wing--flowerbed paper-wing--grass" data-depth="6.75"></div>
+        <div class="paper-wing paper-wing--flowerbed paper-wing--grass" data-depth="7.81"></div>
+        <div class="paper-wing paper-wing--flowerbed paper-wing--grass" data-depth="8.84"></div>
+        <div class="paper-wing paper-wing--flowerbed paper-wing--grass" data-depth="9.19"></div>
+        <div class="zodiac-pair" data-depth="0.94">
+          <div class="zodiac zodiac-left mouse"><span class="zodiac-art"></span></div>
+          <div class="zodiac zodiac-right buffalo"><span class="zodiac-art"></span></div>
+        </div>
+        <div class="tet-stop" data-depth="2.16" aria-hidden="true">
+          <div class="roadside roadside-left rice-cakes">
+            <img src="images/tet/banh-chung.webp" width="1254" height="1254" alt="">
+            <span class="hearth"></span>
+          </div>
+          <div class="roadside roadside-right calligrapher">
+            <img src="images/tet/ong-do.webp" width="1254" height="1254" alt="">
+            <span class="glint"></span>
+          </div>
+        </div>
+        <div class="zodiac-pair" data-depth="3.43">
+          <div class="zodiac zodiac-left tiger"><span class="zodiac-art"></span></div>
+          <div class="zodiac zodiac-right cat"><span class="zodiac-art"></span></div>
+        </div>
+        <div class="zodiac-pair" data-depth="4.54">
+          <div class="zodiac zodiac-left dragon"><span class="zodiac-art"></span></div>
+          <div class="zodiac zodiac-right snake"><span class="zodiac-art"></span></div>
+        </div>
+        <div class="tet-stop" data-depth="5.76" aria-hidden="true">
+          <div class="roadside roadside-left lion-dance">
+            <img src="images/tet/mua-lan.webp" width="1254" height="1254" alt="">
+            <span class="glint"></span>
+          </div>
+          <div class="roadside roadside-right lucky-money">
+            <img src="images/tet/mung-tuoi.webp" width="1254" height="1254" alt="">
+            <span class="glint"></span>
+          </div>
+        </div>
+        <div class="zodiac-pair" data-depth="7.04">
+          <div class="zodiac zodiac-left monkey"><span class="zodiac-art"></span></div>
+          <div class="zodiac zodiac-right rooster"><span class="zodiac-art"></span></div>
+        </div>
+        <div class="zodiac-pair" data-depth="8.16">
+          <div class="zodiac zodiac-left dog"><span class="zodiac-art"></span></div>
+          <div class="zodiac zodiac-right pig"><span class="zodiac-art"></span></div>
+        </div>
+        <div class="stage" data-depth="9.50">
+          <div class="stage-pavilion">
+            <img src="images/garden/pavilion-jade.webp" width="1610" height="977" alt="">
+            <div class="pavilion-lights"></div>
+            <div class="ceremony-greeting">
+              <div class="greeting-content">
+                <img
+                  lang="vi"
+                  src="images/garden/loi-chuc-2027.webp?v=2"
+                  width="971"
+                  height="321"
+                  alt="Chúc mừng năm mới 2027 · Xuân Đinh Mùi"
+                >
+                <div class="greeting-en" lang="en" role="img" aria-label="Happy New Year 2027 · Year of the Goat">
+                  <span>Year of the Goat</span>
+                </div>
+              </div>
+            </div>
+            <div class="page-intro" aria-live="polite"></div>
+          </div>
+          <img class="dais" src="images/garden/pavilion-terrace.webp" width="2126" height="408" alt="">
+          <div class="ceremony" aria-hidden="true">
+            <div class="ceremony-animal horse">
+              <span class="arm"></span><span class="robe"></span><span class="head"></span>
+            </div>
+            <div class="ceremony-animal goat">
+              <span class="arm"></span><span class="robe"></span><span class="head"></span>
+            </div>
+            <canvas class="gold-trail"></canvas>
+            <div class="year-orb">
+              <span>2026</span>
+              <img class="orb-birds" src="images/garden/orb-birds.svg" alt="">
+              <img class="orb-teeth" src="images/garden/orb-teeth.svg" alt="">
+            </div>
+          </div>
+          <nav class="envelopes is-single" aria-label="Explore pages" data-vi-label="Khám phá các trang" hidden>
+            <button
+              type="button"
+              class="envelope-arrow"
+              data-step="-1"
+              aria-label="Previous envelope"
+              data-vi-label="Bao lì xì trước"
+            ></button>
+            <div class="envelope-track">
+              <button
+                type="button"
+                data-page="home"
+                data-href="/"
+                data-vi-name="Trang chủ"
+                data-intro-title="C87 Studio"
+                data-vi-intro-title="C87 Studio"
+                data-intro="Back to the C87 Studio home page."
+                data-vi-intro="Về trang chủ C87 Studio."
+              >Home</button>
+            </div>
+            <button
+              type="button"
+              class="envelope-arrow"
+              data-step="1"
+              aria-label="Next envelope"
+              data-vi-label="Bao lì xì tiếp theo"
+            ></button>
+          </nav>
+        </div>
+      </div>
+      <p class="c87-credit" data-vi="Thiết kế gốc: Drake Le · C87 Studio">Original design: Drake Le · C87 Studio</p>
+      <div class="garden-petals" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </main>
+  </template>
+
+  <template id="game-code">
+    <script src="js/calligraphy.js?v=5"></script>
+    <script src="js/cake-art.js?v=6"></script>
+    <script src="js/banh-chung.js?v=11"></script>
+    <script src="js/zodiac-game.js?v=5"></script>
+  </template>
+
+  <template id="popup-trim">
+    <div class="popup-frame" aria-hidden="true">
+      <div class="scroll-silk"></div>
+      <div class="scroll-roof"></div>
+      <div class="scroll-side"></div>
+      <div class="scroll-side scroll-right"></div>
+    </div>
+    <div class="scroll-window"></div>
+    <div class="scroll-rollers" aria-hidden="true">
+      <div class="scroll-spindle"><div class="scroll-rod"></div></div>
+      <div class="scroll-spindle"><div class="scroll-rod"></div></div>
+    </div>
+  </template>
+
+  <dialog id="games" class="envelope-dialog" aria-labelledby="games-title">
+    <template>
+      <div class="popup-panel games-panel">
+        <h2 id="games-title" tabindex="-1" autofocus data-vi="Mini Game Tết">Tết Mini Games</h2>
+        <button type="button" class="popup-control games-back" hidden>
+          <span data-vi="Chọn game khác">Other games</span>
+        </button>
+        <button
+          type="button"
+          class="popup-control popup-close"
+          aria-label="Close games"
+          data-vi-label="Đóng trò chơi"
+        ></button>
+
+        <div class="scroll-page">
+          <div class="game-view game-picker">
+            <button type="button" class="game-choice" data-game="ink">
+              <img src="images/tet/ong-do.webp" alt="" fetchpriority="low">
+              <strong data-vi="Làm ông đồ">Calligraphy</strong>
+              <span data-vi="Luyện 10 chữ thư pháp từ dễ đến khó.">Master 10 words, from simple to intricate.</span>
+              <span class="popup-action" data-vi="Chơi ngay">Play now</span>
+            </button>
+            <button type="button" class="game-choice" data-game="cake">
+              <img src="images/tet/banh-chung.webp" alt="" fetchpriority="low">
+              <strong data-vi="Gói bánh chưng">Wrap Bánh Chưng</strong>
+              <span class="cake-description"></span>
+              <span class="popup-action" data-vi="Chơi ngay">Play now</span>
+            </button>
+            <button type="button" class="game-choice" data-game="zodiac">
+              <span class="choice-animals" aria-hidden="true">
+                <img src="images/paper/mouse.webp" alt="">
+                <img src="images/paper/goat.webp" alt="">
+                <img src="images/paper/tiger.webp" alt="">
+              </span>
+              <strong data-vi="12 con giáp">Zodiac Pairs</strong>
+              <span
+                data-vi="Ghép đúng cặp trong ít lượt nhất qua 5 cấp."
+              >Match the pairs in as few turns as possible across 5 levels.</span>
+              <span class="popup-action" data-vi="Chơi ngay">Play now</span>
+            </button>
+          </div>
+
+          <section class="game-view game-sheet ink-game" hidden>
+            <div class="ink-head">
+              <strong class="ink-level"></strong>
+              <p class="ink-status" role="status"></p>
+            </div>
+            <div class="ink-boards">
+              <div class="ink-model">
+                <span class="ink-word"></span>
+                <canvas width="720" height="480" role="img"></canvas>
+              </div>
+              <div class="ink-copy">
+                <canvas
+                  width="720"
+                  height="480"
+                  aria-label="Draw your copy here"
+                  data-vi-label="Ô viết chữ của bạn"
+                ></canvas>
+                <span data-vi="Viết ở đây">Write here</span>
+              </div>
+            </div>
+            <div class="ink-tools">
+              <button
+                type="button"
+                class="game-tool ink-undo"
+                aria-label="Undo last stroke"
+                data-vi-label="Hoàn tác nét cuối"
+                title="Undo last stroke"
+                data-vi-title="Hoàn tác nét cuối"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6M4 10h11a5 5 0 0 1 0 10h-4"/></svg>
+              </button>
+              <button type="button" class="game-tool ink-clear" data-vi="Viết lại">Clear</button>
+              <button type="button" class="popup-action ink-score" data-vi="Chấm điểm">Score</button>
+              <button type="button" class="popup-action ink-next" hidden></button>
+            </div>
+          </section>
+
+          <section class="game-view game-sheet cake-game" hidden>
+            <div class="cake-head">
+              <span class="cake-step"></span>
+              <strong class="cake-task" role="status"></strong>
+              <span class="cake-clock" role="timer"></span>
+            </div>
+            <div class="cake-play">
+              <div class="cake-board">
+                <div class="cake-stock" role="group">
+                  <div class="cake-places"></div>
+                  <span></span>
+                </div>
+                <div class="cake-scene">
+                  <canvas width="560" height="560" aria-hidden="true"></canvas>
+                  <div class="cake-target" aria-hidden="true"></div>
+                  <div class="cake-steam" aria-hidden="true" hidden><i></i><i></i><i></i></div>
+                </div>
+              </div>
+              <div class="cake-tray"></div>
+              <div class="cake-stove" hidden>
+                <div class="stove-tools"></div>
+                <button type="button" class="popup-action cake-cook" data-vi="Nấu" disabled>Cook</button>
+              </div>
+              <div class="cake-serving" hidden>
+                <div class="cake-platter" role="img" aria-label="Serving tray" data-vi-label="Mâm bánh">
+                  <canvas width="1440" height="1440"></canvas>
+                </div>
+              </div>
+            </div>
+            <p class="cake-hint" role="status"></p>
+          </section>
+
+          <section class="game-view zodiac-game" hidden>
+            <div class="pairs-board" role="group" aria-label="Memory cards" data-vi-label="Bàn lật thẻ"></div>
+            <div class="pairs-info">
+              <div class="pairs-summary">
+                <strong class="pairs-level"></strong>
+                <span class="pairs-score"></span>
+              </div>
+              <div class="pairs-count"><span></span><span></span></div>
+              <div class="pairs-preview" aria-hidden="true"></div>
+              <p role="status"></p>
+              <button type="button" class="popup-action"></button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section class="cake-finale" tabindex="-1" aria-label="Rice cake platter" data-vi-label="Mâm bánh chưng" hidden>
+        <div class="cake-result" hidden>
+          <div role="status">
+            <strong></strong>
+            <p></p>
+          </div>
+          <div class="cake-actions">
+            <button type="button" class="popup-action cake-again" data-vi="Chơi lại">Play again</button>
+            <button type="button" class="popup-action cake-other" data-vi="Chọn game khác">Other games</button>
+          </div>
+          <button
+            type="button"
+            class="popup-control popup-close"
+            aria-label="Close games"
+            data-vi-label="Đóng trò chơi"
+          ></button>
+        </div>
+      </section>
+    </template>
+  </dialog>
+
+
+  <div class="gate">
+    <div class="gate-leaf gate-left" aria-hidden="true">
+      <picture class="gate-panel">
+        <source media="(max-aspect-ratio: 16/25)" srcset="images/gate/door-portrait.webp?v=2">
+        <source media="(min-aspect-ratio: 4/3)" srcset="images/gate/door.webp?v=2">
+        <img src="images/gate/door-square.webp" alt="" fetchpriority="high" decoding="sync">
+      </picture>
+      <div class="gate-face">
+        <div class="seal">
+          <img class="seal-ring" src="images/gate/birds.svg?v=3" alt="">
+          <img class="seal-teeth" src="images/gate/triangles.svg?v=3" alt="">
+          <div class="seal-type">
+            <span class="seal-greeting" data-vi="Mừng">Welcome</span>
+            <span class="seal-title">
+              <img lang="vi" src="images/gate/dinh-mui.svg?v=2#dinh" alt="Đinh">
+              <img lang="en" src="images/gate/year-of-the-goat.svg?v=2#year-of" alt="Year of">
+            </span>
+            <span class="seal-year">20</span>
+          </div>
+        </div>
+      </div>
+      <img class="gate-bloom" src="images/gate/apricot.svg?v=2" alt="">
+      <div class="gate-petals"><i></i><i></i><i></i><i></i><i></i></div>
+      <img class="gate-cloud" src="images/gate/cloud.svg" alt="">
+    </div>
+    <div class="gate-leaf gate-right" aria-hidden="true">
+      <picture class="gate-panel">
+        <source media="(max-aspect-ratio: 16/25)" srcset="images/gate/door-portrait.webp?v=2">
+        <source media="(min-aspect-ratio: 4/3)" srcset="images/gate/door.webp?v=2">
+        <img src="images/gate/door-square.webp" alt="" fetchpriority="high" decoding="sync">
+      </picture>
+      <div class="gate-face">
+        <div class="seal">
+          <img class="seal-ring" src="images/gate/birds.svg?v=3" alt="">
+          <img class="seal-teeth" src="images/gate/triangles.svg?v=3" alt="">
+          <div class="seal-type">
+            <span class="seal-greeting" data-vi="Xuân">Spring</span>
+            <span class="seal-title">
+              <img lang="vi" src="images/gate/dinh-mui.svg?v=2#mui" alt="Mùi">
+              <img lang="en" src="images/gate/year-of-the-goat.svg?v=2#the-goat" alt="the Goat">
+            </span>
+            <span class="seal-year">27</span>
+          </div>
+        </div>
+      </div>
+      <img class="gate-bloom" src="images/gate/apricot.svg?v=2" alt="">
+      <div class="gate-petals"><i></i><i></i><i></i><i></i><i></i></div>
+      <img class="gate-cloud" src="images/gate/cloud.svg" alt="">
+    </div>
+    <button type="button" class="gate-open">
+      <span class="gate-label" data-vi="MỞ CỔNG ĐÓN XUÂN">OPEN THE SPRING GATE</span>
+      <span class="gate-lock" aria-hidden="true">
+        <span class="lock-bolt"><span></span></span>
+        <span class="lock-bolt"><span></span></span>
+        <span class="lock-key"></span>
+      </span>
+    </button>
+  </div>
+</body>
+</html>

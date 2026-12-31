@@ -1,0 +1,158 @@
+.tet-stop {
+  --scene-size: min(51svh, 43vw, 610px);
+  --verge: calc(50% + var(--path-width) * 0.52);
+  pointer-events: none;
+}
+.roadside {
+  position: absolute;
+  top: var(--paper-feet);
+  width: var(--scene-size);
+  aspect-ratio: 1;
+  transform: translateY(-100%);
+}
+.roadside-left {
+  right: var(--verge);
+}
+.roadside-right {
+  left: var(--verge);
+}
+.roadside::before {
+  content: "";
+  position: absolute;
+  inset: 86% -7% -5%;
+  background:
+    radial-gradient(ellipse 42% 22% at 50% 63%, #2e1008b0, transparent),
+    radial-gradient(ellipse, #391607ba 6%, #4419087a 42%, transparent 71%);
+}
+.roadside img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.rice-cakes::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 58% 70% 30% -4%;
+  background: radial-gradient(ellipse, #320f07ca, transparent 70%);
+}
+.lion-dance::before {
+  inset-block: 84% -1%;
+  background:
+    radial-gradient(ellipse 18% 24% at 25% 60%, #2e1008cd, transparent),
+    radial-gradient(ellipse 12% 15% at 64% 57%, #2e1008d6, transparent),
+    radial-gradient(ellipse 10% 13% at 88% 42%, #2e1008d6, transparent),
+    radial-gradient(ellipse, #391607a8, #4419086b 48%, transparent 71%);
+}
+.lucky-money::before {
+  inset-block: 92% -4%;
+  background:
+    radial-gradient(ellipse 18% 36% at 20% 52%, #310e04c9, transparent),
+    radial-gradient(ellipse 35% 45% at 64% 52%, #321304ca, transparent);
+}
+@media (max-aspect-ratio: 4/5) {
+  .tet-stop {
+    --scene-size: 50vw;
+    --verge: 69vw;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hearth {
+    position: absolute;
+    inset: 48% 79% 37% 3%;
+    background: radial-gradient(ellipse, #ffed8499, #ff5a003b 42%, transparent 71%);
+    animation: ember 0.42s ease-in-out infinite alternate;
+  }
+  .hearth::before,
+  .hearth::after {
+    content: "";
+    position: absolute;
+    width: 52%;
+    height: 86%;
+    bottom: 148%;
+    left: 7%;
+    background: radial-gradient(ellipse, #fff7e7b8, #fff2e356 34%, transparent 70%);
+    animation: steam 1.85s linear infinite;
+  }
+  .hearth::after {
+    left: 34%;
+    animation-delay: -0.93s;
+  }
+  @keyframes steam {
+    0% {
+      opacity: 0;
+      transform: translateY(16%) scale(0.25);
+    }
+    27% {
+      opacity: 0.87;
+      transform: translate(14%, -28%) scale(0.65);
+    }
+    68% {
+      opacity: 0.52;
+      transform: translate(-20%, -94%) scale(1.15);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-4%, -155%) scale(1.65);
+    }
+  }
+  @keyframes ember {
+    0%,
+    52% {
+      opacity: 0.42;
+    }
+    30%,
+    100% {
+      opacity: 0.92;
+    }
+    79% {
+      opacity: 0.7;
+    }
+  }
+  .glint {
+    position: absolute;
+    width: 10%;
+    aspect-ratio: 1;
+    background: radial-gradient(ellipse, #fffdec, #ffd85cb0 20%, transparent 70%);
+    animation: glint 2.3s ease-in-out infinite;
+  }
+  .glint::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #fffad9;
+    clip-path: polygon(50% 0, 56% 43%, 94% 50%, 56% 56%, 50% 100%, 44% 56%, 6% 50%, 44% 43%);
+  }
+  .calligrapher .glint {
+    left: 57%;
+    top: 23%;
+    animation-delay: -0.6s;
+  }
+  .lion-dance .glint {
+    left: 64%;
+    top: 8%;
+  }
+  .lucky-money .glint {
+    left: 34%;
+    top: 40%;
+    animation-delay: -1.2s;
+  }
+  @keyframes glint {
+    0%,
+    45%,
+    100% {
+      opacity: 0;
+      transform: scale(0.1) rotate(-25deg);
+    }
+    21% {
+      opacity: 0.94;
+      transform: scale(1) rotate(0deg);
+    }
+    44% {
+      opacity: 0;
+      transform: scale(0.1) rotate(26deg);
+    }
+  }
+}

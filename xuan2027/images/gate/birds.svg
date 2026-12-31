@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" stroke="#841b08" stroke-width="1.55" stroke-linejoin="round">
+  <title>Vành ngoài mặt trống đồng · chim bay, chim đậu và hươu</title>
+  <defs>
+    <path id="zigzag" d="M195.21 17.06 200 9.2 204.79 17.06"/>
+    <g id="frieze">
+      <use href="#zigzag"/><use href="#zigzag" transform="rotate(3 200 200)"/>
+      <use href="#zigzag" transform="rotate(6 200 200)"/><use href="#zigzag" transform="rotate(9 200 200)"/>
+      <use href="#zigzag" transform="rotate(12 200 200)"/>
+    </g>
+
+    <g id="deer" stroke-linecap="round">
+      <path d="M164 57 171 53Q170 42 176 38L170 25 173.5 24.5 180 37
+               C186 36 192 41 196 40L191.5 22.5 195 22.5 198.5 36.5
+               Q201.5 35 201.5 24H204C205 31 203.5 36 202 39
+               L205 43 202 42C200 51 192 48 185 45
+               Q177 42 175 52L178 55 175 58Z"/>
+      <path d="M177 38 177 24 180 24 181.5 36.8M174 50Q173 37 185 40L195 43Q200 44 201 39"/>
+      <path d="M177 54C185 49 192 56 201 50M178 55C188 52 190 59 199 55M185 52 190 49"/>
+      <circle cx="172.5" cy="55" r=".9"/>
+    </g>
+    <g id="perched" stroke-width="1.4">
+      <path d="M212 35 217 30Q219 28 223 30Q226 28 232 32L239 32 236 35 240 38 231 37Q225 41 217 35Z"/>
+      <path d="m218 30 4 -3M224 30l6 -4M222 33q5 5 12 1M227 33l5 1M220 36l-1.5 2M225 38l-1 1.5"/>
+      <circle cx="219" cy="32.5" r="1"/>
+    </g>
+    <g id="flying" stroke-linejoin="miter" transform="translate(9 0) scale(.95 1)">
+      <!-- The swept beak follows the inner edge of the band. -->
+      <path d="M179 58Q205 52 232 57C234 51 238 46 247 44L257 32
+               275 39 271 48 298 60 293 70 269 59 264 69 247 62
+               250 55Q241 52 239 59L233 61Q207 55 179 58Z"/>
+      <path d="M215 55.5 215 57.5M218.5 55.5l-.4 2M222 56l-.4 2M225.5 56l-.5 2M229 56.4l-.4 2"/>
+      <path d="M235 56Q238 48 248 47L258 51M250 44l7 -8 14 5M252 57l12 5 -1.5 3.5 -12 -5"/>
+      <path stroke-width="2.2" d="M271 42 268 49 296 62M295 65.6 267 52M274 60 276 55.5M278 62l2.2 -4.8M283 64l2.1 -4.7M287 66l2.1 -4.6"/>
+      <path d="M256 43 258.5 37M259 44 261.6 38M262 45 264.7 39M265 46 267.6 40M253 62l2 -5M256 63l2 -5M259 64l2 -5"/>
+      <circle cx="234" cy="58" r="1.6"/>
+    </g>
+    <g id="pair">
+      <use href="#frieze"/><use href="#frieze" transform="rotate(15 200 200)"/>
+      <use href="#frieze" transform="rotate(30 200 200)"/>
+      <use href="#deer"/><use href="#perched"/><use href="#flying"/>
+    </g>
+    <g id="quarter">
+      <use href="#pair"/><use href="#pair" transform="rotate(45 200 200)"/>
+    </g>
+  </defs>
+  <g stroke="#721808">
+    <circle cx="200" cy="200" r="197.6" stroke-width="2.3"/>
+    <circle cx="200" cy="200" r="191.2" stroke-width="1.9"/>
+    <circle cx="200" cy="200" r="183.2" stroke-width="1.8"/>
+    <circle cx="200" cy="200" r="180.5" stroke-width="1"/>
+    <circle cx="200" cy="200" r="142.3" stroke-width="1.8"/>
+    <circle cx="200" cy="200" r="138.4" stroke-width="1.5"/>
+  </g>
+  <use href="#quarter"/><use href="#quarter" transform="rotate(90 200 200)"/>
+  <use href="#quarter" transform="rotate(180 200 200)"/><use href="#quarter" transform="rotate(270 200 200)"/>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 224 116" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="gold" x2=".28" y2="1">
+      <stop stop-color="#fff5ac"/><stop offset=".3" stop-color="#e89d3c"/>
+      <stop offset=".55" stop-color="#ad5319"/><stop offset=".82" stop-color="#ffdb72"/><stop offset="1" stop-color="#ad5819"/>
+    </linearGradient>
+    <linearGradient id="red" x2="0" y2="1">
+      <stop stop-color="#c02914"/><stop offset=".18" stop-color="#980d08"/>
+      <stop offset=".8" stop-color="#710204"/><stop offset="1" stop-color="#9f1904"/>
+    </linearGradient>
+    <radialGradient id="silk" r=".75">
+      <stop stop-color="#fffae3"/><stop offset=".64" stop-color="#ffe2ac"/><stop offset="1" stop-color="#e4a250"/>
+    </radialGradient>
+    <path id="knot" d="M9 23v-6h11v-6h-5v10h9v-9M8 14h3v-4h3" fill="none" stroke-width="1.8"/>
+    <g id="ornaments">
+      <use xlink:href="#knot"/>
+      <use xlink:href="#knot" transform="translate(112 0) scale(-1 1)"/>
+      <use xlink:href="#knot" transform="translate(0 58) scale(1 -1)"/>
+      <use xlink:href="#knot" transform="translate(112 58) scale(-1 -1)"/>
+    </g>
+  </defs>
+  <path d="M12 2h200q2 8 10 10v34q-8 2-10 10H12q-2-8-10-10V12Q10 10 12 2Z" fill="url(#red)" stroke="url(#gold)" stroke-width="4"/>
+  <path d="M14 5h196q2 6 9 9v30q-7 3-9 9H14q-2-6-9-9V14Q12 11 14 5Z" stroke="#ffe59c" stroke-width="1.1" opacity=".77" fill="none"/>
+  <g stroke="#e69c45" opacity=".86">
+    <use xlink:href="#ornaments"/><use xlink:href="#ornaments" x="112"/>
+  </g>
+  <g transform="translate(0 58)">
+    <path d="M12 2h88q2 8 10 10v34q-8 2-10 10H12q-2-8-10-10V12Q10 10 12 2Z" fill="url(#silk)" stroke="url(#gold)" stroke-width="4"/>
+    <path d="M14 5h84q2 6 9 9v30q-7 3-9 9H14q-2-6-9-9V14Q12 11 14 5Z" stroke="#b76724" stroke-width="1.6" fill="none"/>
+    <use xlink:href="#ornaments" stroke="#a45d24"/>
+  </g>
+</svg>
